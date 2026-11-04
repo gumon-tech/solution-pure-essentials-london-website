@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/treatments/` },
     { url: `${base}/contact/` },
     { url: `${base}/book-online/` },
+    { url: `${base}/christmas-offers/` },
   ];
 
   for (const page of getFamilyPages()) {

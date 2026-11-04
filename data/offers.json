@@ -1,0 +1,37 @@
+{
+  "_about": "Seasonal offers shown on the home page and /christmas-offers/. Prices here are the clinic's offer prices; the menu price stays in data/services.json. Set status to \"ended\" to take an offer off the site. ends is null until the clinic gives an end date: the site then shows the period in words only.",
+  "period": "Christmas and New Year",
+  "ends": null,
+  "offers": [
+    {
+      "id": "xmas-headspa",
+      "status": "live",
+      "ref": "XMAS-HEADSPA",
+      "service_slug": "head_spa_ritual",
+      "category": "head-spa",
+      "eyebrow": "Japanese Head Spa",
+      "name": "Ritual Head Spa",
+      "price_label": "Christmas price",
+      "price_gbp": 49,
+      "image": "room-warm",
+      "source": "clinic WhatsApp 2026-11-04",
+      "note": "No 'was' price: the menu price moved to 75 only on 2026-10-29 (KWS wording ruling). Name, duration and description come from the services.json row."
+    },
+    {
+      "id": "xmas-glassglow",
+      "status": "live",
+      "ref": "XMAS-GLASSGLOW",
+      "service_slug": null,
+      "category": "facials",
+      "eyebrow": "Facial",
+      "name": "Korean Glass Glow Facial",
+      "price_label": null,
+      "price_gbp": 79,
+      "duration": null,
+      "description": "A new facial for the festive season. Message us and we will tell you what it includes and how long it takes.",
+      "image": "room-analyser",
+      "source": "clinic WhatsApp 2026-11-04",
+      "note": "Not on the menu yet. Contents and duration asked of the clinic; keep the copy minimal until they answer. No 'was' price."
+    }
+  ]
+}
