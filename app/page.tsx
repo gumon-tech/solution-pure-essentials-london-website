@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
+import Offers from "@/components/Offers";
 import Groups from "@/components/home/Groups";
 import HowItWorks from "@/components/home/HowItWorks";
 import Clinic from "@/components/home/Clinic";
@@ -27,6 +28,7 @@ export default function Home() {
     <main className="bg-cream">
       <JsonLd data={clinicJsonLd()} />
       <Hero h1={H1} />
+      <Offers />
       <Groups />
       <HowItWorks />
       <Clinic />
