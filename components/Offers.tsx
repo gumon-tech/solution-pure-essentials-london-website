@@ -1,5 +1,5 @@
 import ArchOrnament from "@/components/ArchOrnament";
-import Picture from "@/components/Picture";
+import LoopVideo from "@/components/LoopVideo";
 import { liveOffers, OFFER_PERIOD } from "@/lib/offers";
 import { SITE } from "@/lib/site";
 
@@ -7,8 +7,9 @@ import { SITE } from "@/lib/site";
 // Wording ruled by KWS: the offer price alone, never a "was" or struck-through price, and
 // the period in words because the clinic has not given an end date. Booking goes to the
 // clinic's WhatsApp with an XMAS-* Ref so enquiries can be counted; Treatwell is secondary.
-// Images are the clinic's own rooms, no faces. The clinic's two offer clips are held on
-// branch offer-videos-held until the clinic confirms the clients' consent (KWS 2026-11-04).
+// The clips are the clinic's own, cut so no before-and-after frame or old-site end card
+// remains (public/video/offer-*.mp4). Clients' consent is being asked of the clinic (KWS
+// 2026-11-04: publish now; if the clinic asks, take a clip down the same day).
 export default function Offers({ heading = "h2" }: { heading?: "h1" | "h2" }) {
   const offers = liveOffers();
   if (offers.length === 0) return null;
@@ -39,10 +40,11 @@ export default function Offers({ heading = "h2" }: { heading?: "h1" | "h2" }) {
               key={offer.id}
               className="reveal grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-5 rounded-lg bg-cream p-4 shadow-soft sm:gap-6 sm:p-6"
             >
-              <Picture
-                slot={offer.image}
-                sizes="(min-width: 768px) 20vw, 40vw"
-                className="aspect-[4/5] w-full rounded-arch bg-linen object-cover"
+              <LoopVideo
+                src={offer.video}
+                poster={offer.poster}
+                label={offer.videoLabel}
+                className="aspect-[9/16] w-full rounded-arch bg-linen object-cover"
               />
               <div className="flex h-full flex-col">
                 <p className="text-sm uppercase tracking-wide text-walnut">{offer.eyebrow}</p>

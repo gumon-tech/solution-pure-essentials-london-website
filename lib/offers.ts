@@ -5,7 +5,6 @@ import data from "@/data/offers.json";
 import { liveServices } from "@/lib/services";
 import { getRowDescriptions } from "@/lib/row-descriptions";
 import { waSite } from "@/lib/site";
-import type { ImageSlot } from "@/lib/images";
 
 export interface Offer {
   id: string;
@@ -18,7 +17,9 @@ export interface Offer {
   price: number;
   duration: string | null;
   description: string;
-  image: ImageSlot;
+  video: string;
+  poster: string;
+  videoLabel: string;
   whatsapp: string;
 }
 
@@ -47,7 +48,9 @@ export function liveOffers(): Offer[] {
         price: o.price_gbp,
         duration: (row ? row.duration : "duration" in o ? o.duration : null) ?? null,
         description,
-        image: o.image as ImageSlot,
+        video: o.video,
+        poster: o.poster,
+        videoLabel: o.video_label,
         whatsapp: waSite(o.ref, `the ${OFFER_PERIOD} offer: ${name}, ${priceText}`),
       };
     });

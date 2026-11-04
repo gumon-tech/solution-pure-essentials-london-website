@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     canonical: "/christmas-offers/",
   },
   openGraph: {
-    images: ["/img/gen/real-reception-800.jpg"],
+    images: ["/video/offer-head-spa-poster.jpg"],
   },
 };
 
