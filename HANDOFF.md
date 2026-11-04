@@ -196,6 +196,21 @@ passed on by the owner; row head_spa_ritual in data/services.json, source and no
 success, read from outside: live /treatments/ shows £75 for Ritual Head Spa, no other row changed. The £60 still on
 that page is Laser Hair Removal Large Area, not this row. Validate, build, lint, stubs and the check scripts 0.
 
+**Update 2026-11-04 (PWEB on komphet-air, KPEL's order on the owner's word, KWS approved): Christmas and New Year
+offers LIVE.** main 9004247 + ccfb18c, deploy run 41871136776 success (the 9004247 run timed out in a GitHub Pages
+outage, superseded). Home section under the hero, new page /christmas-offers/ (in the sitemap), and a one-line note
+under Japanese Head Spa and Facials on /treatments/. Ritual Head Spa "Christmas price £49" (no was-price, KWS rule),
+Korean Glass Glow Facial "£79" with minimal copy (contents not described). Period in words; no end date. WhatsApp
+Ref XMAS-HEADSPA / XMAS-GLASSGLOW; Treatwell offered for other treatments only. Offer data in data/offers.json
+(services.json unchanged; set status "ended" to take an offer down; ends null). The clinic's two clips of 2026-11-04
+on the cards, sound removed: facial cut at 20.9 s before the Before/After frames and the old-Wix syringe end card
+(1.82 MB), head spa second half 19.5 s (1.49 MB); preload none, play on screen (components/LoopVideo.tsx, now also
+used by HeadSpaVideos). KWS first held the clips (branch offer-videos-held, no longer needed), then on the owner's
+order put them back: consent is asked of the clinic by KPEL; if the clinic asks, take a clip down the same day.
+Read from outside: /, /christmas-offers/, /treatments/, both mp4 200, prices and both Refs correct. All check scripts
+0 (consent and ads-tag against a local server). Open for the clinic: end date, Glass Glow contents and duration (or a
+renamed Hydrofacial £100?), client consent for the clips, whether Treatwell honours the offer price.
+
 **Last reached:** Q42 live. The clinic's WhatsApp feedback of 18 and 21 Sep (K and F) is applied and the
 owner's Title Case order (2026-09-26) is site-wide; deploy run 36223681076 success; live /treatments/ 200
 with Japanese Head Spa, read from outside and seen in a browser. Spec and the item-by-item map:
