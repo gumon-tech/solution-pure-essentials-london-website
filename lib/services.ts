@@ -7,6 +7,7 @@
 // live file 2026-09-13: all 59 held rows, zero exceptions). CategoryId below includes
 // it for that reason.
 import data from "@/data/services.json";
+import { MSG, buildWhatsAppLink } from "@/lib/whatsapp";
 
 /** "removed" (queue row Q42): taken off the site at the clinic's request; never rendered. */
 export type ServiceStatus = "live" | "held" | "review" | "removed";
@@ -71,8 +72,7 @@ export function servicesByCategory(): Record<string, Service[]> {
   return out;
 }
 
-/** WhatsApp deep link with a prefilled enquiry message for one service. */
-export function waLink(name: string, slug: string): string {
-  const message = `Hi Pure Essentials, I'd like to ask about ${name}.\n\nRef: ${slug.toUpperCase()}`;
-  return `https://wa.me/447767496803?text=${encodeURIComponent(message)}`;
+/** WhatsApp link with a prefilled booking message for one service; tag says which surface it is on. */
+export function waLink(name: string, tag: string): string {
+  return buildWhatsAppLink(MSG.service(name), tag);
 }

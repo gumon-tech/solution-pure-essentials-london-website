@@ -8,6 +8,7 @@ import { SITE } from "@/lib/site";
 import ConsentScript from "@/components/ConsentScript";
 import ConsentBanner from "@/components/ConsentBanner";
 import AdsTag from "@/components/AdsTag";
+import { AdSource } from "@/components/AdSource";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -53,6 +54,7 @@ export default function RootLayout({
         <StickyBar />
         <ConsentBanner />
         <AdsTag />
+        <AdSource />
       </body>
     </html>
   );

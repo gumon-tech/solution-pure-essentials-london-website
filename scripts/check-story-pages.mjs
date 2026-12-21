@@ -372,8 +372,8 @@ function main() {
 
     const waLinkTexts = extractWaLinkDecodedTexts(rawHtml);
     const priceRowResults = priceRows.map((row) => {
-      const refText = `Ref: ${row.slug.toUpperCase()}`;
-      const hasRefLink = waLinkTexts.some((t) => t.includes(refText));
+      const refText = " [web-ST]"; // tag registry: lib/whatsapp.ts
+      const hasRefLink = waLinkTexts.some((t) => t.endsWith(refText));
       const pound = poundForm(row.price);
       const priceFound =
         text.includes(normalizeWhitespace(row.price)) || (pound !== null && text.includes(normalizeWhitespace(pound)));

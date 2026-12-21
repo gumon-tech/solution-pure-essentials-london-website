@@ -13,7 +13,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { IMAGES, type ImageSlot } from "@/lib/images";
 import { waLink, liveServices, type Service } from "@/lib/services";
-import { SITE, waSite } from "@/lib/site";
+import { SITE } from "@/lib/site";
+import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
 import { categoryAnchor, priceCategoryForStory, topicInSentence } from "@/lib/story-map";
 import { titleCase } from "@/lib/titleCase";
 
@@ -92,10 +93,6 @@ const TREATMENTS_HREF = "/treatments/";
 function treatmentsHrefFor(slug: string): string {
   const category = priceCategoryForStory(slug);
   return category ? `${TREATMENTS_HREF}#${categoryAnchor(category)}` : TREATMENTS_HREF;
-}
-
-function storyRef(slug: string): string {
-  return `STORY-${slug.toUpperCase().replace(/-/g, "_")}`;
 }
 
 function withThousandsSeparators(digits: string): string {
@@ -264,7 +261,7 @@ function parseTable(tableLines: string[], slug: string, servicesBySlug: Map<stri
       duration,
       price: formatPrice(price, slug),
       slug: rowSlug,
-      waHref: waLink(waName, rowSlug),
+      waHref: waLink(waName, TAG.story),
     };
   });
 }
@@ -397,7 +394,7 @@ function parseBlocks(
         const secondaryIsTreatwell = secondaryLabel.includes("Treatwell");
         blocks.push({
           kind: "buttons",
-          primary: { label: primaryMatch[2], href: waSite(storyRef(slug)), external: true },
+          primary: { label: primaryMatch[2], href: buildWhatsAppLink(MSG.book, TAG.story), external: true },
           secondary: {
             label: secondaryLabel,
             href: secondaryIsTreatwell ? SITE.treatwell : treatmentsHrefFor(slug),

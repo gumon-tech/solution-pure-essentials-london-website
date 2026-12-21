@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import TreatwellWidget from "@/components/TreatwellWidget";
 import Link from "next/link";
-import { SITE, waSite } from "@/lib/site";
+import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Book Online | Pure Essentials London",
@@ -45,7 +46,7 @@ export default function BookOnlinePage() {
           </p>
           <p>
             Prefer to ask first?{" "}
-            <a href={waSite("SITE-BOOK")} target="_blank" rel="noopener" className={LINK_CLASS}>
+            <a href={buildWhatsAppLink(MSG.book, TAG.book)} target="_blank" rel="noopener" className={LINK_CLASS}>
               Message us on WhatsApp.
             </a>
           </p>

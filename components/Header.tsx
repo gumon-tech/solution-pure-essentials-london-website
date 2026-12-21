@@ -5,7 +5,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Logo from "./Logo";
 import WhatsAppIcon from "./WhatsAppIcon";
-import { waSite } from "@/lib/site";
+import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
 import type { NavMenu, NavMenuItem } from "@/lib/story-map";
 
 // Face, Body, Laser and hair removal and Wellness are menus of their stories plus a prices
@@ -305,7 +305,7 @@ export default function Header({ menus }: { menus: NavMenu[] }) {
             Book Online
           </Link>
           <a
-            href={waSite("SITE-HEADER")}
+            href={buildWhatsAppLink(MSG.book, TAG.header)}
             target="_blank"
             rel="noopener"
             className="pill hidden items-center gap-2 whitespace-nowrap rounded-full border border-oak bg-oak px-4 py-2 text-sm font-body text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:inline-flex"
@@ -391,7 +391,7 @@ export default function Header({ menus }: { menus: NavMenu[] }) {
               Book Online
             </Link>
             <a
-              href={waSite("SITE-HEADER")}
+              href={buildWhatsAppLink(MSG.book, TAG.header)}
               target="_blank"
               rel="noopener"
               className="pill inline-flex items-center justify-center gap-2 rounded-full border border-oak bg-oak px-4 py-2 text-sm font-body text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream"

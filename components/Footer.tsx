@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Phone } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { CookieSettingsButton } from "./ConsentBanner";
-import { SITE, waSite } from "@/lib/site";
+import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
+import { SITE } from "@/lib/site";
 import ReadMoreLink from "./ReadMoreLink";
 import { getStoryPage, storyShortTitle } from "@/lib/stories";
 import { titleCase } from "@/lib/titleCase";
@@ -68,7 +69,7 @@ export default function Footer() {
             <ul className="mt-3 flex flex-col gap-2 text-sm">
               <li>
                 <a
-                  href={waSite("SITE-FOOTER")}
+                  href={buildWhatsAppLink(MSG.book, TAG.footer)}
                   target="_blank"
                   rel="noopener"
                   className={`inline-flex items-center gap-2 ${LINK_CLASS}`}

@@ -71,9 +71,18 @@ another company, which handles your messages under its own terms and privacy not
 WhatsApp is run by Meta. When you message us on WhatsApp, Meta processes your message and
 information about it, such as your phone number and when you sent it.
 
-If you use a WhatsApp button on this website, the message box opens with some words already typed.
-Those words name the treatment you were looking at, or the part of the site you used, and a short
-reference code. This helps us answer you. You can change or delete the words before you send.
+If you use a WhatsApp button on this website, WhatsApp opens on your device with a short message already
+typed. The message may name the treatment you were looking at. Each message ends with a short code, such as
+[web-T], that tells us which part of the website you came from. If you reached this website from one of
+our Google ads, the code is [web-AD] instead, wherever you click. The website works that out from the web
+address you arrived on and keeps it only while the page is open in your browser: it does not store it on
+your device or send it to us or anyone else. Nothing is sent until you press send, and this website does not
+know whether you did. You can change or delete the words and the code before you send; your enquiry is not
+affected.
+
+Some replies on WhatsApp may be sent by an automated booking assistant. It is provided by Gumon
+Technology, which handles your messages on our behalf. A member of the team can step in at any time; ask in
+the chat if you would like to speak to a person.
 
 We read and keep the chat so we can answer you and arrange your appointment.
 

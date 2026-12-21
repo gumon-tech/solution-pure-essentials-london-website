@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Phone } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import { SITE, waSite } from "@/lib/site";
+import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
+import { SITE } from "@/lib/site";
 
 const LINK_CLASS =
   "text-cocoa underline-offset-4 hover:text-espresso hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-sand rounded-sm";
@@ -36,7 +37,7 @@ export default function InfoPanel() {
           <ul className="mt-3 flex flex-col gap-3">
             <li>
               <a
-                href={waSite("SITE-CONTACT")}
+                href={buildWhatsAppLink(MSG.book, TAG.contact)}
                 target="_blank"
                 rel="noopener"
                 className="pill inline-flex items-center gap-2 rounded-full bg-oak px-5 py-2.5 font-body text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-sand"

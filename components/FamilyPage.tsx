@@ -3,7 +3,7 @@ import ArchImage from "@/components/ArchImage";
 import { ReadMoreLabel } from "@/components/ReadMoreLink";
 import { FAMILY_IMAGE_SLOT } from "@/lib/family-images";
 import { IMAGES, type ImageSlot } from "@/lib/images";
-import { waLink } from "@/lib/services";
+import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
 import { SITE } from "@/lib/site";
 import type { CategoryId, GroupId } from "@/lib/groups";
 import { getRelatedFamilyPages, type FamilyPage as FamilyPageData } from "@/lib/family-pages";
@@ -247,7 +247,7 @@ export default function FamilyPage({ page }: { page: FamilyPageData }) {
           </ul>
         ) : (
           <a
-            href={waLink(page.title, page.slug)}
+            href={buildWhatsAppLink(MSG.quote(page.title), TAG.family)}
             target="_blank"
             rel="noopener"
             className="pill inline-block rounded-full bg-oak px-6 py-3 text-white hover:opacity-90"
