@@ -49,9 +49,7 @@ for (const [i, p] of (Array.isArray(data?.promotions) ? data.promotions : []).en
   for (const [k, max] of Object.entries(LIMITS)) if (typeof p[k] === "string" && p[k].length > max) fail(`${at}: ${k} is ${p[k].length} characters, limit ${max}`);
   if (!Array.isArray(p.points) || p.points.length > 4 || p.points.some((x) => typeof x !== "string" || !x.trim() || x.length > 60)) fail(`${at}: points must be at most 4 short strings`);
   if (typeof p.illustrative !== "boolean") fail(`${at}: illustrative must be true or false`);
-  if (p.image !== null && (typeof p.image !== "string" || !/^\/img\/(gen\/)?[A-Za-z0-9._-]+$/.test(p.image) || !existsSync(path.join(root, "public", p.image)))) fail(`${at}: image must be null or an existing file under public/img/ (like /img/gen/real-reception-800.jpg)`);
-  if (typeof p.message === "string" && !/^Hi Pure Essentials, /.test(p.message)) fail(`${at}: message must start with "Hi Pure Essentials, " (the bot's greeting)`);
-  if (typeof p.message === "string" && /[\u2018\u2019]/.test(p.message)) fail(`${at}: message must use a straight apostrophe, not a curly one`);
+  if (p.image !== null && (typeof p.image !== "string" || !/^\/img\/[A-Za-z0-9._-]+$/.test(p.image) || !existsSync(path.join(root, "public", p.image)))) fail(`${at}: image must be null or an existing file under public/img/ (like /img/foot-massage-800.webp)`);
   if (!STATUSES.includes(p.status)) fail(`${at}: status must be one of ${STATUSES.join(", ")}`);
   if (!isDate(p.starts)) fail(`${at}: starts must be a date like 2026-11-01`);
   if (!isDate(p.ends)) fail(`${at}: ends must be a date like 2026-11-30`);

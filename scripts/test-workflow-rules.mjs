@@ -67,6 +67,10 @@ git("commit", "-q", "-m", "main with a closure");
 // [branch, changes {path: () => text | null (delete)}, expected: "merge" | "rule1" | "rule2" | "rule4", sha override]
 const cases = [
   ["shop-agent/hours-h1", { "data/hours.json": touch("data/hours.json") }, "merge"],
+  ["shop-agent/promotions-20261221-120000-a1b2c3d4", { "data/promotions.json": touch("data/promotions.json") }, "merge"],
+  ["shop-agent/hours-20261221T120000Z", { "data/hours.json": touch("data/hours.json") }, "merge"],
+  ["shop-agent/faq-extra-20261221T120000Z", { "data/faq-extra.json": touch("data/faq-extra.json") }, "merge"],
+  ["shop-agent/photos-20261221T120000Z", { "data/photos.json": touch("data/photos.json"), "public/img/sp-front-room-1600.webp": () => "RIFF" }, "merge"],
   ["shop-agent/promotions-x1", { "data/promotions.json": touch("data/promotions.json") }, "merge"],
   ["shop-agent/notice-n1", { "data/notice.json": touch("data/notice.json") }, "merge"],
   ["shop-agent/faq-extra-q1", { "data/faq-extra.json": touch("data/faq-extra.json") }, "merge"],

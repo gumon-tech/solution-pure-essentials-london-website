@@ -258,7 +258,7 @@ Note: `ls` is aliased to eza on this machine and prints nothing inside the agent
 
 The shop bot (shop id pel) edits the site by pull requests from `shop-agent/<concern>-<id>` that touch ONE data file
 (`photos` also adds `public/img/sp-<slug>-800.webp` and `-1600.webp`). `.github/workflows/auto-merge-shop-agent.yml` merges
-such a PR by itself only if rules 1 to 4 hold (known concern, only that concern's file, `npm run check` passes,
+such a PR (branch `shop-agent/<concern>-<UTC timestamp>`, or `shop-agent/promotions-<YYYYmmdd-HHMMSS>-<digest>`) by itself only if rules 1 to 4 hold (known concern, only that concern's file, `npm run check` passes,
 `scripts/check-shop-agent-diff.mjs`: wording already live is not edited, nothing is removed). Pattern copied from
 solution-sst-website. Merging publishes to the live site (nextjs.yml is started by workflow_dispatch after the merge).
 
@@ -266,9 +266,9 @@ solution-sst-website. Merging publishes to the live site (nextjs.yml is started 
 |---|---|---|
 | hours | data/hours.json | Hours tables in footer, /contact/ and home "The Clinic"; opening hours in clinic JSON-LD. NOT the hours sentences in prose (content/*.md, home Clinic text, contact meta description): a person edits those. The "Bank Holidays" row is fixed text in lib/site.ts. |
 | closures | data/closures.json | "Upcoming changes" under the hours table on /contact/, a line under the hours in the footer, specialOpeningHoursSpecification in JSON-LD. Appear only while a live closure is within 60 days. |
-| notice | data/notice.json | One-line band under the header on every page. Absent when `notice` is null or outside its dates. |
+| notice | data/notice.json | One-line band under the header on every page. Absent when `notice` is null or outside its dates. `link` may be null or exactly one of: /contact/, /treatments/, /book-online/, /christmas-offers/, /first-visit-guide/, /your-visit/, /our-clinic-kings-cross/ (LINKS in scripts/validate-notice.mjs). |
 | faq-extra | data/faq-extra.json | "More Questions" section at the end of /contact/ (no FAQ page exists). Absent when empty. |
-| promotions | data/promotions.json | "Current Offers" section (#promotions) on the home page under the seasonal offers. Absent when none is live. Not data/offers.json (a person edits that). |
+| promotions | data/promotions.json | "Current Offers" section (#promotions) on the home page under the seasonal offers. Absent when none is live. `message` is the bot's text without a tag; the site appends " [web-PR]" when it builds the WhatsApp link. Not data/offers.json (a person edits that). |
 | photos | data/photos.json | Named photo slots listed in scripts/lib/photo-slots.json (home hero, 4 home group cards, home Clinic photo, home closing photo, contact top photo). Null slot = built-in photo. |
 
 Not bot-edited here: data/services.json, data/offers.json, content/*.md, lib/*. The text rules the bot must pass first are in

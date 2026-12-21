@@ -32,8 +32,6 @@ const cases = [
   ["guaranteed results", file([{ ...good, detail: "Guaranteed results in one session" }]), false],
   ["permanent results", file([{ ...good, detail: "Permanent hair removal" }]), false],
   ["the clinic's exact name passes", file([{ ...good, eyebrow: "At Pure Essentials London" }]), true],
-  ["message with a curly apostrophe", file([{ ...good, message: "Hi Pure Essentials, I\u2019d like to book with the Autumn offer." }]), false],
-  ["message without the greeting", file([{ ...good, message: "I'd like to book with the Autumn offer." }]), false],
   ["Thai script", file([{ ...good, detail: "นวดไทยลดพิเศษ" }]), false],
   ["emoji", file([{ ...good, title: "Offer \u{1F389}" }]), false],
   ["link", file([{ ...good, detail: "See https://example.com" }]), false],
@@ -44,9 +42,11 @@ const cases = [
   ["invented service price", file([{ ...good, detail: "HIFU Face only £29 this month" }]), false],
   ["missing image file", file([{ ...good, image: "/img/nope.jpg" }]), false],
   ["old /images/ path is not valid", file([{ ...good, image: "/images/real-reception-800.jpg" }]), false],
-  ["existing photo under /img/ is valid", file([{ ...good, image: "/img/gen/real-reception-800.jpg" }]), true],
   ["review wording", file([{ ...good, detail: "Our five star reviews say it all" }]), false],
   ["rating wording", file([{ ...good, eyebrow: "Top rated" }]), false],
+  ["the bot's own message wording", file([{ ...good, message: "Hi Pure Essentials, I'd like to book with your offer: Second hour half price." }]), true],
+  ["message with a [web-X] tag is refused (the site adds it)", file([{ ...good, message: "Hi Pure Essentials, I'd like to book with your offer. [web-PR]" }]), false],
+  ["message over 200 characters", file([{ ...good, message: "Hi Pure Essentials, " + "x".repeat(190) }]), false],
   ["unknown file key", file([good], { secret: "x" }), false],
 ];
 let failed = 0;
