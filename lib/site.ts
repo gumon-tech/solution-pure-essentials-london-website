@@ -1,4 +1,9 @@
 import { CONTACT } from "@/lib/contact";
+import hoursFile from "@/data/hours.json";
+import { hoursRows, type WeekHours } from "@/lib/hours-text";
+
+/** Opening hours by day, from data/hours.json (written by the shop system, validated by scripts/validate-hours.mjs). */
+export const HOURS: WeekHours = (hoursFile as { hours: WeekHours }).hours;
 
 export const SITE = {
   name: "Pure Essentials London",
@@ -16,11 +21,9 @@ export const SITE = {
   instagram: "https://www.instagram.com/pureessentialslondon/",
   treatwell: CONTACT.treatwellUrl,
   whatsappNumber: CONTACT.whatsappNumber,
-  hours: [
-    { days: "Monday to Saturday", time: "10:00 to 20:00" },
-    { days: "Sunday", time: "11:00 to 20:00" },
-    { days: "Bank Holidays", time: "11:00 to 20:00" },
-  ],
+  // Rows from data/hours.json, then the bank holiday line (not in hours.json: a bank holiday that differs is a closure,
+  // data/closures.json). Same shape and wording as before the data file existed.
+  hours: [...hoursRows(HOURS), { days: "Bank Holidays", time: "11:00 to 20:00" }],
   company: {
     legalName: "PURE ESSENTIALS (LONDON) LTD",
     number: "09500632",

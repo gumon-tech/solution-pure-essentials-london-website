@@ -3,6 +3,7 @@ import { Phone } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
 import { SITE } from "@/lib/site";
+import ClosuresList from "@/components/ClosuresList";
 
 const LINK_CLASS =
   "text-cocoa underline-offset-4 hover:text-espresso hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-sand rounded-sm";
@@ -30,6 +31,7 @@ export default function InfoPanel() {
               ))}
             </tbody>
           </table>
+          <ClosuresList />
         </div>
 
         <div>

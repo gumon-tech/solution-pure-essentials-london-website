@@ -1,0 +1,37 @@
+{
+  "_note": "The fixed list of places on the site a bot-added photo may fill. Read by validate-photos.mjs, lib/photos.ts and the shop bot. Changing it is a human PR.",
+  "slots": [
+    {
+      "id": "home.hero",
+      "where": "Home page, top photo (reception)"
+    },
+    {
+      "id": "home.card.face",
+      "where": "Home page, Face card"
+    },
+    {
+      "id": "home.card.body",
+      "where": "Home page, Body card"
+    },
+    {
+      "id": "home.card.laser",
+      "where": "Home page, Laser card"
+    },
+    {
+      "id": "home.card.wellness",
+      "where": "Home page, Wellness card"
+    },
+    {
+      "id": "home.clinic",
+      "where": "Home page, The Clinic section photo"
+    },
+    {
+      "id": "home.closing",
+      "where": "Home page, closing call-to-action photo"
+    },
+    {
+      "id": "contact.welcome",
+      "where": "Contact page, top photo"
+    }
+  ]
+}

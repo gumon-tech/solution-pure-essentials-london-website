@@ -4,6 +4,7 @@ import InfoPanel from "@/components/contact/InfoPanel";
 import GettingHere from "@/components/contact/GettingHere";
 import MapSection from "@/components/contact/MapSection";
 import RoomsRow from "@/components/contact/RoomsRow";
+import FaqExtra from "@/components/FaqExtra";
 import JsonLd from "@/components/JsonLd";
 import { clinicJsonLd } from "@/lib/structured-data";
 
@@ -28,6 +29,7 @@ export default function ContactPage() {
       <GettingHere />
       <MapSection />
       <RoomsRow />
+      <FaqExtra />
     </main>
   );
 }

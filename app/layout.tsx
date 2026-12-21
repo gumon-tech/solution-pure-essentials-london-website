@@ -3,6 +3,8 @@ import { Cormorant_Garamond, Jost } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StickyBar from "@/components/StickyBar";
+import NoticeBand from "@/components/NoticeBand";
+import { noticeForBuild } from "@/lib/notice-data";
 import { getNavMenus } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import ConsentScript from "@/components/ConsentScript";
@@ -38,6 +40,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { notice, buildDay } = noticeForBuild();
   return (
     <html
       lang="en-GB"
@@ -49,6 +52,7 @@ export default function RootLayout({
       <body>
         <ConsentScript />
         <Header menus={getNavMenus()} />
+        <NoticeBand notice={notice} buildDay={buildDay} />
         <main>{children}</main>
         <Footer />
         <StickyBar />

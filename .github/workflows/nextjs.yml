@@ -9,8 +9,15 @@ on:
   push:
     branches: ["main"]
 
-  # Allows you to run this workflow manually from the Actions tab
+  # Allows you to run this workflow manually from the Actions tab. auto-merge-shop-agent.yml also starts it this way after
+  # merging a shop-bot data pull request (a GITHUB_TOKEN merge does not fire `push`).
   workflow_dispatch:
+
+  # Notices, offers and closures in data/*.json end at midnight London. Rebuild just after it (23:10 UTC in summer, 00:10 UTC in
+  # winter) so an ended one leaves the HTML too; the browser already hides it from the first second.
+  schedule:
+    - cron: "10 23 * * *"
+    - cron: "10 0 * * *"
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -73,11 +80,15 @@ jobs:
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
-      # A broken edit of data/services.json stops here and the live site stays as it was (Q4).
-      - name: Validate services.json
-        run: node scripts/validate-services.mjs
+      # A broken edit of data/services.json or of any shop-bot data file (data/hours, closures, notice, faq-extra, photos,
+      # promotions .json) stops here and the live site stays as it was (Q4).
+      - name: Validate data files
+        run: npm run validate
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
+      # out/build.json: the commit and a hash of each shop-bot data file; the bot reads it to confirm "live".
+      - name: Write build.json
+        run: node scripts/write-build-json.mjs
       # Old Wix URLs keep working after the domain switch (Q28): stubs are written into out/
       # after next build, so they never enter the route tree or the sitemap, then checked.
       - name: Build redirect stubs

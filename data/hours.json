@@ -1,0 +1,33 @@
+{
+  "updated_at": "2026-12-21T12:00:00Z",
+  "hours": {
+    "Monday": {
+      "opens": "10:00",
+      "closes": "20:00"
+    },
+    "Tuesday": {
+      "opens": "10:00",
+      "closes": "20:00"
+    },
+    "Wednesday": {
+      "opens": "10:00",
+      "closes": "20:00"
+    },
+    "Thursday": {
+      "opens": "10:00",
+      "closes": "20:00"
+    },
+    "Friday": {
+      "opens": "10:00",
+      "closes": "20:00"
+    },
+    "Saturday": {
+      "opens": "10:00",
+      "closes": "20:00"
+    },
+    "Sunday": {
+      "opens": "11:00",
+      "closes": "20:00"
+    }
+  }
+}

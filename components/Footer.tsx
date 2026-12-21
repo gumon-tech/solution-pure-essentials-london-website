@@ -5,6 +5,8 @@ import WhatsAppIcon from "./WhatsAppIcon";
 import { CookieSettingsButton } from "./ConsentBanner";
 import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
 import { SITE } from "@/lib/site";
+import { closuresForBuild } from "@/lib/closures-data";
+import { closureLabel } from "@/lib/hours-text";
 import ReadMoreLink from "./ReadMoreLink";
 import { getStoryPage, storyShortTitle } from "@/lib/stories";
 import { titleCase } from "@/lib/titleCase";
@@ -43,6 +45,11 @@ export default function Footer() {
                 ))}
               </tbody>
             </table>
+            {closuresForBuild().map((c) => (
+              <p key={c.code} data-closure-foot={c.code} className="mt-2 text-sm font-medium text-espresso">
+                {closureLabel(c)}
+              </p>
+            ))}
           </div>
 
           <div>

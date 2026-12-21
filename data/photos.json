@@ -1,0 +1,14 @@
+{
+  "updated_at": "2026-12-21T12:00:00Z",
+  "images": [],
+  "slots": {
+    "home.hero": null,
+    "home.card.face": null,
+    "home.card.body": null,
+    "home.card.laser": null,
+    "home.card.wellness": null,
+    "home.clinic": null,
+    "home.closing": null,
+    "contact.welcome": null
+  }
+}

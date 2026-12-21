@@ -17,6 +17,7 @@ export default function Hero({ h1 }: { h1: string }) {
               so it is capped on a stacked mobile layout to keep the h1 near the fold. */}
           <Picture
             slot="real-reception"
+            photoSlot="home.hero"
             sizes="(min-width: 1024px) 50vw, 100vw"
             priority
             className="rounded-arch mx-auto max-h-[60vh] w-full object-cover lg:max-h-[700px]"

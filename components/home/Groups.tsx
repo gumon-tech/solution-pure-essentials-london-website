@@ -65,6 +65,7 @@ export default function Groups() {
               >
                 <Picture
                   slot={card.slot}
+                  photoSlot={`home.card.${card.id}`}
                   sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
                   className="rounded-arch w-full object-cover"
                 />
