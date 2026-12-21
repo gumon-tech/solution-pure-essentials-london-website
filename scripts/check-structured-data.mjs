@@ -43,8 +43,10 @@ function loadSite() {
   const src = readText("lib/site.ts");
 
   const address = stringField(src, "address");
-  const email = stringField(src, "email");
-  const phoneSchema = stringField(src, "phoneSchema");
+  // email and phone now live in lib/contact.ts (SITE reads them from there)
+  const contactSrc = readText("lib/contact.ts");
+  const email = stringField(contactSrc, "email");
+  const phoneSchema = stringField(contactSrc, "phoneSchema");
 
   const hoursBlockMatch = /hours:\s*\[([\s\S]*?)\n\s*\],/.exec(src);
   if (!hoursBlockMatch) throw new Error("lib/site.ts: hours array not found");
