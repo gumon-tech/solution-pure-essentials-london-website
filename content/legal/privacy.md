@@ -72,9 +72,9 @@ WhatsApp is run by Meta. When you message us on WhatsApp, Meta processes your me
 information about it, such as your phone number and when you sent it.
 
 If you use a WhatsApp button on this website, WhatsApp opens on your device with a short message already
-typed. The message may name the treatment you were looking at. Each message ends with a short code, such as
-[web-T], that tells us which part of the website you came from. If you reached this website from one of
-our Google ads, the code is [web-AD] instead, wherever you click. The website works that out from the web
+typed. The message may name the treatment you were looking at. Each message ends with a short code in square
+brackets, such as web-T, that tells us which part of the website you came from. If you reached this website from one of
+our Google ads, the code is web-AD instead, wherever you click. The website works that out from the web
 address you arrived on and keeps it only while the page is open in your browser: it does not store it on
 your device or send it to us or anyone else. Nothing is sent until you press send, and this website does not
 know whether you did. You can change or delete the words and the code before you send; your enquiry is not
