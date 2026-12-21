@@ -43,10 +43,25 @@ export const TAG_AT_END = / \[web-([A-Z]{1,2})\]$/;
 
 const PEL = "Hi Pure Essentials,";
 
+/**
+ * "a HIFU Face", "an Acne Facial", "an IPL ...", "a One ...". Vowel letters take "an", with the
+ * sound exceptions below; short all-capital acronyms are judged by how their first letter is said.
+ */
+export function withArticle(name: string): string {
+  const w = name.trim().split(/\s+/)[0] ?? "";
+  let an: boolean;
+  if (/^(8|11|18)/.test(w)) an = true;
+  else if (/^\d/.test(w)) an = false;
+  else if (/^(one|once|use|usu|uni|eu|ur[ai])/i.test(w) || /^hifu$/i.test(w)) an = false;
+  else if (/^[A-Z]{2,3}$/.test(w)) an = /^[AEFHILMNORSX]/.test(w);
+  else an = /^[aeiou]/i.test(w);
+  return `${an ? "an" : "a"} ${name.trim()}`;
+}
+
 export const MSG = {
   book: `${PEL} I'd like to book a treatment please.`,
   question: `${PEL} I have a question please.`,
-  service: (name: string) => `${PEL} I'd like to book ${name} please.`,
+  service: (name: string) => `${PEL} I'd like to book ${withArticle(name)} please.`,
   quote: (name: string) => `${PEL} I'd like a quote for ${name} please.`,
   offer: (period: string, name: string, priceText: string) =>
     `${PEL} I'd like to book the ${period} offer: ${name}, ${priceText} please.`,
