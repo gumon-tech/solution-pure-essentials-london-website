@@ -86,7 +86,7 @@ const BOT_BOOKS = new Set([
   // carboxytherapy
   "carboxytherapy_body", "aesthetics_body_carboxytherapy",
   // HIFU face
-  "aesthetics_1_hifu", "full_face_chin_neck", "hifu_cheek_jawline_neck", "hifu_eyes", "hifu_smile_line",
+  "aesthetics_1_hifu", "full_face_chin_neck", "hifu_cheek_jawline_neck", "hifu_eyes",
   // facials
   "hydrofacial", "aesthetics_1_hydro_facial", "facials_1_diamondtome_microdermabrasion",
   "diamondtome_microdermabrasion_1_hr",
