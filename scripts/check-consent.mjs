@@ -5,9 +5,19 @@
 //
 // Usage: CHECK_CONSENT_URL=http://localhost:4737 node scripts/check-consent.mjs
 
+import { readFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { chromium } from "playwright";
 
 const BASE_URL = process.env.CHECK_CONSENT_URL || "http://localhost:4737";
+
+// The cookies the visitor is told about: the names in the table of content/legal/privacy.md, read from the file so the
+// two cannot drift. Only these may exist, and only after Accept.
+const DISCLOSED = [...readFileSync("content/legal/privacy.md", "utf8").matchAll(/^\| (\w+) \| Google/gm)].map((m) => m[1]);
+if (!DISCLOSED.length) throw new Error("no cookie table found in content/legal/privacy.md");
+
+const GOOGLE_ADS = /googletagmanager\.com|googleadservices\.com|doubleclick\.net|google\.[a-z.]+\/(pagead|ccm|rmkt)/;
 
 let hadMismatch = false;
 
@@ -56,6 +66,51 @@ async function bannerVisible(page) {
     .getByRole("dialog", { name: "Cookies" })
     .isVisible()
     .catch(() => false);
+}
+
+/**
+ * Advertising cookies come only after consent, in the order a visitor can meet them: page open, Reject, reload, another page,
+ * then Accept in a new visit. Reads the browser's whole cookie jar (every domain, not only document.cookie of this site)
+ * and every request to Google's ad hosts.
+ */
+async function checkAdsOnlyAfterConsent(browser, url) {
+  const visit = async () => {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    const requests = [];
+    context.on("request", (r) => GOOGLE_ADS.test(r.url()) && requests.push(r.url()));
+    await page.goto(BASE_URL + url, { waitUntil: "networkidle" });
+    return { context, page, requests };
+  };
+  const nothing = async ({ context, requests }, when) => {
+    const cookies = (await context.cookies()).map((c) => `${c.name} (${c.domain})`);
+    log(`${url} ${when}: cookies, Google ad requests`, [cookies, requests.length]);
+    if (cookies.length) fail(`${url} ${when}: cookies without consent: ${cookies.join(", ")}`);
+    if (requests.length) fail(`${url} ${when}: Google ad request without consent: ${requests[0]}`);
+  };
+
+  const refused = await visit();
+  await refused.page.waitForTimeout(2500);
+  await nothing(refused, "before a choice");
+  await refused.page.getByRole("button", { name: "Reject" }).click();
+  await refused.page.waitForTimeout(2500);
+  await nothing(refused, "after Reject");
+  await refused.page.reload({ waitUntil: "networkidle" });
+  await refused.page.goto(BASE_URL + "/treatments/", { waitUntil: "networkidle" });
+  await refused.page.waitForTimeout(1000);
+  await nothing(refused, "after Reject, reload and another page");
+  await refused.context.close();
+
+  const accepted = await visit();
+  await nothing(accepted, "new visit, before Accept");
+  await accepted.page.getByRole("button", { name: "Accept" }).click();
+  await accepted.page.waitForTimeout(4000);
+  const jar = await accepted.context.cookies();
+  log(`${url} after Accept: cookies`, jar.map((c) => `${c.name} (${c.domain})`));
+  if (!accepted.requests.length) fail(`${url}: Accept did not load the Google Ads tag, so this run proves nothing about it`);
+  const unknown = jar.filter((c) => !DISCLOSED.includes(c.name));
+  if (unknown.length) fail(`${url} after Accept: cookies not in the privacy notice: ${unknown.map((c) => `${c.name} (${c.domain})`).join(", ")}`);
+  await accepted.context.close();
 }
 
 async function checkFreshContextIsEmpty(browser, path) {
@@ -142,14 +197,18 @@ async function main() {
   }
 
   await page.getByRole("button", { name: "Accept" }).click();
-  await page.waitForTimeout(200);
+  await page.waitForTimeout(2500);
 
   const afterAccept = await readStorage(page);
   log("storage after Accept", afterAccept);
-  if (afterAccept.documentCookie !== "") {
-    fail(
-      `after Accept, cookies should still be empty (no tag loaded), got "${afterAccept.documentCookie}"`
-    );
+  // Accept loads the Google Ads tag (Q17), which may set the cookies listed in
+  // content/legal/privacy.md. Any other cookie is undisclosed and fails.
+  const undisclosed = afterAccept.documentCookie
+    .split(";")
+    .map((c) => c.split("=")[0].trim())
+    .filter((name) => name && !DISCLOSED.includes(name));
+  if (undisclosed.length) {
+    fail(`after Accept, cookies not listed in the privacy notice: ${undisclosed.join(", ")}`);
   }
 
   const consentAfterAccept = await page.evaluate(() =>
@@ -190,12 +249,16 @@ async function main() {
   // --- 6: fresh context on /?gclid=TEST, storage still empty before choice ---
   await checkFreshContextIsEmpty(browser, "/?gclid=TEST");
 
+  // --- 6b: nothing from Google before consent, whole cookie jar and network ---
+  await checkAdsOnlyAfterConsent(browser, "/");
+  await checkAdsOnlyAfterConsent(browser, "/?gclid=TEST");
+
   // --- 7: screenshots at 390 and 1440, and button-equality check ---
   {
     const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const mobilePage = await mobileContext.newPage();
     await mobilePage.goto(BASE_URL + "/", { waitUntil: "networkidle" });
-    await mobilePage.screenshot({ path: "/tmp/pweb-q16-390.png" });
+    await mobilePage.screenshot({ path: path.join(os.tmpdir(), "pweb-q16-390.png") });
 
     const acceptBox390 = await mobilePage.getByRole("button", { name: "Accept" }).boundingBox();
     const rejectBox390 = await mobilePage.getByRole("button", { name: "Reject" }).boundingBox();
@@ -233,7 +296,7 @@ async function main() {
     const desktopContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const desktopPage = await desktopContext.newPage();
     await desktopPage.goto(BASE_URL + "/", { waitUntil: "networkidle" });
-    await desktopPage.screenshot({ path: "/tmp/pweb-q16-1440.png" });
+    await desktopPage.screenshot({ path: path.join(os.tmpdir(), "pweb-q16-1440.png") });
 
     const acceptBox1440 = await desktopPage.getByRole("button", { name: "Accept" }).boundingBox();
     const rejectBox1440 = await desktopPage.getByRole("button", { name: "Reject" }).boundingBox();

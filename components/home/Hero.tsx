@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Picture from "@/components/Picture";
-import { waSite } from "@/lib/site";
+import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
 
 // Copy verbatim from content/home.md's "## hero" section.
 const SENTENCE =
@@ -17,6 +17,7 @@ export default function Hero({ h1 }: { h1: string }) {
               so it is capped on a stacked mobile layout to keep the h1 near the fold. */}
           <Picture
             slot="real-reception"
+            photoSlot="home.hero"
             sizes="(min-width: 1024px) 50vw, 100vw"
             priority
             className="rounded-arch mx-auto max-h-[60vh] w-full object-cover lg:max-h-[700px]"
@@ -29,7 +30,7 @@ export default function Hero({ h1 }: { h1: string }) {
 
           <div className="rise-in rise-delay-2 mt-8 flex flex-wrap gap-4">
             <a
-              href={waSite("SITE-HOME")}
+              href={buildWhatsAppLink(MSG.book, TAG.hero)}
               target="_blank"
               rel="noopener"
               className="pill hidden items-center justify-center rounded-full bg-oak px-6 py-3 font-body text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream md:inline-flex"

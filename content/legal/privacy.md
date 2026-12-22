@@ -71,9 +71,18 @@ another company, which handles your messages under its own terms and privacy not
 WhatsApp is run by Meta. When you message us on WhatsApp, Meta processes your message and
 information about it, such as your phone number and when you sent it.
 
-If you use a WhatsApp button on this website, the message box opens with some words already typed.
-Those words name the treatment you were looking at, or the part of the site you used, and a short
-reference code. This helps us answer you. You can change or delete the words before you send.
+If you use a WhatsApp button on this website, WhatsApp opens on your device with a short message already
+typed. The message may name the treatment you were looking at. Each message ends with a short code in square
+brackets, such as web-T, that tells us which part of the website you came from. If you reached this website from one of
+our Google ads, the code is web-AD instead, wherever you click. The website works that out from the web
+address you arrived on and keeps it only while the page is open in your browser: it does not store it on
+your device or send it to us or anyone else. Nothing is sent until you press send, and this website does not
+know whether you did. You can change or delete the words and the code before you send; your enquiry is not
+affected.
+
+Some replies on WhatsApp may be sent by an automated booking assistant. It is provided by Gumon
+Technology, which handles your messages on our behalf. A member of the team can step in at any time; ask in
+the chat if you would like to speak to a person.
 
 We read and keep the chat so we can answer you and arrange your appointment.
 
@@ -154,13 +163,14 @@ We advertise on Google. If you press Accept, the website loads the Google Ads ta
 which adverts lead people to contact us or book. It records that you clicked our WhatsApp,
 Treatwell, email or phone link. It does not record what you write or say after that click.
 
-When we checked on 16 October 2026, pressing Accept set these cookies:
+When we checked on 22 December 2026, pressing Accept set these cookies:
 
 | Cookie | Set by | Why | How long |
 |---|---|---|---|
 | _gcl_au | Google Ads, on this website | Links a click on our link to an earlier visit | 90 days |
 | _gcl_aw | Google Ads, on this website, only if you arrived from one of our Google adverts | Links your visit to the advert you clicked | 90 days |
 | GCL_AW_P | Google, on google.com, googleadservices.com and doubleclick.net, only if you arrived from one of our Google adverts | The same, on Google's own sites | 90 days |
+| test_cookie | Google, on doubleclick.net | Checks whether your browser accepts cookies | 15 minutes |
 
 Google receives your IP address and details of your browser when the tag loads. Google explains
 how it uses this information in its own privacy notice.

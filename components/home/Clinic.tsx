@@ -1,11 +1,11 @@
 import Picture from "@/components/Picture";
 import ReadMoreLink from "@/components/ReadMoreLink";
 import { SITE } from "@/lib/site";
+import { hoursInline } from "@/lib/hours-text";
 import ArchOrnament from "@/components/ArchOrnament";
 
-// Verbatim from content/home.md's "## the-clinic" section.
-const SENTENCE =
-  "Pure Essentials London is a salon and clinic at 155 King's Cross Road, WC1X 9BN. Open Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00. Consultations are free.";
+// From content/home.md's "## the-clinic" section; the hours follow data/hours.json.
+const SENTENCE = `Pure Essentials London is a salon and clinic at 155 King's Cross Road, WC1X 9BN. Open ${hoursInline(SITE.hours)}. Consultations are free.`;
 
 export default function Clinic() {
   return (
@@ -13,6 +13,7 @@ export default function Clinic() {
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
         <Picture
           slot="room-products"
+          photoSlot="home.clinic"
           sizes="(min-width: 1024px) 50vw, 100vw"
           className="reveal rounded-arch w-full object-cover"
         />

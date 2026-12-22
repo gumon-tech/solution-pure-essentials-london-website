@@ -27,7 +27,7 @@ Pure Essentials London is a salon and clinic at 155 King's Cross Road, WC1X 9BN.
 
 ## arriving
 
-Open Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00. The photographs in this section show treatment rooms at Pure Essentials London.
+Open {{hours}}. The photographs in this section show treatment rooms at Pure Essentials London.
 
 [image: room-warm]
 
@@ -63,7 +63,7 @@ To book again, message us on WhatsApp. You can also book through Treatwell. The 
 155 King's Cross Road, London WC1X 9BN.
 
 **When Are You Open?**
-Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00.
+{{hours}}.
 
 **Is the Consultation Free?**
 Yes. Consultations are free.

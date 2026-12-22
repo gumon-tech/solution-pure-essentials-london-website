@@ -4,7 +4,7 @@
 import data from "@/data/offers.json";
 import { liveServices } from "@/lib/services";
 import { getRowDescriptions } from "@/lib/row-descriptions";
-import { waSite } from "@/lib/site";
+import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
 
 export interface Offer {
   id: string;
@@ -24,6 +24,9 @@ export interface Offer {
 }
 
 export const OFFER_PERIOD: string = data.period;
+
+/** False while the shop bot does not know the offers yet: the cards show, without their own WhatsApp button. */
+export const OFFER_BUTTONS: boolean = data.booking_button;
 
 export function liveOffers(): Offer[] {
   const rows = liveServices();
@@ -51,7 +54,7 @@ export function liveOffers(): Offer[] {
         video: o.video,
         poster: o.poster,
         videoLabel: o.video_label,
-        whatsapp: waSite(o.ref, `the ${OFFER_PERIOD} offer: ${name}, ${priceText}`),
+        whatsapp: buildWhatsAppLink(MSG.offer(OFFER_PERIOD, name, priceText), TAG.offer),
       };
     });
 }

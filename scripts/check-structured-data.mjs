@@ -43,14 +43,26 @@ function loadSite() {
   const src = readText("lib/site.ts");
 
   const address = stringField(src, "address");
-  const email = stringField(src, "email");
-  const phoneSchema = stringField(src, "phoneSchema");
+  // email and phone now live in lib/contact.ts (SITE reads them from there)
+  const contactSrc = readText("lib/contact.ts");
+  const email = stringField(contactSrc, "email");
+  const phoneSchema = stringField(contactSrc, "phoneSchema");
 
-  const hoursBlockMatch = /hours:\s*\[([\s\S]*?)\n\s*\],/.exec(src);
-  if (!hoursBlockMatch) throw new Error("lib/site.ts: hours array not found");
-  const hours = [...hoursBlockMatch[1].matchAll(/\{\s*days:\s*"([^"]*)",\s*time:\s*"([^"]*)"\s*\}/g)].map(
-    (m) => ({ days: m[1], time: m[2] }),
-  );
+  // SITE.hours = rows from data/hours.json (runs of consecutive days with the same hours) + the fixed "Bank Holidays" row.
+  const week = JSON.parse(readText("data/hours.json")).hours;
+  const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const runs = [];
+  for (const d of DAY_NAMES) {
+    const h = week[d];
+    const key = h ? `${h.opens} to ${h.closes}` : "Closed";
+    const last = runs[runs.length - 1];
+    if (last && last.time === key) last.days.push(d);
+    else runs.push({ time: key, days: [d] });
+  }
+  const hours = runs.map((r) => ({ days: r.days.length > 1 ? `${r.days[0]} to ${r.days[r.days.length - 1]}` : r.days[0], time: r.time }));
+  const bank = /\{\s*days:\s*"(Bank Holidays)",\s*time:\s*"([^"]*)"\s*\}/.exec(src);
+  if (!bank) throw new Error("lib/site.ts: Bank Holidays row not found");
+  hours.push({ days: bank[1], time: bank[2] });
 
   const companyBlockMatch = /company:\s*\{([\s\S]*?)\n\s*\},/.exec(src);
   if (!companyBlockMatch) throw new Error("lib/site.ts: company block not found");
@@ -87,7 +99,7 @@ function expectedFromSite(site) {
   const addressLocality = localityAndPostcode.slice(0, postcodeMatch.index).trim();
 
   const openingHours = site.hours
-    .filter((row) => !/bank holiday/i.test(row.days))
+    .filter((row) => row.time !== "Closed" && !/bank holiday/i.test(row.days))
     .map((row) => {
       const [opens, closes] = row.time.split(" to ").map((t) => t.trim());
       const days = expandDays(row.days);

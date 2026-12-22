@@ -1,4 +1,5 @@
 import { IMAGES, type ImageSlot } from "@/lib/images";
+import { photoForSlot } from "@/lib/photos";
 
 export interface PictureProps {
   /** Key into lib/images.ts IMAGES; supplies alt, ratio, width, height and srcset. */
@@ -9,6 +10,8 @@ export interface PictureProps {
   priority?: boolean;
   /** e.g. "rounded-arch" for an arch mask. */
   className?: string;
+  /** A named place data/photos.json may fill with a bot-added photo (scripts/lib/photo-slots.json). */
+  photoSlot?: string;
   "aria-hidden"?: boolean;
 }
 
@@ -23,9 +26,31 @@ export default function Picture({
   sizes,
   priority = false,
   className = "",
+  photoSlot,
   ...rest
 }: PictureProps) {
   const entry = IMAGES[slot];
+  const photo = photoSlot ? photoForSlot(photoSlot) : null;
+  if (photo) {
+    // Bot-added photo: one WebP pair (800w and 1600w), no AVIF/JPEG variants.
+    return (
+      <picture>
+        <img
+          src={`/img/${photo.key}-800.webp`}
+          srcSet={`/img/${photo.key}-800.webp ${photo.w800}w, /img/${photo.key}-1600.webp ${photo.w}w`}
+          sizes={sizes}
+          alt={photo.alt}
+          width={photo.w}
+          height={photo.h}
+          fetchPriority={priority ? "high" : undefined}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          className={className}
+          {...rest}
+        />
+      </picture>
+    );
+  }
 
   return (
     <picture>

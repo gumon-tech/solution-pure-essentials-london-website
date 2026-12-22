@@ -5,6 +5,7 @@
 // aggregateRating/review (not allowed), and no service offers -- those are carried
 // per-family by components/FamilyPage.tsx's own JSON-LD blocks.
 import { SITE } from "@/lib/site";
+import { closuresForStructuredData } from "@/lib/closures-data";
 import { IMAGES } from "@/lib/images";
 import { liveServices } from "@/lib/services";
 import type { FamilyPage } from "@/lib/family-pages";
@@ -80,12 +81,23 @@ function expandDays(days: string): string[] {
   throw new Error(`SITE.hours day range "${days}" is not a recognised single day or "X to Y" range`);
 }
 
+/** Google's "holiday hours" from data/closures.json: a closed day is opens 00:00 closes 00:00 (schema.org's way to say closed). */
+function specialOpeningHours() {
+  return closuresForStructuredData().map((c) => ({
+    "@type": "OpeningHoursSpecification" as const,
+    validFrom: c.from,
+    validThrough: c.to,
+    opens: c.hours ? c.hours.opens : "00:00",
+    closes: c.hours ? c.hours.closes : "00:00",
+  }));
+}
+
 /** Builds openingHoursSpecification from SITE.hours, skipping any row whose days
  * mention "Bank Holiday" -- Bank Holidays is not one of schema.org's dayOfWeek
  * values, so that row is not a schema day (per the Q18 brief). */
 function openingHoursSpecification(): OpeningHoursSpecification[] {
   return SITE.hours
-    .filter((row) => !/bank holiday/i.test(row.days))
+    .filter((row) => !/bank holiday/i.test(row.days) && row.time !== "Closed")
     .map((row) => {
       const [opens, closes] = row.time.split(" to ").map((t) => t.trim());
       if (!opens || !closes) {
@@ -161,6 +173,7 @@ export function clinicJsonLd() {
     image: `${SITE.url}${homeHero.fallback}`,
     address: parseAddress(SITE.address),
     openingHoursSpecification: openingHoursSpecification(),
+    ...(closuresForStructuredData().length ? { specialOpeningHoursSpecification: specialOpeningHours() } : {}),
     sameAs: [SITE.instagram],
     priceRange: priceRange(),
     identifier: {

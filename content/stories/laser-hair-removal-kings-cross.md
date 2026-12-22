@@ -86,7 +86,7 @@ You leave with clear aftercare advice and can message us with any question.
 155 King's Cross Road, London WC1X 9BN.
 
 **When Are You Open?**
-Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00.
+{{hours}}.
 
 **How Much Does Hair Removal Cost?**
 IPL starts at £25 for a small area and Laser at £35 for a medium area. Every option is listed on this page.

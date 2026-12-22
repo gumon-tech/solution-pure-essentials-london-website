@@ -26,6 +26,7 @@
 // marked read-only / not for this page), so it cannot reproduce that per-row choice
 // without inventing a tiebreak.
 import { liveServices, waLink, type Service } from "./services";
+import { TAG } from "./whatsapp";
 import { GROUPS, type CategoryId, type GroupId } from "./groups";
 import { IMAGES } from "./images";
 import { FAMILIES } from "./families";
@@ -172,7 +173,7 @@ function toRow(s: Service): TreatmentRow {
     priceFrom: s.price_from,
     duration: s.duration,
     description: getRowDescriptions().rows.get(s.slug) ?? null,
-    waHref: waLink(name, s.slug),
+    waHref: waLink(name, TAG.menu),
     waAriaLabel: `Ask about ${name} on WhatsApp`,
   };
 }

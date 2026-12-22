@@ -1,6 +1,6 @@
 import Link from "next/link";
 import WhatsAppIcon from "./WhatsAppIcon";
-import { waSite } from "@/lib/site";
+import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
 
 const BUTTON_BASE =
   "pill flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-espresso px-4 py-3 text-sm font-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream";
@@ -21,7 +21,7 @@ export default function StickyBar() {
         style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom, 0px))" }}
       >
         <a
-          href={waSite("SITE-STICKY")}
+          href={buildWhatsAppLink(MSG.book, TAG.sticky)}
           target="_blank"
           rel="noopener"
           className={`${BUTTON_BASE} bg-espresso text-cream hover:bg-cocoa`}

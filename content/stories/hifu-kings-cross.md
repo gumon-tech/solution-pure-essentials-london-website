@@ -80,7 +80,7 @@ You leave with clear aftercare advice and can message us with any question.
 155 King's Cross Road, London WC1X 9BN.
 
 **When Are You Open?**
-Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00.
+{{hours}}.
 
 **How Much Does HIFU Cost?**
 Face and neck options run from £150 for the smile lines to £560 for full face, chin and neck. Every option is listed on this page.

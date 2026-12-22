@@ -4,14 +4,16 @@ import InfoPanel from "@/components/contact/InfoPanel";
 import GettingHere from "@/components/contact/GettingHere";
 import MapSection from "@/components/contact/MapSection";
 import RoomsRow from "@/components/contact/RoomsRow";
+import FaqExtra from "@/components/FaqExtra";
 import JsonLd from "@/components/JsonLd";
 import { clinicJsonLd } from "@/lib/structured-data";
+import { SITE } from "@/lib/site";
+import { hoursInline } from "@/lib/hours-text";
 
-// Title and description from content/contact.md's front matter.
+// Title and description from content/contact.md's front matter; the hours follow data/hours.json.
 export const metadata: Metadata = {
   title: "Contact and Hours, King's Cross | Pure Essentials London",
-  description:
-    "Find us at 155 King's Cross Road, London WC1X 9BN. Open Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00.",
+  description: `Find us at 155 King's Cross Road, London WC1X 9BN. Open ${hoursInline(SITE.hours)}.`,
   alternates: {
     canonical: "/contact/",
   },
@@ -28,6 +30,7 @@ export default function ContactPage() {
       <GettingHere />
       <MapSection />
       <RoomsRow />
+      <FaqExtra />
     </main>
   );
 }
