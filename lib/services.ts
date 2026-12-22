@@ -73,11 +73,37 @@ export function servicesByCategory(): Record<string, Service[]> {
 }
 
 /**
- * Treatments the shop bot never books by itself: it hands injections, fillers, IV drips, PRP and mesotherapy to the team for a
- * consultation first (its "consultation_first" rule). Their buttons say "Ask on WhatsApp"; every other row says "Book on WhatsApp".
+ * The rows the shop bot can book in chat. It books only what is on the clinic's own Treatwell menu, matched by name with that menu
+ * on 2026-12-22, and never injections, fillers, IV drips, PRP or mesotherapy: those go to the team for a consultation first.
+ * These rows say "Book on WhatsApp"; every other row, a new one included, says "Ask on WhatsApp".
+ * To move a row, see that its name is on the menu, then add its slug here.
  */
-export function askFirst(s: Pick<Service, "slug" | "name" | "category">): boolean {
-  return s.category === "skinboosters" || /mesotherapy|inject|filler|profhilo|\bprp\b|platelet|\biv\b/i.test(`${s.name} ${s.slug.replaceAll("_", " ")}`);
+const BOT_BOOKS = new Set([
+  // body
+  "3d_lipo", "cryoelectrolipolysis_one_area", "cryoelectrolipolysis_two_areas", "cryoelectrolipolysis_three_areas", "emsculpt",
+  "hifu_small_area_knees_armpit_bust_lift", "hifu_med_area_flappy_arms_lovehandle", "large_area_outer_thighs_full_stomach",
+  "aesthetics_1_emsculpt", "aesthetics_body_3d_lipo", "aesthetics_body_emsculpt", "aesthetics_body_hifu_body",
+  // carboxytherapy
+  "collagen", "carboxytherapy_face_eyes_45", "carboxytherapy_body", "aesthetics_body_carboxytherapy",
+  // HIFU face
+  "aesthetics_1_hifu", "full_face_chin_neck", "full_face_neck", "hifu_cheek_jawline_neck", "hifu_eyes", "hifu_smile_line", "neck",
+  // facials
+  "hydrofacial", "aesthetics_1_hydro_facial", "brightening_and_glowing_facial", "facials_1_diamondtome_microdermabrasion",
+  "diamondtome_microdermabrasion_1_hr",
+  // skin and laser
+  "microneedling_face", "aesthetics_1_microneedling", "radio_frequency_indiba", "radio_frequency_indiba_full_back_leg",
+  "aesthetics_body_indiba_deep_beauty", "thermal_peel_rejuvenations", "aesthetics_1_ipl_intense_pulsed_light",
+  // massage and head spa
+  "face_massage", "foot_leg_massage", "swedish_massage", "swedish_massage_1_hr", "tension_neck_sculp_massage_intense",
+  "therapeutic_lymphatic_drainage_massage", "therapeutic_lymphatic_drainage_massage_1", "head_spa_ritual", "head_spa_exotic",
+  // men's waxing (Half Back is not on the menu)
+  "men_s_waxing_eyebrow", "men_s_waxing_full_arm", "men_s_waxing_full_leg", "men_s_waxing_half_arm", "men_s_waxing_half_chest",
+  "men_s_waxing_full_back", "men_s_waxing_half_leg", "men_s_waxing_shoulder", "men_s_waxing_stomach",
+]);
+
+/** True when the row's button says "Ask on WhatsApp": the shop bot cannot book it by itself. */
+export function askFirst(s: Pick<Service, "slug" | "category">): boolean {
+  return s.category !== "waxing-ladies" && !BOT_BOOKS.has(s.slug);
 }
 
 export interface WaButton {
@@ -87,7 +113,7 @@ export interface WaButton {
 }
 
 /** The WhatsApp button of one service row: link, visible words and accessible name; tag says which surface it is on. */
-export function waButton(s: Pick<Service, "slug" | "name" | "category">, name: string, tag: string): WaButton {
+export function waButton(s: Pick<Service, "slug" | "category">, name: string, tag: string): WaButton {
   const ask = askFirst(s);
   const waLabel = ask ? "Ask on WhatsApp" : "Book on WhatsApp";
   return { waHref: buildWhatsAppLink(ask ? MSG.ask(name) : MSG.service(name), tag), waLabel, waAriaLabel: `${waLabel}: ${name}` };

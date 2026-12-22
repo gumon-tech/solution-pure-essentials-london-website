@@ -19,9 +19,7 @@
 //     slug" -- e.g. set 3's "Day | Hours") appear verbatim in the visible text
 //   - hard checks on the visible text: no leaked "#", "|", "[image", "Button (", "**",
 //     "£ " + digit, "GBP ", "include VAT", or botox/botulinum/lidocaine
-//   - every visible link whose text contains "Treatwell" has an href starting with
-//     https://www.treatwell.co.uk/ (fails if a page's md has a Treatwell button but 0
-//     such links are found)
+//   - (Treatwell links are gone from the site; scripts/check-booking-buttons.mjs guards that)
 //   - the room-photo sentence ("The photographs in this section show treatment rooms
 //     at Pure Essentials London.") appears only in a section whose every [image: ...]
 //     is a real room slot (room-warm, room-trolley, room-analyser, room-couch)
@@ -128,14 +126,12 @@ function normalizeWhitespace(text) {
  *  - proseSentences: every sentence that must appear verbatim in the rendered page
  *  - priceRows: every {name, duration, price, slug} price-table data row
  *  - infoTableCells: every cell (verbatim) of every non-price table's data rows
- *  - hasTreatwellButton: whether any button line's text contains "Treatwell"
  *  - sections: every "## id" section in file order, with the image slots it holds and
  *    whether the room-photo sentence appears in its prose (for the room-photo rule)
  *  - recommendSentenceCount: occurrences of the "we will not recommend..." sentence */
 function parseStoryMarkdown(body) {
   const lines = body.split("\n");
   let imageLineCount = 0;
-  let hasTreatwellButton = false;
   const proseSentences = [];
   const priceRows = [];
   const infoTableCells = [];
@@ -174,7 +170,6 @@ function parseStoryMarkdown(body) {
     }
     const buttonMatch = /^- Button \((primary|secondary)\): (.+)$/.exec(line);
     if (buttonMatch) {
-      if (buttonMatch[2].includes("Treatwell")) hasTreatwellButton = true;
       i++;
       continue;
     }
@@ -228,7 +223,6 @@ function parseStoryMarkdown(body) {
     proseSentences,
     priceRows,
     infoTableCells,
-    hasTreatwellButton,
     sections,
     recommendSentenceCount,
   };
@@ -298,14 +292,6 @@ function extractWaLinkDecodedTexts(rawHtml) {
   });
 }
 
-/** Every <a href="...">visible text</a> in the built HTML, decoded and tag-stripped. */
-function extractLinks(rawHtml) {
-  return [...rawHtml.matchAll(/<a\b[^>]*\shref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({
-    href: m[1],
-    text: normalizeWhitespace(decodeEntities(stripTags(m[2]))),
-  }));
-}
-
 // --- main ----------------------------------------------------------------------------
 
 function main() {
@@ -349,8 +335,7 @@ function main() {
       proseSentences,
       priceRows,
       infoTableCells,
-      hasTreatwellButton,
-      sections,
+        sections,
       recommendSentenceCount,
     } = parseStoryMarkdown(body);
 
@@ -476,21 +461,6 @@ function main() {
     if (hardFailures.length) {
       for (const f of hardFailures) console.log(`    - ${f}`);
       problems.push(`${slug}: hard check(s) failed: ${hardFailures.join("; ")}`);
-    }
-
-    const treatwellLinks = extractLinks(rawHtml).filter((l) => l.text.includes("Treatwell"));
-    const treatwellLinksOk = treatwellLinks.filter((l) => l.href.startsWith("https://www.treatwell.co.uk/"));
-    console.log(
-      `  Treatwell links: ${treatwellLinksOk.length}/${treatwellLinks.length} with a treatwell.co.uk href` +
-        (hasTreatwellButton ? " (md has a Treatwell button)" : " (md has no Treatwell button)"),
-    );
-    if (treatwellLinks.length !== treatwellLinksOk.length) {
-      const bad = treatwellLinks.filter((l) => !l.href.startsWith("https://www.treatwell.co.uk/"));
-      for (const l of bad) console.log(`    - "${l.text}" -> ${l.href}`);
-      problems.push(`${slug}: Treatwell-labelled link(s) not pointing at https://www.treatwell.co.uk/`);
-    }
-    if (hasTreatwellButton && treatwellLinksOk.length === 0) {
-      problems.push(`${slug}: md has a Treatwell button but 0 matching links found in built HTML`);
     }
 
     console.log("");

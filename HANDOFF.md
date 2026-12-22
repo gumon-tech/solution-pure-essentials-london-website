@@ -31,7 +31,7 @@ chose the scope on the desk (`docs/plans/DESK-2026-09-13-website-move.md`, round
 Monday preview   3 pages, real content, live at https://pel.gumon.io
                    /            home
                    /services    every live service with its price, grouped
-                   /contact     address, hours, WhatsApp, Treatwell link, map
+                   /contact     address, hours, WhatsApp, map
 after Monday     one page per category, storytelling pages for SEO, privacy page,
                  consent banner then the Google tag, then the clinic's domain
 ```
@@ -96,7 +96,7 @@ https://wa.me/447767496803?text=<urlencoded>
 "Hi Pure Essentials, I'd like to ask about <service name>.\n\nRef: <SLUG>"
 ```
 Use the row's `slug` upper-cased as the Ref, and `Ref: SITE-HOME` / `SITE-CONTACT` for page-level
-buttons. Treatwell is the secondary route: one link on /contact and in the footer, not per service.
+buttons. No Treatwell links since 2026-12-22 (the clinic's order).
 
 ## Design brief from the client (Friday 2026-09-11, via the owner)
 
@@ -201,7 +201,7 @@ offers LIVE.** main 9004247 + ccfb18c, deploy run 41871136776 success (the 90042
 outage, superseded). Home section under the hero, new page /christmas-offers/ (in the sitemap), and a one-line note
 under Japanese Head Spa and Facials on /treatments/. Ritual Head Spa "Christmas price £49" (no was-price, KWS rule),
 Korean Glass Glow Facial "£79" with minimal copy (contents not described). Period in words; no end date. WhatsApp
-Ref XMAS-HEADSPA / XMAS-GLASSGLOW; Treatwell offered for other treatments only. Offer data in data/offers.json
+Ref XMAS-HEADSPA / XMAS-GLASSGLOW; other treatments on WhatsApp too. Offer data in data/offers.json
 (services.json unchanged; set status "ended" to take an offer down; ends null). [2026-12-22: Glass Glow now £80, as on
 Treatwell for korean glass skin Facial 60 minutes, and ends 2026-12-31 in the data only; the clinic has confirmed neither.] The clinic's two clips of 2026-11-04
 on the cards, sound removed: facial cut at 20.9 s before the Before/After frames and the old-Wix syringe end card
@@ -277,8 +277,8 @@ check `site-check` is required since 2026-12-22 (ruleset 30226729, no bypass). a
 GitHub refuses `pull_request_target` on public repositories by default (startup_failure), so the first version never ran.
 The bot's token must never get the Workflows permission.
 
-Booking buttons (the clinic's order, 2026-12-22): every booking button says "Book on WhatsApp". Services the bot hands to the team
-first say "Ask on WhatsApp" (askFirst in lib/services.ts). One button in the header from md up, one in the sticky bar below md.
+Booking buttons (the clinic's order, 2026-12-22): every booking button says "Book on WhatsApp". Rows the bot cannot book
+say "Ask on WhatsApp" (BOT_BOOKS in lib/services.ts lists the ones it can). No page links to Treatwell. One button in the header from md up, one in the sticky bar below md.
 /book-online/ is retired: noindex, no links to it, and it moves visitors to /treatments/ keeping the address's query, so ad visits
 still count. `scripts/check-booking-buttons.mjs` guards this in `npm run check`.
 

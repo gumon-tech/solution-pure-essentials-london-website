@@ -70,7 +70,7 @@ Yes. Consultations are free.
 Aesthetic treatments are for adults aged 18 and over.
 
 **How Do I Book?**
-Message us on WhatsApp. You can also book through Treatwell.
+Message us on WhatsApp.
 
 ## call-to-action
 
@@ -79,4 +79,4 @@ Message us on WhatsApp. You can also book through Treatwell.
 Message us on WhatsApp and we will reply during opening hours.
 
 - Button (primary): Book on WhatsApp
-- Button (secondary): Book on Treatwell
+- Button (secondary): See Treatments and Prices

@@ -30,7 +30,7 @@ again; that note is not a cookie and is not sent anywhere. The fonts are stored 
 itself, so your browser does not fetch them from anyone else.
 
 One thing on this website comes from another company, and it is described below: the map from
-Google Maps on the contact page. The WhatsApp, Treatwell, email and Instagram buttons
+Google Maps on the contact page. The WhatsApp, email and Instagram buttons
 are ordinary links; nothing is sent to those companies until you click one.
 
 ## Hosting
@@ -146,7 +146,7 @@ regulator for data protection. Its website is ico.org.uk.
 
 We advertise on Google. If you press Accept, the website loads the Google Ads tag so we can see
 which adverts lead people to contact us or book. It records that you clicked our WhatsApp,
-Treatwell, email or phone link. It does not record what you write or say after that click.
+email or phone link. It does not record what you write or say after that click.
 
 When we checked on 22 December 2026, pressing Accept set these cookies:
 

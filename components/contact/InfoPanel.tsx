@@ -58,11 +58,6 @@ export default function InfoPanel() {
                 {SITE.email}
               </a>
             </li>
-            <li>
-              <a href={SITE.treatwell} target="_blank" rel="noopener" className={LINK_CLASS}>
-                Book on Treatwell
-              </a>
-            </li>
           </ul>
         </div>
       </div>

@@ -108,3 +108,5 @@ M1  dig +short MX pureessentialslondon.com (2026-09-13)
 ## PEL approval and interim wording, 2026-09-13
 
 Approved under standing order A7 (lead repo brief section 15). PEL supplied verbatim: the GitHub logs sentence, the retention sentence (a criterion instead of fixed periods), and the cancellation sentence. "Last updated" is filled with the deploy date in ISO form at publish. The 3 sentences removed by the executor stay out until the clinic confirms them.
+
+2026-12-22 (the clinic's order through TWS): the site has no Treatwell link and no booking calendar any more. terms.md no longer names Treatwell; privacy.md keeps Treatwell only as a company that handles bookings made with it. Rows above that point to SITE.treatwell describe the site before that date.

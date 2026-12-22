@@ -22,9 +22,8 @@ h1: "Find Us"
 
 ## contact
 
-- WhatsApp: Message Us (button)
+- WhatsApp: Book on WhatsApp (button)
 - Email: info@pureessentialslondon.com
-- Link text: Book on Treatwell
 
 [image: room-couch]
 

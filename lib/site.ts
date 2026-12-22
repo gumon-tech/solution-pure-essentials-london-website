@@ -19,7 +19,6 @@ export const SITE = {
   phoneHref: CONTACT.phoneHref,
   phoneSchema: CONTACT.phoneSchema,
   instagram: "https://www.instagram.com/pureessentialslondon/",
-  treatwell: CONTACT.treatwellUrl,
   whatsappNumber: CONTACT.whatsappNumber,
   // Rows from data/hours.json, then the bank holiday line. It states no time: each bank holiday's own hours
   // are an entry in data/closures.json, which the footer, /contact/ and the JSON-LD show.

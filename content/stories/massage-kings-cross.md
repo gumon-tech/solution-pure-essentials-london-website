@@ -36,8 +36,6 @@ If you have a health condition, or you are unsure which Massage is right for you
 2. **Free Consultation.** We look at your goal and recommend what suits you.
 3. **Your Treatment.** Booked at a time that suits you. The duration of each option is listed below.
 
-You can also book through Treatwell.
-
 ## prices
 
 | Treatment | Duration | Price | Source slug |
@@ -78,7 +76,7 @@ From 20 minutes for the Tension Neck and Scalp Massage (Intense) to 1 hour for a
 Yes. Consultations are free.
 
 **How Do I Book?**
-Message us on WhatsApp. You can also book through Treatwell.
+Message us on WhatsApp.
 
 ## call-to-action
 
@@ -87,4 +85,4 @@ Message us on WhatsApp. You can also book through Treatwell.
 Message us on WhatsApp and we will reply during opening hours.
 
 - Button (primary): Book on WhatsApp
-- Button (secondary): Book on Treatwell
+- Button (secondary): See Treatments and Prices

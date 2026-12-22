@@ -62,7 +62,7 @@ export const MSG = {
   book: `${PEL} I'd like to book a treatment please.`,
   question: `${PEL} I have a question please.`,
   service: (name: string) => `${PEL} I'd like to book ${withArticle(name)} please.`,
-  /** For treatments the shop bot never books by itself (askFirst in lib/services.ts). */
+  /** For treatments the shop bot cannot book by itself (askFirst in lib/services.ts). */
   ask: (name: string) => `${PEL} I'd like to ask about ${name} please.`,
   quote: (name: string) => `${PEL} I'd like a quote for ${name} please.`,
   offer: (period: string, name: string, priceText: string) =>

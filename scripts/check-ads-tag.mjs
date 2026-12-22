@@ -7,7 +7,7 @@
 //   2 Reject: still no tag request and no cookie
 //   3 Accept: gtag.js loads, and the cookies it creates are listed (the
 //     privacy notice is written from this list, so print it whole)
-//   4 after Accept, a click on a WhatsApp, Treatwell, email and phone link
+//   4 after Accept, a click on a WhatsApp, email and phone link
 //     each sends one conversion with its own label
 //
 // Conversion pings are intercepted and aborted, so a test run never reaches
@@ -97,7 +97,6 @@ try {
   // Each conversion kind: a fresh accepted page, one click, one ping.
   const targets = {
     whatsapp: 'a[href^="https://wa.me/"]',
-    treatwell: 'a[href*="treatwell.co.uk"]',
     email: 'a[href^="mailto:"]',
     phone: 'a[href^="tel:"]',
   };

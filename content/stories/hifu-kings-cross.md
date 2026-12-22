@@ -40,8 +40,6 @@ If you have a health condition, or you are unsure whether HIFU is right for you,
 2. **Free Consultation.** We look at your skin or your goal and recommend what suits you.
 3. **Your Treatment.** Booked at a time that suits you. The duration of each option is listed below.
 
-You can also book through Treatwell.
-
 ## prices
 
 HIFU Face and Neck
@@ -92,7 +90,7 @@ From 30 minutes for the eyes or the smile lines to 2 hours for full face, chin a
 Yes. Consultations are free.
 
 **How Do I Book?**
-Message us on WhatsApp. You can also book through Treatwell.
+Message us on WhatsApp.
 
 ## call-to-action
 
@@ -101,4 +99,4 @@ Message us on WhatsApp. You can also book through Treatwell.
 Message us on WhatsApp and we will reply during opening hours.
 
 - Button (primary): Book on WhatsApp
-- Button (secondary): Book on Treatwell
+- Button (secondary): See Treatments and Prices

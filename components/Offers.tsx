@@ -1,12 +1,12 @@
 import ArchOrnament from "@/components/ArchOrnament";
 import LoopVideo from "@/components/LoopVideo";
 import { liveOffers, OFFER_BUTTONS, OFFER_PERIOD } from "@/lib/offers";
-import { SITE } from "@/lib/site";
+import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
 
 // Christmas and New Year offers (clinic WhatsApp 2026-11-04, KPEL's order of the same day).
 // Wording ruled by KWS: the offer price alone, never a "was" or struck-through price, and
 // the period in words because the clinic has not given an end date. Booking goes to the
-// clinic's WhatsApp with an XMAS-* Ref so enquiries can be counted; Treatwell is secondary.
+// clinic's WhatsApp with an XMAS-* Ref so enquiries can be counted.
 // The clips are the clinic's own, cut so no before-and-after frame or old-site end card
 // remains (public/video/offer-*.mp4). Clients' consent is being asked of the clinic (KWS
 // 2026-11-04: publish now; if the clinic asks, take a clip down the same day).
@@ -77,17 +77,16 @@ export default function Offers({ heading = "h2" }: { heading?: "h1" | "h2" }) {
         </div>
 
         <p className="reveal mt-8 max-w-prose text-cocoa">
-          Offers run over {OFFER_PERIOD} and are booked on WhatsApp. For our other treatments you
-          can also book online on{" "}
+          Offers run over {OFFER_PERIOD} and are booked on WhatsApp. You can{" "}
           <a
-            href={SITE.treatwell}
+            href={buildWhatsAppLink(MSG.book, TAG.offer)}
             target="_blank"
             rel="noopener"
             className="text-espresso underline underline-offset-4 hover:text-oak"
           >
-            Treatwell
-          </a>
-          .
+            book our other treatments on WhatsApp
+          </a>{" "}
+          too.
         </p>
       </div>
     </section>

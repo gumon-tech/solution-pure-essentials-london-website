@@ -45,7 +45,7 @@ export interface StoryPriceRow {
 export interface StoryButton {
   label: string;
   href: string;
-  /** True for a link that must open in a new tab (WhatsApp, Treatwell); false for an
+  /** True for a link that must open in a new tab (WhatsApp); false for an
    * in-site Next Link (e.g. to /treatments/). */
   external: boolean;
 }
@@ -394,14 +394,13 @@ function parseBlocks(
           );
         }
         const secondaryLabel = secondaryMatch[2];
-        const secondaryIsTreatwell = secondaryLabel.includes("Treatwell");
         blocks.push({
           kind: "buttons",
           primary: { label: primaryMatch[2], href: buildWhatsAppLink(primaryMatch[2].startsWith("Ask") ? MSG.question : MSG.book, TAG.story), external: true },
           secondary: {
             label: secondaryLabel,
-            href: secondaryIsTreatwell ? SITE.treatwell : treatmentsHrefFor(slug),
-            external: secondaryIsTreatwell,
+            href: treatmentsHrefFor(slug),
+            external: false,
           },
         });
       } else {

@@ -5,10 +5,9 @@
 
 export const ADS_TAG_ID = "AW-18389689043";
 
-export type ConversionKind = "whatsapp" | "treatwell" | "email" | "phone";
+export type ConversionKind = "whatsapp" | "email" | "phone";
 
 export const CONVERSION_SEND_TO: Record<ConversionKind, string> = {
-  treatwell: "AW-18389689043/JEZOCLn-jJ4dENPF8cBE",
   whatsapp: "AW-18389689043/34EeCLz-jJ4dENPF8cBE",
   email: "AW-18389689043/z6DRCL_-jJ4dENPF8cBE",
   phone: "AW-18389689043/GjEnCML-jJ4dENPF8cBE",
@@ -23,7 +22,6 @@ export function conversionForHref(href: string): ConversionKind | null {
     if (host === "wa.me" || host.endsWith(".whatsapp.com") || host === "whatsapp.com") {
       return "whatsapp";
     }
-    if (host === "treatwell.co.uk" || host.endsWith(".treatwell.co.uk")) return "treatwell";
   } catch {
     // relative or malformed href: an internal link, not a conversion
   }

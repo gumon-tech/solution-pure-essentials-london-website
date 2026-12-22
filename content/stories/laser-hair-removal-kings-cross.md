@@ -11,7 +11,7 @@ short: "Laser Hair Removal"
 
 Laser and IPL Hair Removal at King's Cross. Every treatment starts with a free consultation.
 
-- Button (primary): Book on WhatsApp
+- Button (primary): Ask on WhatsApp
 - Button (secondary): See Treatments and Prices
 
 ## what-it-is
@@ -48,8 +48,6 @@ If you have a health condition, or you are unsure whether Laser or IPL is right 
 1. **Message Us.** Tell us what you would like to ask about, on WhatsApp or by email.
 2. **Free Consultation.** We look at your skin or your goal and recommend what suits you.
 3. **Your Treatment.** Booked at a time that suits you. The duration of each option is listed below.
-
-You can also book through Treatwell.
 
 ## prices
 
@@ -98,7 +96,7 @@ Ask at the free consultation. We look at your skin or your goal and recommend wh
 From 15 minutes for a small IPL area to 1 hour 30 minutes for an extra large area.
 
 **How Do I Book?**
-Message us on WhatsApp. You can also book through Treatwell.
+Message us on WhatsApp.
 
 ## call-to-action
 
@@ -106,5 +104,5 @@ Message us on WhatsApp. You can also book through Treatwell.
 
 Message us on WhatsApp and we will reply during opening hours.
 
-- Button (primary): Book on WhatsApp
-- Button (secondary): Book on Treatwell
+- Button (primary): Ask on WhatsApp
+- Button (secondary): See Treatments and Prices
