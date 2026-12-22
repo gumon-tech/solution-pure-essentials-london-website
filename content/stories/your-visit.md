@@ -10,14 +10,14 @@ h1: "Your Visit"
 
 Every treatment starts with a free consultation. This page walks through a visit, from your first message to aftercare.
 
-- Button (primary): Message Us on WhatsApp
+- Button (primary): Book on WhatsApp
 - Button (secondary): See Treatments and Prices
 
 ## message-us
 
 [image: step-1-message]
 
-Tell us what you would like to change or ask about, on WhatsApp or by email. Message us on WhatsApp and we will reply during opening hours. You can also book through Treatwell.
+Tell us what you would like to change or ask about, on WhatsApp or by email. Message us on WhatsApp and we will reply during opening hours.
 
 ## finding-the-clinic
 
@@ -55,7 +55,7 @@ Your therapist gives aftercare advice at the appointment. You can message us wit
 
 ## booking-again
 
-To book again, message us on WhatsApp. You can also book through Treatwell. The price shown is the price you pay.
+To book again, message us on WhatsApp. The price shown is the price you pay.
 
 ## faq
 
@@ -69,7 +69,7 @@ To book again, message us on WhatsApp. You can also book through Treatwell. The 
 Yes. Consultations are free.
 
 **How Do I Book?**
-Message us on WhatsApp. You can also book through Treatwell.
+Message us on WhatsApp.
 
 ## call-to-action
 
@@ -77,5 +77,5 @@ Message us on WhatsApp. You can also book through Treatwell.
 
 Message us on WhatsApp and we will reply during opening hours.
 
-- Button (primary): Message Us on WhatsApp
-- Button (secondary): Book on Treatwell
+- Button (primary): Book on WhatsApp
+- Button (secondary): See Treatments and Prices

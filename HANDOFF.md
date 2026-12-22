@@ -31,7 +31,7 @@ chose the scope on the desk (`docs/plans/DESK-2026-09-13-website-move.md`, round
 Monday preview   3 pages, real content, live at https://pel.gumon.io
                    /            home
                    /services    every live service with its price, grouped
-                   /contact     address, hours, WhatsApp, Treatwell link, map
+                   /contact     address, hours, WhatsApp, map
 after Monday     one page per category, storytelling pages for SEO, privacy page,
                  consent banner then the Google tag, then the clinic's domain
 ```
@@ -96,7 +96,7 @@ https://wa.me/447767496803?text=<urlencoded>
 "Hi Pure Essentials, I'd like to ask about <service name>.\n\nRef: <SLUG>"
 ```
 Use the row's `slug` upper-cased as the Ref, and `Ref: SITE-HOME` / `SITE-CONTACT` for page-level
-buttons. Treatwell is the secondary route: one link on /contact and in the footer, not per service.
+buttons. No Treatwell links since 2026-12-22 (the clinic's order).
 
 ## Design brief from the client (Friday 2026-09-11, via the owner)
 
@@ -201,7 +201,7 @@ offers LIVE.** main 9004247 + ccfb18c, deploy run 41871136776 success (the 90042
 outage, superseded). Home section under the hero, new page /christmas-offers/ (in the sitemap), and a one-line note
 under Japanese Head Spa and Facials on /treatments/. Ritual Head Spa "Christmas price £49" (no was-price, KWS rule),
 Korean Glass Glow Facial "£79" with minimal copy (contents not described). Period in words; no end date. WhatsApp
-Ref XMAS-HEADSPA / XMAS-GLASSGLOW; Treatwell offered for other treatments only. Offer data in data/offers.json
+Ref XMAS-HEADSPA / XMAS-GLASSGLOW; other treatments on WhatsApp too. Offer data in data/offers.json
 (services.json unchanged; set status "ended" to take an offer down; ends null). [2026-12-22: Glass Glow now £80, as on
 Treatwell for korean glass skin Facial 60 minutes, and ends 2026-12-31 in the data only; the clinic has confirmed neither.] The clinic's two clips of 2026-11-04
 on the cards, sound removed: facial cut at 20.9 s before the Before/After frames and the old-Wix syringe end card
@@ -267,7 +267,7 @@ solution-sst-website. Merging publishes to the live site (nextjs.yml is started 
 |---|---|---|
 | hours | data/hours.json | Every place that states the hours: tables, the JSON-LD, the home Clinic text, the contact meta description and the story pages ({{hours}} and {{hours_rows}} in content/stories/*.md). `scripts/check-hours-everywhere.mjs` fails the build if a page states other hours. No page states "7 days a week" or one time for all bank holidays (the same check refuses both); each bank holiday is an entry in data/closures.json. |
 | closures | data/closures.json | "Upcoming Changes" under the hours table on /contact/, a line under the hours in the footer, specialOpeningHoursSpecification in JSON-LD. Appear only while a live closure is within 60 days. |
-| notice | data/notice.json | One-line band under the header on every page. Absent when `notice` is null or outside its dates. `link` may be null or exactly one of: /contact/, /treatments/, /book-online/, /christmas-offers/, /first-visit-guide/, /your-visit/, /our-clinic-kings-cross/ (LINKS in scripts/validate-notice.mjs). |
+| notice | data/notice.json | One-line band under the header on every page. Absent when `notice` is null or outside its dates. `link` may be null or exactly one of: /contact/, /treatments/, /christmas-offers/, /first-visit-guide/, /your-visit/, /our-clinic-kings-cross/ (LINKS in scripts/validate-notice.mjs). |
 | faq-extra | data/faq-extra.json | "More Questions" section at the end of /contact/ (no FAQ page exists). Absent when empty. |
 | promotions | data/promotions.json | "Current Offers" section (#promotions) on the home page under the seasonal offers. Absent when none is live. `message` is the bot's text without a tag; the site appends " [web-PR]" when it builds the WhatsApp link. Not data/offers.json (a person edits that). |
 | photos | data/photos.json | Named photo slots listed in scripts/lib/photo-slots.json (home hero, 4 home group cards, home Clinic photo, home closing photo, contact top photo). Null slot = built-in photo. |
@@ -276,6 +276,11 @@ Ruleset on `main` (id 30226729, 2026-12-22): no deletion, no force push, changes
 check `site-check` is required since 2026-12-22 (ruleset 30226729, no bypass). auto-merge-shop-agent.yml runs on `pull_request`:
 GitHub refuses `pull_request_target` on public repositories by default (startup_failure), so the first version never ran.
 The bot's token must never get the Workflows permission.
+
+Booking buttons (the clinic's order, 2026-12-22): every booking button says "Book on WhatsApp". Rows the bot cannot book
+say "Ask on WhatsApp" (BOT_BOOKS in lib/services.ts lists the ones it can). No page links to Treatwell. One button in the header from md up, one in the sticky bar below md.
+/book-online/ is retired: noindex, no links to it, and it moves visitors to /treatments/ keeping the address's query, so ad visits
+still count. `scripts/check-booking-buttons.mjs` guards this in `npm run check`.
 
 Not bot-edited here: data/services.json, data/offers.json, content/*.md, lib/*. The text rules the bot must pass first are in
 `scripts/lib/public-text.json` (generated by `node scripts/lib/export-public-text.mjs`). `out/build.json` carries the commit

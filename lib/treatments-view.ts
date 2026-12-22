@@ -25,7 +25,7 @@
 // lib/families.ts (Q8's rule is name+category equality only, and families.ts is
 // marked read-only / not for this page), so it cannot reproduce that per-row choice
 // without inventing a tiebreak.
-import { liveServices, waLink, type Service } from "./services";
+import { liveServices, waButton, type Service } from "./services";
 import { TAG } from "./whatsapp";
 import { GROUPS, type CategoryId, type GroupId } from "./groups";
 import { IMAGES } from "./images";
@@ -48,6 +48,7 @@ export interface TreatmentRow {
    * row-descriptions section has one (queue row Q42: the Japanese Head Spa rows). */
   description: string | null;
   waHref: string;
+  waLabel: string;
   waAriaLabel: string;
 }
 
@@ -173,8 +174,7 @@ function toRow(s: Service): TreatmentRow {
     priceFrom: s.price_from,
     duration: s.duration,
     description: getRowDescriptions().rows.get(s.slug) ?? null,
-    waHref: waLink(name, TAG.menu),
-    waAriaLabel: `Ask about ${name} on WhatsApp`,
+    ...waButton(s, name, TAG.menu),
   };
 }
 

@@ -11,7 +11,7 @@ short: "Microneedling and Peels"
 
 Microneedling, Radio Frequency and Peels at King's Cross. Every treatment starts with a free consultation.
 
-- Button (primary): Message Us on WhatsApp
+- Button (primary): Book on WhatsApp
 - Button (secondary): See Treatments and Prices
 
 ## what-it-is
@@ -85,11 +85,11 @@ From 30 minutes for Radio Frequency INDIBA to 1 hour 30 minutes for a Chemical P
 Yes. Consultations are free.
 
 **How Do I Book?**
-Message us on WhatsApp. You can also book through Treatwell.
+Message us on WhatsApp.
 
 ## call-to-action
 
 Message us on WhatsApp and we will reply during opening hours.
 
-- Button (primary): Message Us on WhatsApp
-- Button (secondary): Book on Treatwell
+- Button (primary): Book on WhatsApp
+- Button (secondary): See Treatments and Prices

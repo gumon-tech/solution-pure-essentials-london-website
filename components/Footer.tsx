@@ -82,7 +82,7 @@ export default function Footer() {
                   className={`inline-flex items-center gap-2 ${LINK_CLASS}`}
                 >
                   <WhatsAppIcon className="h-4 w-4" />
-                  WhatsApp
+                  Book on WhatsApp
                 </a>
               </li>
               <li>
@@ -104,16 +104,6 @@ export default function Footer() {
                   className={LINK_CLASS}
                 >
                   Instagram
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE.treatwell}
-                  target="_blank"
-                  rel="noopener"
-                  className={LINK_CLASS}
-                >
-                  Book on Treatwell
                 </a>
               </li>
             </ul>

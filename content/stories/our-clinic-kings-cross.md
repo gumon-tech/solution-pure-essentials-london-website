@@ -10,7 +10,7 @@ h1: "Our Clinic in King's Cross"
 
 Pure Essentials London is a salon and clinic at 155 King's Cross Road, WC1X 9BN. Every treatment starts with a free consultation.
 
-- Button (primary): Message Us on WhatsApp
+- Button (primary): Book on WhatsApp
 - Button (secondary): See Treatments and Prices
 
 ## where-it-is
@@ -43,7 +43,7 @@ Wellness: Massage and Waxing, from £10.
 
 [image: step-1-message]
 
-Tell us what you would like to change or ask about, on WhatsApp or by email. You can also book through Treatwell.
+Tell us what you would like to change or ask about, on WhatsApp or by email.
 
 [image: step-2-consultation]
 
@@ -73,7 +73,7 @@ The photographs in this section show treatment rooms at Pure Essentials London.
 Yes. Consultations are free.
 
 **How Do I Book?**
-Message us on WhatsApp. You can also book through Treatwell.
+Message us on WhatsApp.
 
 ## call-to-action
 
@@ -81,5 +81,5 @@ Message us on WhatsApp. You can also book through Treatwell.
 
 Message us on WhatsApp and we will reply during opening hours.
 
-- Button (primary): Message Us on WhatsApp
-- Button (secondary): Book on Treatwell
+- Button (primary): Book on WhatsApp
+- Button (secondary): See Treatments and Prices

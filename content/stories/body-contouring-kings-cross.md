@@ -11,7 +11,7 @@ short: "Body Contouring"
 
 Body Contouring at King's Cross. Every treatment starts with a free consultation.
 
-- Button (primary): Message Us on WhatsApp
+- Button (primary): Book on WhatsApp
 - Button (secondary): See Treatments and Prices
 
 ## what-it-is
@@ -37,8 +37,6 @@ If you have a health condition, or you are unsure which treatment is right for y
 1. **Message Us.** Tell us what you would like to ask about, on WhatsApp or by email.
 2. **Free Consultation.** We look at your skin or your goal and recommend what suits you.
 3. **Your Treatment.** Booked at a time that suits you. The duration of each option is listed below.
-
-You can also book through Treatwell.
 
 ## prices
 
@@ -81,7 +79,7 @@ From 30 minutes for Emsculpt to 2 hours for 3 areas of Cryoelectrolipolysis.
 Yes. Consultations are free.
 
 **How Do I Book?**
-Message us on WhatsApp. You can also book through Treatwell.
+Message us on WhatsApp.
 
 ## call-to-action
 
@@ -89,5 +87,5 @@ Message us on WhatsApp. You can also book through Treatwell.
 
 Message us on WhatsApp and we will reply during opening hours.
 
-- Button (primary): Message Us on WhatsApp
-- Button (secondary): Book on Treatwell
+- Button (primary): Book on WhatsApp
+- Button (secondary): See Treatments and Prices

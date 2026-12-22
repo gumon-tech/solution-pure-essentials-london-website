@@ -239,7 +239,7 @@ export default function FamilyPage({ page }: { page: FamilyPageData }) {
                     aria-label={row.waAriaLabel}
                     className="pill inline-block whitespace-nowrap rounded-full border border-oak px-4 py-2 text-sm text-oak hover:bg-oak hover:text-white"
                   >
-                    Ask on WhatsApp
+                    {row.waLabel}
                   </a>
                 </div>
               </li>

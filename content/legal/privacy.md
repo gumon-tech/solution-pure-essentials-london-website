@@ -29,9 +29,8 @@ cookie is set. Your browser stores one small note of your choice so the banner d
 again; that note is not a cookie and is not sent anywhere. The fonts are stored on the website
 itself, so your browser does not fetch them from anyone else.
 
-Two things on this website come from other companies, and they are described below: the
-online booking calendar from Treatwell on the Book online page, and the map from Google Maps on
-the contact page. The WhatsApp, email and Instagram buttons
+One thing on this website comes from another company, and it is described below: the map from
+Google Maps on the contact page. The WhatsApp, email and Instagram buttons
 are ordinary links; nothing is sent to those companies until you click one.
 
 ## Hosting
@@ -39,19 +38,6 @@ are ordinary links; nothing is sent to those companies until you click one.
 The website is hosted by GitHub Pages, a service of GitHub. When you visit, your browser connects
 to GitHub's servers, and GitHub receives your IP address. GitHub logs IP addresses for security
 purposes. GitHub keeps those logs; we have no access to them.
-
-## The Online Booking Calendar (Treatwell)
-
-The page "Book online" shows a booking calendar provided by Treatwell. It is loaded from
-Treatwell's own servers as soon as you open that page, so Treatwell receives your IP address
-and sets its own cookies in your browser. When we checked on 13 September 2026, Treatwell set 2
-cookies, named fe20-flipper-id and growthbook_id, which last up to 2 years and which Treatwell
-uses to run its own features and tests. Treatwell explains its cookies in its own cookie and
-privacy notices. The calendar is not shown on any other page of this website. The "Book
-online" buttons on other pages take you to that page, or straight to our page on Treatwell.
-
-When you book through the calendar, you give your details to Treatwell under its own terms, and
-Treatwell passes us the booking details we need to provide your appointment.
 
 ## The Map
 
@@ -123,8 +109,7 @@ told us.
 ## Who Else Receives Your Information
 
 - GitHub, which hosts this website.
-- Treatwell, which provides the booking calendar on the "Book online" page and handles
-  bookings made through it.
+- Treatwell, which handles bookings made through it.
 - Meta, when you use WhatsApp or Instagram.
 - Google, which delivers our email, provides the map on our contact page, and runs our advertising
   measurement if you press Accept.
@@ -161,7 +146,7 @@ regulator for data protection. Its website is ico.org.uk.
 
 We advertise on Google. If you press Accept, the website loads the Google Ads tag so we can see
 which adverts lead people to contact us or book. It records that you clicked our WhatsApp,
-Treatwell, email or phone link. It does not record what you write or say after that click.
+email or phone link. It does not record what you write or say after that click.
 
 When we checked on 22 December 2026, pressing Accept set these cookies:
 
@@ -178,8 +163,6 @@ how it uses this information in its own privacy notice.
 Reject is as easy to choose as Accept. You can change your choice at any time with Cookie
 Settings at the bottom of every page. If you change to Reject, the tag stops using these cookies
 from that moment; you can delete cookies already set in your browser's settings.
-
-The Treatwell cookies on the "Book online" page are described above and are separate from this.
 
 ## Changes to This Notice
 

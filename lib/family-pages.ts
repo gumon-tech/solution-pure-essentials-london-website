@@ -15,7 +15,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { FAMILIES, type Family } from "./families";
-import { liveServices, waLink } from "./services";
+import { liveServices, waButton } from "./services";
 import { TAG } from "./whatsapp";
 import { GROUPS, groupOf, type GroupId } from "./groups";
 import { storyForCategory } from "./story-map";
@@ -28,6 +28,7 @@ export interface FamilyPriceRow {
   priceGbp: number | null;
   priceFrom: boolean;
   waHref: string;
+  waLabel: string;
   waAriaLabel: string;
 }
 
@@ -140,8 +141,7 @@ function getDescribedFamilies(): FamilyPage[] {
         duration: service.duration,
         priceGbp: service.price_gbp,
         priceFrom: service.price_from,
-        waHref: waLink(name, TAG.family),
-        waAriaLabel: `Ask about ${name} on WhatsApp`,
+        ...waButton(service, name, TAG.family),
       });
     }
 

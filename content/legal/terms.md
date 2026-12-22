@@ -25,10 +25,9 @@ that treatment, and the consultation confirms yours. Your price is confirmed whe
 ## Bookings
 
 This website does not take bookings or payments. Availability and bookings are confirmed by the
-clinic, either on WhatsApp or through Treatwell. A booking made through Treatwell is also covered by
-Treatwell's own terms.
+clinic on WhatsApp.
 
-Cancellations and changes: Please tell us as early as you can if you need to change or cancel. The clinic confirms its cancellation terms when you book, on WhatsApp or through Treatwell.
+Cancellations and changes: Please tell us as early as you can if you need to change or cancel. The clinic confirms its cancellation terms when you book.
 
 ## Treatments
 
@@ -51,7 +50,7 @@ Some images on this site are illustrative.
 
 ## Links to Other Websites
 
-This website links to other websites, including WhatsApp, Treatwell and Instagram. Those websites are
+This website links to other websites, including WhatsApp and Instagram. Those websites are
 run by other companies under their own terms and privacy notices. We are not responsible for their
 content.
 

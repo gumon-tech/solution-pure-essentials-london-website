@@ -35,7 +35,7 @@ export default function Hero({ h1 }: { h1: string }) {
               rel="noopener"
               className="pill hidden items-center justify-center rounded-full bg-oak px-6 py-3 font-body text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream md:inline-flex"
             >
-              Message Us on WhatsApp
+              Book on WhatsApp
             </a>
             <Link
               href="/treatments/"

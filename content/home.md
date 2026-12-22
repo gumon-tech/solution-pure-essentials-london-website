@@ -10,7 +10,7 @@ h1: "Beauty and Skin Treatments in King's Cross"
 
 Facials, HIFU, Laser, Body Contouring, Massage and Waxing at King's Cross. Every treatment starts with a free consultation.
 
-- Button (primary): Message Us on WhatsApp
+- Button (primary): Book on WhatsApp
 - Button (secondary): See Treatments and Prices
 
 ## groups
@@ -85,10 +85,9 @@ Pure Essentials London is a salon and clinic at 155 King's Cross Road, WC1X 9BN.
 
 ### Ready When You Are
 
-Message us on WhatsApp, or book online any time on Treatwell.
+Tell us the treatment and the time you would like, and book on WhatsApp.
 
-- Button (primary): Message Us on WhatsApp
-- Button (primary, outline): Book Online on Treatwell (links to /book-online/)
+- Button (primary): Book on WhatsApp
 - Link (secondary): See Treatments and Prices
 
 ## footer-legal

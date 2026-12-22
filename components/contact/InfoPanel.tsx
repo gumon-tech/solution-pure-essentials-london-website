@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Phone } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
@@ -45,7 +44,7 @@ export default function InfoPanel() {
                 className="pill inline-flex items-center gap-2 rounded-full bg-oak px-5 py-2.5 font-body text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-sand"
               >
                 <WhatsAppIcon className="h-4 w-4" />
-                Message Us
+                Book on WhatsApp
               </a>
             </li>
             <li>
@@ -58,16 +57,6 @@ export default function InfoPanel() {
               <a href={`mailto:${SITE.email}`} className={LINK_CLASS}>
                 {SITE.email}
               </a>
-            </li>
-            <li>
-              <a href={SITE.treatwell} target="_blank" rel="noopener" className={LINK_CLASS}>
-                Book on Treatwell
-              </a>
-            </li>
-            <li>
-              <Link href="/book-online/" className={LINK_CLASS}>
-                Book Online
-              </Link>
             </li>
           </ul>
         </div>

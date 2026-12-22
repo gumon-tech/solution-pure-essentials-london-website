@@ -15,7 +15,7 @@ const DIRECT_LINKS = [
   { label: "Contact", href: "/contact/" },
 ];
 
-// Desktop nav at lg (1024 px) is tight with 2 header buttons: no wrapping, and a little less
+// Desktop nav at lg (1024 px) is tight with the header button: no wrapping, and a little less
 // letter spacing and size until xl. The ::after line is the hover and focus underline that
 // grows from the left (queue row Q34).
 const NAV_LINK_CLASS =
@@ -298,20 +298,15 @@ export default function Header({ menus }: { menus: NavMenu[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
-            href="/book-online/"
-            className="pill hidden items-center whitespace-nowrap rounded-full border border-oak px-4 py-2 text-sm font-body text-espresso hover:bg-oak hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:inline-flex"
-          >
-            Book Online
-          </Link>
+          {/* The one booking button. Below md the sticky bar carries it, also while this menu is open. */}
           <a
             href={buildWhatsAppLink(MSG.book, TAG.header)}
             target="_blank"
             rel="noopener"
-            className="pill hidden items-center gap-2 whitespace-nowrap rounded-full border border-oak bg-oak px-4 py-2 text-sm font-body text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:inline-flex"
+            className="pill hidden items-center gap-2 whitespace-nowrap rounded-full border border-oak bg-oak px-4 py-2 text-sm font-body text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream md:inline-flex"
           >
             <WhatsAppIcon className="h-4 w-4" />
-            WhatsApp
+            Book on WhatsApp
           </a>
 
           <button
@@ -338,7 +333,7 @@ export default function Header({ menus }: { menus: NavMenu[] }) {
       {phase !== "closed" && (
         <div
           id={panelId}
-          className={`absolute inset-x-0 top-[72px] max-h-[calc(100dvh-72px)] w-full overflow-y-auto border-b border-beige bg-cream px-4 py-6 shadow-soft lg:hidden ${
+          className={`absolute inset-x-0 top-[72px] max-h-[calc(100dvh-72px)] w-full overflow-y-auto border-b border-beige bg-cream px-4 pb-28 pt-6 shadow-soft md:pb-6 lg:hidden ${
             phase === "closing" ? "menu-out" : "menu-in"
           }`}
         >
@@ -383,22 +378,6 @@ export default function Header({ menus }: { menus: NavMenu[] }) {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/book-online/"
-              onClick={closeMenu}
-              className="pill inline-flex items-center justify-center rounded-full border border-oak px-4 py-2 text-sm font-body text-espresso hover:bg-oak hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
-            >
-              Book Online
-            </Link>
-            <a
-              href={buildWhatsAppLink(MSG.book, TAG.header)}
-              target="_blank"
-              rel="noopener"
-              className="pill inline-flex items-center justify-center gap-2 rounded-full border border-oak bg-oak px-4 py-2 text-sm font-body text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              WhatsApp
-            </a>
           </nav>
         </div>
       )}
