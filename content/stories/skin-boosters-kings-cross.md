@@ -9,7 +9,7 @@ short: "Skin Boosters"
 
 [image: cat-skinboosters]
 
-Every Skin Booster and Dermal Filler treatment starts with a free consultation, at King's Cross, 7 days a week.
+Every Skin Booster and Dermal Filler treatment starts with a free consultation, at King's Cross.
 
 - Button (primary): Message Us on WhatsApp
 - Button (secondary): See Treatments and Prices
@@ -36,7 +36,7 @@ If you have a health condition, or you are unsure whether a treatment is right f
 
 1. **Message Us.** Tell us what you would like to ask about, on WhatsApp or by email.
 2. **Free Consultation.** We look at your skin or your goal and recommend what suits you.
-3. **Your Treatment.** Booked at a time that suits you, 7 days a week. Sessions take from 45 minutes to 1 hour 30 minutes.
+3. **Your Treatment.** Booked at a time that suits you. Sessions take from 45 minutes to 1 hour 30 minutes.
 
 ## prices
 

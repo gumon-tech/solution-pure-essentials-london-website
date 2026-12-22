@@ -1,6 +1,6 @@
 ---
 title: "Our Clinic in King's Cross | Pure Essentials London"
-description: "Pure Essentials London is a salon and clinic at 155 King's Cross Road, WC1X 9BN. Open 7 days a week. Every treatment starts with a free consultation."
+description: "Pure Essentials London is a salon and clinic at 155 King's Cross Road, WC1X 9BN. Every treatment starts with a free consultation."
 h1: "Our Clinic in King's Cross"
 ---
 

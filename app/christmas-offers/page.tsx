@@ -6,7 +6,7 @@ import Offers from "@/components/Offers";
 export const metadata: Metadata = {
   title: "Christmas and New Year Offers | Pure Essentials London",
   description:
-    "Christmas price Ritual Head Spa £49 and the Korean Glass Glow Facial £79 at Pure Essentials London, King's Cross. Book on WhatsApp.",
+    "Christmas price Ritual Head Spa £49 and the Korean Glass Glow Facial £80 at Pure Essentials London, King's Cross. Book on WhatsApp.",
   alternates: {
     canonical: "/christmas-offers/",
   },

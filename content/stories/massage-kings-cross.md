@@ -9,7 +9,7 @@ short: "Massage"
 
 [image: wellness-card]
 
-Massage at King's Cross, 7 days a week. Every treatment starts with a free consultation.
+Massage at King's Cross. Every treatment starts with a free consultation.
 
 - Button (primary): Message Us on WhatsApp
 - Button (secondary): See Treatments and Prices
@@ -34,7 +34,7 @@ If you have a health condition, or you are unsure which Massage is right for you
 
 1. **Message Us.** Tell us what you would like to ask about, on WhatsApp or by email.
 2. **Free Consultation.** We look at your goal and recommend what suits you.
-3. **Your Treatment.** Booked at a time that suits you, 7 days a week. The duration of each option is listed below.
+3. **Your Treatment.** Booked at a time that suits you. The duration of each option is listed below.
 
 You can also book through Treatwell.
 

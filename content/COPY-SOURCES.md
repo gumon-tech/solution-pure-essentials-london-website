@@ -25,6 +25,8 @@ Written 2026-09-13 by a PWEB executor for queue rows Q7, Q9 and Q25. Every sente
 | PELC | PEL cookie-law ruling 2026-09-13 via the PWEB Lead: widget only on /book-online/ with a cookie line above it; static map image, no Google iframe; OpenStreetMap attribution required by the tile licence (map part replaced by OD13B) |
 | OD13B | Owner decision 2026-09-13 (queue row Q37), with a screenshot of the Taitam-D contact page: embed a live Google map instead of the static image |
 
+2026-12-22 (TWS decision): "7 days a week" and one time for all bank holidays are no longer used in any copy, because the clinic closes on 25 December and 1 January. The rows below keep the original source record. Holiday hours are entries in data/closures.json, read from Treatwell on 2026-12-22.
+
 Edits made to PEL sentences (cuts and number format only, no additions): "seven" written as "7" (Arabic numerals rule for public content); "HIFU lifting" cut to "HIFU" (device outcome wording); "cryolipolysis" cut from the Body line (the data name is Cryoelectrolipolysis, see report); "two minutes from King's Cross St Pancras" cut (walking minutes are forbidden, not measured); "and national rail" and the bus sentence cut from Getting here (not shown on the TfL page).
 
 ## content/home.md (PEL sentences only)

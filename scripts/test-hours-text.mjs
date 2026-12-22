@@ -33,10 +33,10 @@ eq("today's footer lines", m.hoursCompactLines(live).join(" | "), "Mon–Sat 10:
 eq("today's table rows", JSON.stringify(m.hoursRows(live)), JSON.stringify([{ days: "Monday to Saturday", time: "10:00 to 20:00" }, { days: "Sunday", time: "11:00 to 20:00" }]));
 eq("table rows with a closed day", JSON.stringify(m.hoursRows({ ...live, Monday: null })), JSON.stringify([{ days: "Monday", time: "Closed" }, { days: "Tuesday to Saturday", time: "10:00 to 20:00" }, { days: "Sunday", time: "11:00 to 20:00" }]));
 
-const bank = { days: "Bank Holidays", time: "11:00 to 20:00" };
-eq("inline, today", m.hoursInline([...m.hoursRows(live), bank]), "Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00");
-eq("inline, closed Monday, other Sunday", m.hoursInline([...m.hoursRows({ ...live, Monday: null, Sunday: { opens: "12:00", closes: "18:00" } }), bank]), "Tuesday to Saturday 10:00 to 20:00, Sunday 12:00 to 18:00, bank holidays 11:00 to 20:00, closed Monday");
-eq("fillHours", m.fillHours("Open {{hours}}.\n{{hours_rows}}", [{ days: "Sunday", time: "Closed" }, bank]), "Open bank holidays 11:00 to 20:00, closed Sunday.\n| Sunday | Closed |\n| Bank Holidays | 11:00 to 20:00 |");
+const bank = { days: "Bank Holidays", time: "Hours may vary" };
+eq("inline, today", m.hoursInline([...m.hoursRows(live), bank]), "Monday to Saturday 10:00 to 20:00, Sunday 11:00 to 20:00, bank holiday hours may vary");
+eq("inline, closed Monday, other Sunday", m.hoursInline([...m.hoursRows({ ...live, Monday: null, Sunday: { opens: "12:00", closes: "18:00" } }), bank]), "Tuesday to Saturday 10:00 to 20:00, Sunday 12:00 to 18:00, closed Monday, bank holiday hours may vary");
+eq("fillHours", m.fillHours("Open {{hours}}.\n{{hours_rows}}", [{ days: "Monday", time: "10:00 to 20:00" }, { days: "Sunday", time: "Closed" }, bank]), "Open Monday 10:00 to 20:00, closed Sunday, bank holiday hours may vary.\n| Monday | 10:00 to 20:00 |\n| Sunday | Closed |\n| Bank Holidays | Hours may vary |");
 eq("open every day", m.hoursText(week({ Monday: O })), "Open Monday to Sunday, 11:00 to 19:00.");
 eq("one open day", m.hoursText(week({ Tuesday: null, Wednesday: null, Thursday: null, Friday: null, Saturday: null })), "Open Sunday, 11:00 to 19:00. Closed on Mondays, Tuesdays, Wednesdays, Thursdays, Fridays and Saturdays.");
 eq("two closed days", m.hoursText(week({ Sunday: null })), "Open Tuesday to Saturday, 11:00 to 19:00. Closed on Mondays and Sundays.");

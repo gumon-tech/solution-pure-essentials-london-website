@@ -21,9 +21,9 @@ export const SITE = {
   instagram: "https://www.instagram.com/pureessentialslondon/",
   treatwell: CONTACT.treatwellUrl,
   whatsappNumber: CONTACT.whatsappNumber,
-  // Rows from data/hours.json, then the bank holiday line (not in hours.json: a bank holiday that differs is a closure,
-  // data/closures.json). Same shape and wording as before the data file existed.
-  hours: [...hoursRows(HOURS), { days: "Bank Holidays", time: "11:00 to 20:00" }],
+  // Rows from data/hours.json, then the bank holiday line. It states no time: each bank holiday's own hours
+  // are an entry in data/closures.json, which the footer, /contact/ and the JSON-LD show.
+  hours: [...hoursRows(HOURS), { days: "Bank Holidays", time: "Hours may vary" }],
   company: {
     legalName: "PURE ESSENTIALS (LONDON) LTD",
     number: "09500632",

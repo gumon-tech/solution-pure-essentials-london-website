@@ -45,7 +45,7 @@ If you have a skin or health condition, or you are unsure about a treatment, ask
 
 [image: step-3-treatment]
 
-Booked at a time that suits you, 7 days a week. Results vary from person to person.
+Booked at a time that suits you. Results vary from person to person.
 
 ## aftercare
 

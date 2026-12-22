@@ -25,7 +25,7 @@ const STEPS: { title: string; sentence: string; slot: ImageSlot }[] = [
   },
   {
     title: "Your Treatment",
-    sentence: "Booked at a time that suits you, 7 days a week.",
+    sentence: "Booked at a time that suits you.",
     slot: "step-3-treatment",
   },
   {

@@ -40,5 +40,5 @@ else {
   }
 }
 // NOTE (PEL): every table, sentence and the JSON-LD follow this file (scripts/check-hours-everywhere.mjs proves it on the built
-// pages). Still fixed text: the "Bank Holidays" time in lib/site.ts and the words "7 days a week". A person changes those.
+// pages). Bank holidays: one entry each in data/closures.json.
 finish("hours.json OK");

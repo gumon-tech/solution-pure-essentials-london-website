@@ -29,7 +29,7 @@ Consultations are free. Every treatment starts with a consultation; we will not 
 
 [image: step-3-treatment]
 
-Your treatment is booked at a time that suits you, 7 days a week. Results vary from person to person.
+Your treatment is booked at a time that suits you. Results vary from person to person.
 
 ## aftercare
 

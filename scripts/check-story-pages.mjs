@@ -65,7 +65,7 @@ function readText(p) {
 
 // --- opening hours ({{hours}} and {{hours_rows}} in the markdown), independent of lib/hours-text.ts
 
-/** Rows of the hours tables: runs of days with the same hours from data/hours.json, then the fixed bank holiday row of lib/site.ts. */
+/** Rows of the hours tables: runs of days with the same hours from data/hours.json, then the bank holiday row of lib/site.ts. */
 function hoursRows() {
   const rows = [];
   const week = JSON.parse(readText("data/hours.json")).hours;
@@ -84,10 +84,8 @@ function hoursRows() {
 function fillHours(md) {
   const rows = hoursRows();
   const open = rows.slice(0, -1).filter(([, t]) => t !== "Closed").map(([d, t]) => `${d} ${t}`);
-  const bankTime = rows[rows.length - 1][1];
-  if (rows[rows.length - 2][1] === bankTime) open[open.length - 1] = open[open.length - 1].replace(` ${bankTime}`, ` and bank holidays ${bankTime}`);
-  else open.push(`bank holidays ${bankTime}`);
-  const text = [...open, ...rows.filter(([, t]) => t === "Closed").map(([d]) => `closed ${d}`)].join(", ");
+  const closed = rows.filter(([, t]) => t === "Closed").map(([d]) => `closed ${d}`);
+  const text = [...open, ...closed, "bank holiday hours may vary"].join(", ");
   return md.replaceAll("{{hours_rows}}", rows.map((r) => `| ${r.join(" | ")} |`).join("\n")).replaceAll("{{hours}}", text);
 }
 
