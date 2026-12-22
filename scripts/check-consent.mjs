@@ -9,6 +9,9 @@ import { chromium } from "playwright";
 
 const BASE_URL = process.env.CHECK_CONSENT_URL || "http://localhost:4737";
 
+// Same list as the cookie table in content/legal/privacy.md.
+const COOKIES_AFTER_ACCEPT = ["_gcl_au"];
+
 let hadMismatch = false;
 
 function fail(message) {
@@ -142,14 +145,18 @@ async function main() {
   }
 
   await page.getByRole("button", { name: "Accept" }).click();
-  await page.waitForTimeout(200);
+  await page.waitForTimeout(2500);
 
   const afterAccept = await readStorage(page);
   log("storage after Accept", afterAccept);
-  if (afterAccept.documentCookie !== "") {
-    fail(
-      `after Accept, cookies should still be empty (no tag loaded), got "${afterAccept.documentCookie}"`
-    );
+  // Accept loads the Google Ads tag (Q17), which may set the cookies listed in
+  // content/legal/privacy.md. Any other cookie is undisclosed and fails.
+  const undisclosed = afterAccept.documentCookie
+    .split(";")
+    .map((c) => c.split("=")[0].trim())
+    .filter((name) => name && !COOKIES_AFTER_ACCEPT.includes(name));
+  if (undisclosed.length) {
+    fail(`after Accept, cookies not listed in the privacy notice: ${undisclosed.join(", ")}`);
   }
 
   const consentAfterAccept = await page.evaluate(() =>
