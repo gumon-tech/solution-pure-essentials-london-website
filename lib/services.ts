@@ -76,26 +76,28 @@ export function servicesByCategory(): Record<string, Service[]> {
  * The rows the shop bot can book in chat. It books only what is on the clinic's own Treatwell menu, matched by name and length with
  * that menu on 2026-12-22, and never injections, fillers, IV drips, PRP or mesotherapy: those go to the team for a consultation first.
  * These rows say "Book on WhatsApp"; every other row says "Ask on WhatsApp".
- * A row whose price here differs from the menu also says "Ask" until the clinic says which price is right: the bot quotes the menu.
+ * A row whose price here differs from the menu also says "Ask" until the clinic says which price is right: the bot quotes
+ * the menu. A row the menu only sells at a discount may say "Book": the customer is quoted less than the price here.
  * To move a row, see that its name, length and price are on the menu, then add its slug here.
  */
 const BOT_BOOKS = new Set([
   // body
   "3d_lipo", "cryoelectrolipolysis_one_area", "cryoelectrolipolysis_two_areas", "cryoelectrolipolysis_three_areas", "emsculpt",
+  "hifu_small_area_knees_armpit_bust_lift", "hifu_med_area_flappy_arms_lovehandle", "large_area_outer_thighs_full_stomach",
   "aesthetics_1_emsculpt", "aesthetics_body_3d_lipo", "aesthetics_body_emsculpt", "aesthetics_body_hifu_body",
   // carboxytherapy
   "carboxytherapy_body", "aesthetics_body_carboxytherapy",
   // HIFU face
-  "aesthetics_1_hifu", "full_face_chin_neck", "hifu_cheek_jawline_neck", "hifu_eyes",
+  "aesthetics_1_hifu", "full_face_chin_neck", "hifu_cheek_jawline_neck", "hifu_eyes", "hifu_smile_line",
   // facials
-  "hydrofacial", "aesthetics_1_hydro_facial", "facials_1_diamondtome_microdermabrasion",
+  "hydrofacial", "aesthetics_1_hydro_facial", "brightening_and_glowing_facial", "facials_1_diamondtome_microdermabrasion",
   "diamondtome_microdermabrasion_1_hr",
   // skin and laser
   "microneedling_face", "aesthetics_1_microneedling", "radio_frequency_indiba",
   "aesthetics_body_indiba_deep_beauty", "thermal_peel_rejuvenations", "aesthetics_1_ipl_intense_pulsed_light",
   // massage and head spa
   "foot_leg_massage", "tension_neck_sculp_massage_intense",
-  "therapeutic_lymphatic_drainage_massage_1", "head_spa_exotic",
+  "therapeutic_lymphatic_drainage_massage_1", "head_spa_ritual", "head_spa_exotic",
   // men's waxing
   "men_s_waxing_eyebrow", "men_s_waxing_half_chest",
   "men_s_waxing_shoulder",
