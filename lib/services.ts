@@ -75,35 +75,38 @@ export function servicesByCategory(): Record<string, Service[]> {
 /**
  * The rows the shop bot can book in chat. It books only what is on the clinic's own Treatwell menu, matched by name and length with
  * that menu on 2026-12-22, and never injections, fillers, IV drips, PRP or mesotherapy: those go to the team for a consultation first.
- * These rows say "Book on WhatsApp"; every other row, a new one included, says "Ask on WhatsApp".
- * To move a row, see that its name and length are on the menu, then add its slug here.
+ * These rows say "Book on WhatsApp"; every other row says "Ask on WhatsApp".
+ * A row whose price here differs from the menu also says "Ask" until the clinic says which price is right: the bot quotes the menu.
+ * To move a row, see that its name, length and price are on the menu, then add its slug here.
  */
 const BOT_BOOKS = new Set([
   // body
   "3d_lipo", "cryoelectrolipolysis_one_area", "cryoelectrolipolysis_two_areas", "cryoelectrolipolysis_three_areas", "emsculpt",
-  "hifu_small_area_knees_armpit_bust_lift", "hifu_med_area_flappy_arms_lovehandle", "large_area_outer_thighs_full_stomach",
   "aesthetics_1_emsculpt", "aesthetics_body_3d_lipo", "aesthetics_body_emsculpt", "aesthetics_body_hifu_body",
   // carboxytherapy
-  "collagen", "carboxytherapy_body", "aesthetics_body_carboxytherapy",
+  "carboxytherapy_body", "aesthetics_body_carboxytherapy",
   // HIFU face
-  "aesthetics_1_hifu", "full_face_chin_neck", "hifu_cheek_jawline_neck", "hifu_eyes", "hifu_smile_line", "neck",
+  "aesthetics_1_hifu", "full_face_chin_neck", "hifu_cheek_jawline_neck", "hifu_eyes", "hifu_smile_line",
   // facials
-  "hydrofacial", "aesthetics_1_hydro_facial", "brightening_and_glowing_facial", "facials_1_diamondtome_microdermabrasion",
+  "hydrofacial", "aesthetics_1_hydro_facial", "facials_1_diamondtome_microdermabrasion",
   "diamondtome_microdermabrasion_1_hr",
   // skin and laser
-  "microneedling_face", "aesthetics_1_microneedling", "radio_frequency_indiba", "radio_frequency_indiba_full_back_leg",
+  "microneedling_face", "aesthetics_1_microneedling", "radio_frequency_indiba",
   "aesthetics_body_indiba_deep_beauty", "thermal_peel_rejuvenations", "aesthetics_1_ipl_intense_pulsed_light",
   // massage and head spa
-  "face_massage", "foot_leg_massage", "swedish_massage_1_hr", "tension_neck_sculp_massage_intense",
-  "therapeutic_lymphatic_drainage_massage", "therapeutic_lymphatic_drainage_massage_1", "head_spa_ritual", "head_spa_exotic",
-  // men's waxing (Half Back is not on the menu)
-  "men_s_waxing_eyebrow", "men_s_waxing_full_arm", "men_s_waxing_full_leg", "men_s_waxing_half_arm", "men_s_waxing_half_chest",
-  "men_s_waxing_full_back", "men_s_waxing_half_leg", "men_s_waxing_shoulder", "men_s_waxing_stomach",
+  "foot_leg_massage", "tension_neck_sculp_massage_intense",
+  "therapeutic_lymphatic_drainage_massage_1", "head_spa_exotic",
+  // men's waxing
+  "men_s_waxing_eyebrow", "men_s_waxing_half_chest",
+  "men_s_waxing_shoulder",
 ]);
+
+/** Ladies' waxing is on the menu, except where the price differs from it. */
+const LADIES_WAXING_ASK = new Set(["ladies_waxing_upper_leg_strip_wax", "ladies_waxing_lower_leg_strip_wax"]);
 
 /** True when the row's button says "Ask on WhatsApp": the shop bot cannot book it by itself. */
 export function askFirst(s: Pick<Service, "slug" | "category">): boolean {
-  return s.category !== "waxing-ladies" && !BOT_BOOKS.has(s.slug);
+  return s.category === "waxing-ladies" ? LADIES_WAXING_ASK.has(s.slug) : !BOT_BOOKS.has(s.slug);
 }
 
 export interface WaButton {
