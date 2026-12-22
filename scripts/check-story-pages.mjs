@@ -63,6 +63,34 @@ function readText(p) {
   return readFileSync(p, "utf8");
 }
 
+// --- opening hours ({{hours}} and {{hours_rows}} in the markdown), independent of lib/hours-text.ts
+
+/** Rows of the hours tables: runs of days with the same hours from data/hours.json, then the fixed bank holiday row of lib/site.ts. */
+function hoursRows() {
+  const rows = [];
+  const week = JSON.parse(readText("data/hours.json")).hours;
+  for (const day of ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]) {
+    const h = week[day];
+    const time = h ? `${h.opens} to ${h.closes}` : "Closed";
+    const last = rows[rows.length - 1];
+    if (last?.time === time) last.to = day;
+    else rows.push({ from: day, to: day, time });
+  }
+  const bank = /days: "Bank Holidays", time: "([^"]+)"/.exec(readText("lib/site.ts"));
+  if (!bank) throw new Error("lib/site.ts: Bank Holidays row not found");
+  return [...rows.map((r) => [r.from === r.to ? r.from : `${r.from} to ${r.to}`, r.time]), ["Bank Holidays", bank[1]]];
+}
+
+function fillHours(md) {
+  const rows = hoursRows();
+  const open = rows.slice(0, -1).filter(([, t]) => t !== "Closed").map(([d, t]) => `${d} ${t}`);
+  const bankTime = rows[rows.length - 1][1];
+  if (rows[rows.length - 2][1] === bankTime) open[open.length - 1] = open[open.length - 1].replace(` ${bankTime}`, ` and bank holidays ${bankTime}`);
+  else open.push(`bank holidays ${bankTime}`);
+  const text = [...open, ...rows.filter(([, t]) => t === "Closed").map(([d]) => `closed ${d}`)].join(", ");
+  return md.replaceAll("{{hours_rows}}", rows.map((r) => `| ${r.join(" | ")} |`).join("\n")).replaceAll("{{hours}}", text);
+}
+
 // --- markdown parsing (independent of lib/stories.ts) -----------------------------
 
 function stripFrontMatter(raw) {
@@ -316,7 +344,7 @@ function main() {
 
   for (const file of files) {
     const slug = file.replace(/\.md$/, "");
-    const raw = readText(path.join(storiesDir, file));
+    const raw = fillHours(readText(path.join(storiesDir, file)));
     const body = stripFrontMatter(raw);
     const {
       imageLineCount,

@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkPublicText, loadFacts } from "./lib/public-text.mjs";
+import { REASONS, checkPublicText, loadFacts } from "./lib/public-text.mjs";
 import { checkDiff } from "./lib/shop-agent-diff.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -44,6 +44,21 @@ t("therapist is ordinary text here", !bad("Our therapist is in"));
 t("no money mode", bad("Only £5 off", { money: "none" }));
 t("discount ok", !bad("Take £5 off"));
 t("invented price", bad("HIFU Face £29 today"));
+
+// The three groups the owner added on 2026-12-22.
+const promoted = { promoted: true };
+for (const w of ["Anti-wrinkle week", "Anti wrinkle offer", "Lip filler offer", "Dermal Fillers", "Profhilo course", "PRP for hair", "IV drip offer", "IV Drips", "I.V. drip", "iv therapy", "Intravenous vitamins", "Vitamin drip", "Facial injections", "Injectables"]) {
+  t(`not promoted: ${w}`, bad(w, promoted));
+  t(`allowed where nothing is promoted: ${w}`, !bad(w));
+}
+for (const w of ["Painless laser", "Pain-free hair removal", "Risk free facial", "No side effects", "Zero pain", "Without any risk", "100% safe", "Completely safe"]) t(`safety promise: ${w}`, bad(w));
+for (const w of ["Before and after photos", "See the before & after", "Before/after", "Before-and-after gallery", "Befores and afters", "Your skin before and after"]) t(`before and after: ${w}`, bad(w));
+for (const w of [
+  "Book before 5pm", "Arrive 10 minutes before and leave after 6pm", "Open before and after work", "Open before and after Christmas", "After your facial, relax",
+  "Private rooms", "Give a facial this winter", "Festive hours", "Henry IV", "Active skin facial", "Drip tray", "Arrive early", "Safe parking nearby", "Free consultation",
+  "Hydrofacial in January", "Wrinkle Reduction Chemical Peel", "Filling up fast", "Spain", "Painted ceiling", "We take no bookings by email",
+]) t(`ordinary words pass: ${w}`, !bad(w, promoted), JSON.stringify(checkPublicText(w, facts, promoted)));
+t("every rule the bot reports has a reason in both languages", ["health", "safety", "before_after", "not_promoted"].every((k) => REASONS[k].en && REASONS[k].th));
 
 // Diff rules.
 const promo = (o = {}) => ({ code: "P-AAAA", title: "T", detail: "D", status: "live", ends: "2026-11-30", ends_label: "Monday 30 November 2026", ...o });

@@ -99,7 +99,7 @@ function expectedFromSite(site) {
   const addressLocality = localityAndPostcode.slice(0, postcodeMatch.index).trim();
 
   const openingHours = site.hours
-    .filter((row) => !/bank holiday/i.test(row.days))
+    .filter((row) => row.time !== "Closed" && !/bank holiday/i.test(row.days))
     .map((row) => {
       const [opens, closes] = row.time.split(" to ").map((t) => t.trim());
       const days = expandDays(row.days);

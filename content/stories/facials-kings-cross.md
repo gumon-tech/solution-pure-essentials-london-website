@@ -67,7 +67,7 @@ You leave with clear aftercare advice and can message us with any question.
 155 King's Cross Road, London WC1X 9BN.
 
 **When Are You Open?**
-Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00.
+{{hours}}.
 
 **How Much Is a Facial?**
 DiamondTome Microdermabrasion starts at £70, the Calming and Hydrating Facial, the Anti-Aging Facial and the Brightening and Glowing Facial are £90, and the Hydrofacial is £100. Every option is listed on this page.

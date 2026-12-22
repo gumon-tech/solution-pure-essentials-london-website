@@ -19,7 +19,7 @@ Pure Essentials London is a salon and clinic at 155 King's Cross Road, WC1X 9BN.
 
 Find us at 155 King's Cross Road, London WC1X 9BN. King's Cross St Pancras (Circle, Hammersmith and City, Metropolitan, Northern, Piccadilly, Victoria lines) is the nearest station.
 
-Open Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00.
+Open {{hours}}.
 
 ## treatments
 
@@ -67,7 +67,7 @@ The photographs in this section show treatment rooms at Pure Essentials London.
 155 King's Cross Road, London WC1X 9BN.
 
 **When Are You Open?**
-Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00.
+{{hours}}.
 
 **Is the Consultation Free?**
 Yes. Consultations are free.

@@ -33,14 +33,50 @@
     "flags": "i"
   },
   "health": {
-    "source": "\\b(botox|botulinum\\w*|dysport|azzalure|bocouture|xeomin|vistabel|prescription\\w*|prescrib\\w*|cure\\w*|heal\\w*|detox\\w*|toxins?|diagnos\\w*|disease\\w*|illness\\w*|cancer|covid|clinically proven|guarantee\\w*|permanent\\w*|miracle\\w*|medical grade)\\b",
+    "source": "\\b(botox|botulinum\\w*|dysport|azzalure|bocouture|xeomin|vistabel|prescription\\w*|prescrib\\w*|cure\\w*|heal\\w*|detox\\w*|toxins?|diagnos\\w*|disease\\w*|illness\\w*|cancer|covid|clinically proven|guarantee\\w*|permanent\\w*|miracle\\w*|medical grade)\\b|\\b(painless(ly)?|(pain|risk)[- ]free|(no|zero|without( any)?)[- ](pain|risks?|side[- ]effects?)|side[- ]effect[- ]free|(100 ?%|completely|totally|perfectly) safe)\\b|\\bbefores?(?: and | & | ?\\/ ?|-and-|-)afters?\\b(?!\\s+(?:work|school|lunch|christmas|new year|easter|\\d))",
     "flags": "i"
+  },
+  "safety": {
+    "source": "\\b(painless(ly)?|(pain|risk)[- ]free|(no|zero|without( any)?)[- ](pain|risks?|side[- ]effects?)|side[- ]effect[- ]free|(100 ?%|completely|totally|perfectly) safe)\\b",
+    "flags": "i"
+  },
+  "before_after": {
+    "source": "\\bbefores?(?: and | & | ?\\/ ?|-and-|-)afters?\\b(?!\\s+(?:work|school|lunch|christmas|new year|easter|\\d))",
+    "flags": "i"
+  },
+  "not_promoted": {
+    "source": "\\b(anti[- ]?wrinkles?|fillers?|profhilo|prp|platelet[- ]rich|inject(ion|ions|able|ables|ed|ing)?|intravenous|i\\.?v\\.?[- ]?(drips?|infusions?|therapy|treatments?|vitamins?)|vitamin drips?)\\b",
+    "flags": "i",
+    "concerns": [
+      "promotions",
+      "notice",
+      "photos"
+    ]
+  },
+  "reasons": {
+    "health": {
+      "en": "The website cannot name prescription medicines or claim a cure or a guaranteed result.",
+      "th": "เว็บห้ามเอ่ยชื่อยาตามใบสั่งแพทย์ อ้างว่ารักษาหาย หรือรับประกันผล"
+    },
+    "safety": {
+      "en": "The website cannot promise that a treatment is painless, risk-free or has no side effects.",
+      "th": "เว็บห้ามบอกว่าไม่เจ็บ ไม่มีความเสี่ยง หรือไม่มีผลข้างเคียง"
+    },
+    "before_after": {
+      "en": "The website does not use before-and-after claims or photos.",
+      "th": "เว็บห้ามใช้คำหรือภาพแบบก่อนและหลังทำ"
+    },
+    "not_promoted": {
+      "en": "Fillers, Profhilo, PRP, IV drips, anti-wrinkle and other injections cannot be promoted in offers, notices or photo captions.",
+      "th": "ฟิลเลอร์ Profhilo PRP IV drip anti-wrinkle และบริการฉีดอื่น ๆ ห้ามใส่ในโปร ประกาศ หรือคำบรรยายรูป"
+    }
   },
   "review_words": {
     "source": "(\\breviews?\\b|\\breviewed\\b|\\brated\\b|\\bratings?\\b|\\bstars?\\b|★|⭐|\\b5[- ]?stars?\\b|\\btestimonials?\\b|\\btrustpilot\\b|\\bgoogle reviews?\\b)",
     "flags": "i"
   },
   "rules": {
+    "health_parts": "health already includes safety and before_after; those two are listed again only so the right reason can be given",
     "shop_name_exempt_from_health": "remove the shop's exact display name (case-insensitive) from the text before testing health",
     "money": "a £ amount must be a discount ('£5 off'), or a price in data/services.json; notice and faq-extra allow none",
     "alt_text_only": "the word therapist(s) is allowed in photo alt text (it describes the photo); PEL's health list does not include it, so nothing is removed"

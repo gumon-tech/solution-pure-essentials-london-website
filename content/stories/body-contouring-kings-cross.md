@@ -69,7 +69,7 @@ You leave with clear aftercare advice and can message us with any question.
 155 King's Cross Road, London WC1X 9BN.
 
 **When Are You Open?**
-Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00.
+{{hours}}.
 
 **How Much Does Body Contouring Cost?**
 Prices start at £99 for Emsculpt or for 1 area of Cryoelectrolipolysis. Every option is listed on this page.

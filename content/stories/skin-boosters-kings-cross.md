@@ -66,7 +66,7 @@ Your therapist gives aftercare advice at the appointment.
 155 King's Cross Road, London WC1X 9BN.
 
 **When Are You Open?**
-Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00.
+{{hours}}.
 
 **Do I Need a Consultation First?**
 Yes. Every treatment starts with a free consultation.

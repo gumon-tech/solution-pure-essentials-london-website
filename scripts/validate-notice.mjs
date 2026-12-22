@@ -30,7 +30,7 @@ else {
         if (n.text.includes("*")) fail("notice: no * (no formatting)");
         // The site is rebuilt nightly, so it cannot carry a same-day message; the bot answers those on WhatsApp.
         if (/\b(today|now|tonight|tomorrow)\b/i.test(n.text)) fail("notice: no today, now, tonight or tomorrow (the site is rebuilt nightly; use dates)");
-        for (const m of checkPublicText(n.text, facts, { money: "none" })) fail(`notice: ${m}`);
+        for (const m of checkPublicText(n.text, facts, { money: "none", promoted: true })) fail(`notice: ${m}`);
       }
       if (!isDate(n.starts)) fail("notice: starts must be a date like 2026-12-01");
       if (!isDate(n.ends)) fail("notice: ends must be a date like 2026-12-26");

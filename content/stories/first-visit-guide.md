@@ -43,9 +43,7 @@ Your therapist gives aftercare advice at the appointment. You can message us wit
 
 | Day | Hours |
 |---|---|
-| Monday to Saturday | 10:00 to 20:00 |
-| Sunday | 11:00 to 20:00 |
-| Bank holidays | 11:00 to 20:00 |
+{{hours_rows}}
 
 Message us on WhatsApp and we will reply during opening hours.
 
@@ -63,7 +61,7 @@ The price shown is the price you pay. Where a price says "from", the figure is t
 155 King's Cross Road, London WC1X 9BN.
 
 **When Are You Open?**
-Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00.
+{{hours}}.
 
 **Is the Consultation Free?**
 Yes. Consultations are free.

@@ -3,9 +3,8 @@
 // number or booking URL anywhere else. Pattern follows solution-sst-website (lib/site.ts +
 // lib/whatsapp.ts).
 //
-// Branch tpweb/bot-buttons (not live): whatsappNumber is the PEL shop-bot number (TBOT spec).
-// main still carries the clinic number 447767496803. There is NO separate bot booking page:
-// WhatsApp is the single primary path; Treatwell stays as the secondary route for now.
+// whatsappNumber is the clinic's shop-bot number, live since 2026-12-22. There is NO separate bot booking page:
+// WhatsApp is the single primary path; Treatwell stays as the secondary route.
 
 export const CONTACT = {
   /** wa.me wants digits only. Shop-bot WhatsApp number, +44 7353 827159. */

@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { EMAIL, EMOJI, HEALTH, LINK, OLD_NUMBER_FRAGMENTS, PHONE_LIKE, PHONE_MIN_DIGITS, REVIEW_WORDS, THAI, WEB_TAG, loadFacts } from "./public-text.mjs";
+import { BEFORE_AFTER, EMAIL, EMOJI, HEALTH, NOT_PROMOTED, REASONS, SAFETY, LINK, OLD_NUMBER_FRAGMENTS, PHONE_LIKE, PHONE_MIN_DIGITS, REVIEW_WORDS, THAI, WEB_TAG, loadFacts } from "./public-text.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const target = path.join(here, "public-text.json");
@@ -27,8 +27,13 @@ export function build() {
         old_number_fragments: OLD_NUMBER_FRAGMENTS,
         web_tag: re(WEB_TAG),
         health: re(HEALTH),
+        safety: re(SAFETY),
+        before_after: re(BEFORE_AFTER),
+        not_promoted: { ...re(NOT_PROMOTED), concerns: ["promotions", "notice", "photos"] },
+        reasons: REASONS,
         review_words: re(REVIEW_WORDS),
         rules: {
+          health_parts: "health already includes safety and before_after; those two are listed again only so the right reason can be given",
           shop_name_exempt_from_health: "remove the shop's exact display name (case-insensitive) from the text before testing health",
           money: "a £ amount must be a discount ('£5 off'), or a price in data/services.json; notice and faq-extra allow none",
           alt_text_only: "the word therapist(s) is allowed in photo alt text (it describes the photo); PEL's health list does not include it, so nothing is removed",

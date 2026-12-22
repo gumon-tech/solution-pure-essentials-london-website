@@ -39,7 +39,6 @@ else {
     if (open === 0) fail("hours: at least one day must be open");
   }
 }
-// NOTE (PEL): prose in content/*.md, app/contact/page.tsx metadata and components/home/Clinic.tsx also states the hours as
-// fixed text ("Monday to Saturday 10:00 to 20:00, ..."). Those sentences do NOT follow data/hours.json; the tables (header-less
-// footer, /contact/, home "The Clinic") and the JSON-LD do. A person updates the prose when the regular hours change.
+// NOTE (PEL): every table, sentence and the JSON-LD follow this file (scripts/check-hours-everywhere.mjs proves it on the built
+// pages). Still fixed text: the "Bank Holidays" time in lib/site.ts and the words "7 days a week". A person changes those.
 finish("hours.json OK");

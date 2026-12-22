@@ -1,6 +1,6 @@
 import ArchOrnament from "@/components/ArchOrnament";
 import LoopVideo from "@/components/LoopVideo";
-import { liveOffers, OFFER_PERIOD } from "@/lib/offers";
+import { liveOffers, OFFER_BUTTONS, OFFER_PERIOD } from "@/lib/offers";
 import { SITE } from "@/lib/site";
 
 // Christmas and New Year offers (clinic WhatsApp 2026-11-04, KPEL's order of the same day).
@@ -59,16 +59,18 @@ export default function Offers({ heading = "h2" }: { heading?: "h1" | "h2" }) {
                   £{offer.price}
                 </p>
                 {offer.description ? <p className="mt-4 text-cocoa">{offer.description}</p> : null}
-                <div className="mt-auto pt-6">
-                  <a
-                    href={offer.whatsapp}
-                    target="_blank"
-                    rel="noopener"
-                    className="pill inline-flex items-center justify-center whitespace-nowrap rounded-full bg-oak px-5 py-3 font-body text-white hover:opacity-90 sm:px-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
-                  >
-                    Book on WhatsApp
-                  </a>
-                </div>
+                {OFFER_BUTTONS ? (
+                  <div className="mt-auto pt-6">
+                    <a
+                      href={offer.whatsapp}
+                      target="_blank"
+                      rel="noopener"
+                      className="pill inline-flex items-center justify-center whitespace-nowrap rounded-full bg-oak px-5 py-3 font-body text-white hover:opacity-90 sm:px-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                    >
+                      Book on WhatsApp
+                    </a>
+                  </div>
+                ) : null}
               </div>
             </article>
           ))}

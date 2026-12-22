@@ -163,13 +163,14 @@ We advertise on Google. If you press Accept, the website loads the Google Ads ta
 which adverts lead people to contact us or book. It records that you clicked our WhatsApp,
 Treatwell, email or phone link. It does not record what you write or say after that click.
 
-When we checked on 16 October 2026, pressing Accept set these cookies:
+When we checked on 22 December 2026, pressing Accept set these cookies:
 
 | Cookie | Set by | Why | How long |
 |---|---|---|---|
 | _gcl_au | Google Ads, on this website | Links a click on our link to an earlier visit | 90 days |
 | _gcl_aw | Google Ads, on this website, only if you arrived from one of our Google adverts | Links your visit to the advert you clicked | 90 days |
 | GCL_AW_P | Google, on google.com, googleadservices.com and doubleclick.net, only if you arrived from one of our Google adverts | The same, on Google's own sites | 90 days |
+| test_cookie | Google, on doubleclick.net | Checks whether your browser accepts cookies | 15 minutes |
 
 Google receives your IP address and details of your browser when the tag loads. Google explains
 how it uses this information in its own privacy notice.

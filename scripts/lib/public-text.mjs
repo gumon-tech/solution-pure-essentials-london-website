@@ -20,8 +20,25 @@ export const OLD_NUMBER_FRAGMENTS = ["07716", "0771 688", "7716 888", "771688"];
 export const WEB_TAG = /\[web-/i;
 // Medical and prescription-medicine claims an aesthetics clinic may not make in advertising (UK ASA / CAP code, MHRA: no
 // advertising of prescription-only medicines such as botulinum toxin; no cure, diagnosis or disease claims; no guaranteed or
-// permanent results). Narrower than the massage list the SST site uses. PEL owner/KPEL to confirm this list.
-export const HEALTH = /\b(botox|botulinum\w*|dysport|azzalure|bocouture|xeomin|vistabel|prescription\w*|prescrib\w*|cure\w*|heal\w*|detox\w*|toxins?|diagnos\w*|disease\w*|illness\w*|cancer|covid|clinically proven|guarantee\w*|permanent\w*|miracle\w*|medical grade)\b/i;
+// permanent results). Narrower than the massage list the SST site uses. Confirmed by the owner on 2026-12-22, with the three
+// groups below added. They hold for text written through the shop bot; the clinic's own service pages are not touched.
+const MEDICAL = /\b(botox|botulinum\w*|dysport|azzalure|bocouture|xeomin|vistabel|prescription\w*|prescrib\w*|cure\w*|heal\w*|detox\w*|toxins?|diagnos\w*|disease\w*|illness\w*|cancer|covid|clinically proven|guarantee\w*|permanent\w*|miracle\w*|medical grade)\b/i;
+// Safety promises: "painless", "no side effects", "100% safe".
+export const SAFETY = /\b(painless(ly)?|(pain|risk)[- ]free|(no|zero|without( any)?)[- ](pain|risks?|side[- ]effects?)|side[- ]effect[- ]free|(100 ?%|completely|totally|perfectly) safe)\b/i;
+// Before-and-after claims. "Open before 5pm" and "before and after work" are ordinary words about time.
+export const BEFORE_AFTER = /\bbefores?(?: and | & | ?\/ ?|-and-|-)afters?\b(?!\s+(?:work|school|lunch|christmas|new year|easter|\d))/i;
+// One pattern for all three: the shop bot applies `health` from public-text.json to every text it writes.
+export const HEALTH = new RegExp([MEDICAL, SAFETY, BEFORE_AFTER].map((r) => r.source).join("|"), "i");
+// Injectable and consultation-first treatments: stated on the service pages, never promoted by the bot (offers, notice, photo
+// captions). "IV" counts only next to what is given, so "Henry IV" or a word that contains the letters is fine.
+export const NOT_PROMOTED = /\b(anti[- ]?wrinkles?|fillers?|profhilo|prp|platelet[- ]rich|inject(ion|ions|able|ables|ed|ing)?|intravenous|i\.?v\.?[- ]?(drips?|infusions?|therapy|treatments?|vitamins?)|vitamin drips?)\b/i;
+/** Why a text was refused, for the shop bot to say to the manager. Keys match public-text.json. */
+export const REASONS = {
+  health: { en: "The website cannot name prescription medicines or claim a cure or a guaranteed result.", th: "เว็บห้ามเอ่ยชื่อยาตามใบสั่งแพทย์ อ้างว่ารักษาหาย หรือรับประกันผล" },
+  safety: { en: "The website cannot promise that a treatment is painless, risk-free or has no side effects.", th: "เว็บห้ามบอกว่าไม่เจ็บ ไม่มีความเสี่ยง หรือไม่มีผลข้างเคียง" },
+  before_after: { en: "The website does not use before-and-after claims or photos.", th: "เว็บห้ามใช้คำหรือภาพแบบก่อนและหลังทำ" },
+  not_promoted: { en: "Fillers, Profhilo, PRP, IV drips, anti-wrinkle and other injections cannot be promoted in offers, notices or photo captions.", th: "ฟิลเลอร์ Profhilo PRP IV drip anti-wrinkle และบริการฉีดอื่น ๆ ห้ามใส่ในโปร ประกาศ หรือคำบรรยายรูป" },
+};
 // No review claims: the site quotes no reviews, ratings or stars (DMCC Act 2024, HANDOFF rules).
 export const REVIEW_WORDS = /(\breviews?\b|\breviewed\b|\brated\b|\bratings?\b|\bstars?\b|★|⭐|\b5[- ]?stars?\b|\btestimonials?\b|\btrustpilot\b|\bgoogle reviews?\b)/i;
 
@@ -56,9 +73,10 @@ export const dateLabel = (s) => {
  * Problems in one piece of public text, as short messages (the caller adds where). Empty array = fine.
  * facts: from loadFacts(). options:
  *   money: "discount" (default: a "£5 off" style amount is fine) or "none" (no £ at all)
+ *   promoted: true for offers, the notice and photo captions, where injectable treatments may not appear
  *   allowTherapist: alt text may say "therapist" (it describes the photo; the list blocks it as a health word)
  */
-export function checkPublicText(t, facts, { money = "discount", allowTherapist = false } = {}) {
+export function checkPublicText(t, facts, { money = "discount", allowTherapist = false, promoted = false } = {}) {
   const out = [];
   const head = `"${t.slice(0, 40)}"`;
   if (EMOJI.test(t)) out.push(`emoji in ${head}`);
@@ -70,7 +88,10 @@ export function checkPublicText(t, facts, { money = "discount", allowTherapist =
   if (THAI.test(t)) out.push(`Thai script in ${head} (the public text is English)`);
   let healthText = scrubName(t, facts.shopName);
   if (allowTherapist) healthText = healthText.replace(/\btherapists?\b/gi, " ");
-  if (HEALTH.test(healthText)) out.push(`health-result wording in ${head} (the site makes no health claims)`);
+  if (MEDICAL.test(healthText)) out.push(`health-result wording in ${head} (${REASONS.health.en})`);
+  if (SAFETY.test(healthText)) out.push(`safety promise in ${head} (${REASONS.safety.en})`);
+  if (BEFORE_AFTER.test(healthText)) out.push(`before-and-after wording in ${head} (${REASONS.before_after.en})`);
+  if (promoted && NOT_PROMOTED.test(t)) out.push(`injectable treatment in ${head} (${REASONS.not_promoted.en})`);
   if (REVIEW_WORDS.test(t)) out.push(`review or rating wording in ${head} (the site makes no review claims)`);
   // Service prices come only from data/services.json. A discount amount ("£5 off") is fine.
   for (const m of t.matchAll(/£(\d+(?:\.\d+)?)/g)) {

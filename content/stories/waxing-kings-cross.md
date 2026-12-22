@@ -96,7 +96,7 @@ Your therapist gives aftercare advice at the appointment. You can message us wit
 155 King's Cross Road, London WC1X 9BN.
 
 **When Are You Open?**
-Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00.
+{{hours}}.
 
 **How Much Does Waxing Cost?**
 Ladies' Waxing starts at £10 for the full chin or the upper lip, and Men's Waxing at £15 for the eyebrow. Every option is listed on this page.

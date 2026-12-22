@@ -24,13 +24,19 @@ const eq = (name, got, want) => {
 const O = { opens: "11:00", closes: "19:00" };
 const week = (o = {}) => ({ Monday: null, Tuesday: O, Wednesday: O, Thursday: O, Friday: O, Saturday: O, Sunday: O, ...o });
 
-// The live file gives today's sentence, unchanged from before the hours moved to data/hours.json.
-const live = JSON.parse(readFileSync(path.join(root, "data/hours.json"), "utf8")).hours;
+// The clinic's hours on 2026-12-22 as a fixed example. Never read data/hours.json here: the shop bot changes that file, and a test
+// tied to it would refuse every new opening time.
+const D = { opens: "10:00", closes: "20:00" };
+const live = { Monday: D, Tuesday: D, Wednesday: D, Thursday: D, Friday: D, Saturday: D, Sunday: { opens: "11:00", closes: "20:00" } };
 eq("today's sentence", m.hoursText(live), "Open Monday to Saturday, 10:00 to 20:00; Sunday, 11:00 to 20:00.");
 eq("today's footer lines", m.hoursCompactLines(live).join(" | "), "Mon–Sat 10:00–20:00 | Sun 11:00–20:00");
 eq("today's table rows", JSON.stringify(m.hoursRows(live)), JSON.stringify([{ days: "Monday to Saturday", time: "10:00 to 20:00" }, { days: "Sunday", time: "11:00 to 20:00" }]));
 eq("table rows with a closed day", JSON.stringify(m.hoursRows({ ...live, Monday: null })), JSON.stringify([{ days: "Monday", time: "Closed" }, { days: "Tuesday to Saturday", time: "10:00 to 20:00" }, { days: "Sunday", time: "11:00 to 20:00" }]));
 
+const bank = { days: "Bank Holidays", time: "11:00 to 20:00" };
+eq("inline, today", m.hoursInline([...m.hoursRows(live), bank]), "Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00");
+eq("inline, closed Monday, other Sunday", m.hoursInline([...m.hoursRows({ ...live, Monday: null, Sunday: { opens: "12:00", closes: "18:00" } }), bank]), "Tuesday to Saturday 10:00 to 20:00, Sunday 12:00 to 18:00, bank holidays 11:00 to 20:00, closed Monday");
+eq("fillHours", m.fillHours("Open {{hours}}.\n{{hours_rows}}", [{ days: "Sunday", time: "Closed" }, bank]), "Open bank holidays 11:00 to 20:00, closed Sunday.\n| Sunday | Closed |\n| Bank Holidays | 11:00 to 20:00 |");
 eq("open every day", m.hoursText(week({ Monday: O })), "Open Monday to Sunday, 11:00 to 19:00.");
 eq("one open day", m.hoursText(week({ Tuesday: null, Wednesday: null, Thursday: null, Friday: null, Saturday: null })), "Open Sunday, 11:00 to 19:00. Closed on Mondays, Tuesdays, Wednesdays, Thursdays, Fridays and Saturdays.");
 eq("two closed days", m.hoursText(week({ Sunday: null })), "Open Tuesday to Saturday, 11:00 to 19:00. Closed on Mondays and Sundays.");

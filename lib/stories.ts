@@ -14,6 +14,7 @@ import path from "node:path";
 import { IMAGES, type ImageSlot } from "@/lib/images";
 import { waLink, liveServices, type Service } from "@/lib/services";
 import { SITE } from "@/lib/site";
+import { fillHours } from "@/lib/hours-text";
 import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
 import { categoryAnchor, priceCategoryForStory, topicInSentence } from "@/lib/story-map";
 import { titleCase } from "@/lib/titleCase";
@@ -431,7 +432,7 @@ function parseBlocks(
 // --- whole-file parse ---------------------------------------------------------------
 
 function parseStoryFile(filePath: string, slug: string, servicesBySlug: Map<string, Service>): StoryPage {
-  const raw = fs.readFileSync(filePath, "utf8");
+  const raw = fillHours(fs.readFileSync(filePath, "utf8"), SITE.hours);
   const { frontMatter, rest } = parseFrontMatter(raw, slug);
   const sectionLines = splitSections(rest, slug);
 
@@ -470,7 +471,7 @@ const ROOM_IMAGE_SLOTS = new Set<ImageSlot>(["room-warm", "room-trolley", "room-
  * bold-Q/A parsing are identical to the strict grammar -- only section-order
  * validation differs. */
 function parseStoryFileFlexible(filePath: string, slug: string, servicesBySlug: Map<string, Service>): StoryPage {
-  const raw = fs.readFileSync(filePath, "utf8");
+  const raw = fillHours(fs.readFileSync(filePath, "utf8"), SITE.hours);
   const { frontMatter, rest } = parseFrontMatter(raw, slug);
   const rawSections = splitSectionsFlexible(rest, slug);
 

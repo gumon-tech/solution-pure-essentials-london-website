@@ -1,7 +1,8 @@
 {
-  "_about": "Seasonal offers shown on the home page and /christmas-offers/. Prices here are the clinic's offer prices; the menu price stays in data/services.json. Set status to \"ended\" to take an offer off the site. ends is null until the clinic gives an end date: the site then shows the period in words only.",
+  "_about": "Seasonal offers shown on the home page and /christmas-offers/. Prices here are the clinic's offer prices; the menu price stays in data/services.json. Set status to \"ended\" to take an offer off the site. ends is null until the clinic gives an end date: the site then shows the period in words only. booking_button false hides the WhatsApp button on the offer cards until the shop bot knows the offers.",
   "period": "Christmas and New Year",
   "ends": null,
+  "booking_button": false,
   "offers": [
     {
       "id": "xmas-headspa",

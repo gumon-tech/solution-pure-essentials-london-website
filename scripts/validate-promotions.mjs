@@ -60,7 +60,7 @@ for (const [i, p] of (Array.isArray(data?.promotions) ? data.promotions : []).en
 
   // What the public may read. Every text field.
   const texts = [p.title, p.eyebrow, p.detail, p.offer, p.message, ...(Array.isArray(p.points) ? p.points : [])].filter((x) => typeof x === "string");
-  for (const t of texts) for (const m of checkPublicText(t, facts)) fail(`${at}: ${m}`);
+  for (const t of texts) for (const m of checkPublicText(t, facts, { promoted: true })) fail(`${at}: ${m}`);
 }
 
 if (errors.length) {

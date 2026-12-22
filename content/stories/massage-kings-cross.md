@@ -66,7 +66,7 @@ Your therapist gives aftercare advice at the appointment. You can message us wit
 155 King's Cross Road, London WC1X 9BN.
 
 **When Are You Open?**
-Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00.
+{{hours}}.
 
 **How Much Is a Massage?**
 Prices run from £40 for a Face Massage to £80 for a 1 hour Therapeutic Lymphatic Drainage Massage. Every option is listed on this page.

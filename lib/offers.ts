@@ -25,6 +25,9 @@ export interface Offer {
 
 export const OFFER_PERIOD: string = data.period;
 
+/** False while the shop bot does not know the offers yet: the cards show, without their own WhatsApp button. */
+export const OFFER_BUTTONS: boolean = data.booking_button;
+
 export function liveOffers(): Offer[] {
   const rows = liveServices();
   const descriptions = getRowDescriptions().rows;

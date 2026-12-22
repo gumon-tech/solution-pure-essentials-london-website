@@ -133,6 +133,29 @@ export function closuresLine(list: Pick<Closure, "from" | "to" | "hours">[]): st
 }
 
 /**
+ * The hours as they are written inside a sentence, from the same rows as the tables (SITE.hours, bank holiday row last):
+ * "Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00". Closed days come last: ", closed Monday". (PEL addition.)
+ */
+export function hoursInline(rows: readonly { days: string; time: string }[]): string {
+  const parts: { days: string; time: string }[] = [];
+  for (const r of rows.filter((x) => x.time !== "Closed")) {
+    const bank = /^bank holidays$/i.test(r.days);
+    const last = parts[parts.length - 1];
+    if (bank && last && last.time === r.time) last.days += " and bank holidays";
+    else parts.push({ days: bank ? "bank holidays" : r.days, time: r.time });
+  }
+  const closed = rows.filter((r) => r.time === "Closed").map((r) => `closed ${r.days}`);
+  return [...parts.map((p) => `${p.days} ${p.time}`), ...closed].join(", ");
+}
+
+/** Fills {{hours}} (in a sentence) and a {{hours_rows}} line (table rows) in content/stories/*.md. */
+export function fillHours(md: string, rows: readonly { days: string; time: string }[]): string {
+  return md
+    .replaceAll("{{hours_rows}}", rows.map((r) => `| ${r.days} | ${r.time} |`).join("\n"))
+    .replaceAll("{{hours}}", hoursInline(rows));
+}
+
+/**
  * Rows for the site's hours tables and JSON-LD: runs of consecutive days with the same hours, Monday first, as
  * { days: "Monday to Saturday", time: "10:00 to 20:00" }. A closed run has time "Closed". (PEL addition.)
  */

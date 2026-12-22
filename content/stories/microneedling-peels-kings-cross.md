@@ -73,7 +73,7 @@ Your therapist gives aftercare advice at the appointment.
 155 King's Cross Road, London WC1X 9BN.
 
 **When Are You Open?**
-Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00.
+{{hours}}.
 
 **How Much Is Microneedling?**
 Microneedling Face is £100 and Microneedling Face + Neck is £150. Every option is listed on this page.
