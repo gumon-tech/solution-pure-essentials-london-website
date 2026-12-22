@@ -1,7 +1,7 @@
 {
-  "_about": "Seasonal offers shown on the home page and /christmas-offers/. Prices here are the clinic's offer prices; the menu price stays in data/services.json. Set status to \"ended\" to take an offer off the site. ends is null until the clinic gives an end date: the site then shows the period in words only. booking_button false hides the WhatsApp button on the offer cards until the shop bot knows the offers.",
+  "_about": "Seasonal offers shown on the home page and /christmas-offers/. Prices here are the clinic's offer prices; the menu price stays in data/services.json. Set status to \"ended\" to take an offer off the site. ends is provisional (the clinic has not confirmed it) and is never shown: the site gives the period in words only. booking_button false hides the WhatsApp button on the offer cards until the shop bot knows the offers.",
   "period": "Christmas and New Year",
-  "ends": null,
+  "ends": "2026-12-31",
   "booking_button": false,
   "offers": [
     {
@@ -29,14 +29,14 @@
       "eyebrow": "Facial",
       "name": "Korean Glass Glow Facial",
       "price_label": null,
-      "price_gbp": 79,
+      "price_gbp": 80,
       "duration": null,
       "description": "A new facial for the festive season. Message us and we will tell you what it includes and how long it takes.",
       "video": "/video/offer-glass-glow.mp4",
       "poster": "/video/offer-glass-glow-poster.jpg",
       "video_label": "A facial at Pure Essentials London",
       "source": "clinic WhatsApp 2026-11-04",
-      "note": "Not on the menu yet. Contents and duration asked of the clinic; keep the copy minimal until they answer. No 'was' price."
+      "note": "Price follows Treatwell on 2026-12-22, korean glass skin Facial 60 minutes; the clinic has not confirmed that match. Not on the site menu yet. Contents and duration asked of the clinic; keep the copy minimal until they answer. No 'was' price."
     }
   ]
 }

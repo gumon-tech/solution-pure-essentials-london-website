@@ -1,6 +1,6 @@
 ---
 title: "Contact and Hours, King's Cross | Pure Essentials London"
-description: "Find us at 155 King's Cross Road, London WC1X 9BN. Open Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00."
+description: "Find us at 155 King's Cross Road, London WC1X 9BN. Open Monday to Saturday 10:00 to 20:00, Sunday 11:00 to 20:00, bank holiday hours may vary."
 h1: "Find Us"
 ---
 
@@ -18,7 +18,7 @@ h1: "Find Us"
 |---|---|
 | Monday to Saturday | 10:00 to 20:00 |
 | Sunday | 11:00 to 20:00 |
-| Bank holidays | 11:00 to 20:00 |
+| Bank Holidays | Hours may vary |
 
 ## contact
 

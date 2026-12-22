@@ -134,18 +134,15 @@ export function closuresLine(list: Pick<Closure, "from" | "to" | "hours">[]): st
 
 /**
  * The hours as they are written inside a sentence, from the same rows as the tables (SITE.hours, bank holiday row last):
- * "Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00". Closed days come last: ", closed Monday". (PEL addition.)
+ * "Monday to Saturday 10:00 to 20:00, Sunday 11:00 to 20:00, bank holiday hours may vary". Closed days come before the last part: ", closed Monday". (PEL addition.)
  */
 export function hoursInline(rows: readonly { days: string; time: string }[]): string {
-  const parts: { days: string; time: string }[] = [];
-  for (const r of rows.filter((x) => x.time !== "Closed")) {
-    const bank = /^bank holidays$/i.test(r.days);
-    const last = parts[parts.length - 1];
-    if (bank && last && last.time === r.time) last.days += " and bank holidays";
-    else parts.push({ days: bank ? "bank holidays" : r.days, time: r.time });
-  }
-  const closed = rows.filter((r) => r.time === "Closed").map((r) => `closed ${r.days}`);
-  return [...parts.map((p) => `${p.days} ${p.time}`), ...closed].join(", ");
+  const isBank = (r: { days: string }) => /^bank holidays$/i.test(r.days);
+  const days = rows.filter((r) => !isBank(r));
+  const open = days.filter((r) => r.time !== "Closed").map((r) => `${r.days} ${r.time}`);
+  const closed = days.filter((r) => r.time === "Closed").map((r) => `closed ${r.days}`);
+  const bank = rows.filter(isBank).map((r) => `bank holiday ${r.time.toLowerCase()}`);
+  return [...open, ...closed, ...bank].join(", ");
 }
 
 /** Fills {{hours}} (in a sentence) and a {{hours_rows}} line (table rows) in content/stories/*.md. */

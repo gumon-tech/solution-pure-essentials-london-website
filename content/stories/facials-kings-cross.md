@@ -9,7 +9,7 @@ short: "Facials"
 
 [image: story-facials]
 
-Facials at King's Cross, 7 days a week. Every treatment starts with a free consultation.
+Facials at King's Cross. Every treatment starts with a free consultation.
 
 - Button (primary): Message Us on WhatsApp
 - Button (secondary): See Treatments and Prices
@@ -36,7 +36,7 @@ If you have a skin or health condition, or you are unsure about a Facial, ask be
 
 1. **Message Us.** Tell us what you would like to ask about, on WhatsApp or by email.
 2. **Free Consultation.** We look at your skin or your goal and recommend what suits you.
-3. **Your Treatment.** Booked at a time that suits you, 7 days a week. The duration of each priced option is listed below.
+3. **Your Treatment.** Booked at a time that suits you. The duration of each priced option is listed below.
 
 You can also book through Treatwell.
 

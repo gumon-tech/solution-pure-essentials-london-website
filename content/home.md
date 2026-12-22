@@ -1,6 +1,6 @@
 ---
 title: "Beauty Treatments in King's Cross | Pure Essentials London"
-description: "Facials, HIFU, Laser, Body Contouring, Massage and Waxing at King's Cross, 7 days a week. Every treatment starts with a free consultation."
+description: "Facials, HIFU, Laser, Body Contouring, Massage and Waxing at King's Cross. Every treatment starts with a free consultation."
 h1: "Beauty and Skin Treatments in King's Cross"
 ---
 
@@ -8,7 +8,7 @@ h1: "Beauty and Skin Treatments in King's Cross"
 
 [image: real-reception]
 
-Facials, HIFU, Laser, Body Contouring, Massage and Waxing at King's Cross, 7 days a week. Every treatment starts with a free consultation.
+Facials, HIFU, Laser, Body Contouring, Massage and Waxing at King's Cross. Every treatment starts with a free consultation.
 
 - Button (primary): Message Us on WhatsApp
 - Button (secondary): See Treatments and Prices
@@ -65,7 +65,7 @@ We look at your skin or your goal and recommend what suits you.
 
 [image: step-3-treatment]
 
-Booked at a time that suits you, 7 days a week.
+Booked at a time that suits you.
 
 ### 4. Aftercare
 
@@ -77,7 +77,7 @@ You leave with clear aftercare advice and can message us with any question.
 
 [image: room-products]
 
-Pure Essentials London is a salon and clinic at 155 King's Cross Road, WC1X 9BN. Open Monday to Saturday 10:00 to 20:00, Sunday and bank holidays 11:00 to 20:00. Consultations are free.
+Pure Essentials London is a salon and clinic at 155 King's Cross Road, WC1X 9BN. Open Monday to Saturday 10:00 to 20:00, Sunday 11:00 to 20:00, bank holiday hours may vary. Consultations are free.
 
 ## call-to-action
 
