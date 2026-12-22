@@ -12,7 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { IMAGES, type ImageSlot } from "@/lib/images";
-import { waLink, liveServices, type Service } from "@/lib/services";
+import { waButton, liveServices, type Service } from "@/lib/services";
 import { SITE } from "@/lib/site";
 import { fillHours } from "@/lib/hours-text";
 import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
@@ -38,6 +38,8 @@ export interface StoryPriceRow {
   /** The "Source slug" column -- data/services.json's slug for this row. Not rendered. */
   slug: string;
   waHref: string;
+  waLabel: string;
+  waAriaLabel: string;
 }
 
 export interface StoryButton {
@@ -262,7 +264,7 @@ function parseTable(tableLines: string[], slug: string, servicesBySlug: Map<stri
       duration,
       price: formatPrice(price, slug),
       slug: rowSlug,
-      waHref: waLink(waName, TAG.story),
+      ...waButton(service, waName, TAG.story),
     };
   });
 }
@@ -395,7 +397,7 @@ function parseBlocks(
         const secondaryIsTreatwell = secondaryLabel.includes("Treatwell");
         blocks.push({
           kind: "buttons",
-          primary: { label: primaryMatch[2], href: buildWhatsAppLink(MSG.book, TAG.story), external: true },
+          primary: { label: primaryMatch[2], href: buildWhatsAppLink(primaryMatch[2].startsWith("Ask") ? MSG.question : MSG.book, TAG.story), external: true },
           secondary: {
             label: secondaryLabel,
             href: secondaryIsTreatwell ? SITE.treatwell : treatmentsHrefFor(slug),

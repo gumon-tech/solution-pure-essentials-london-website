@@ -1,4 +1,3 @@
-import Link from "next/link";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
 
@@ -27,11 +26,8 @@ export default function StickyBar() {
           className={`${BUTTON_BASE} bg-espresso text-cream hover:bg-cocoa`}
         >
           <WhatsAppIcon className="h-5 w-5" />
-          WhatsApp
+          Book on WhatsApp
         </a>
-        <Link href="/book-online/" className={`${BUTTON_BASE} bg-cream text-espresso hover:bg-sand`}>
-          Book Online
-        </Link>
       </div>
     </>
   );

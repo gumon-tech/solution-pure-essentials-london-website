@@ -8,7 +8,7 @@ const data = loadJsonOrExit(process.argv[2] ?? path.join(ROOT, "data/notice.json
 const facts = loadFacts();
 const KEYS = ["code", "text", "starts", "ends", "link", "status"];
 // The site's own pages (HANDOFF, "Bot-edited data"). A new page needs a person to add it here.
-export const LINKS = ["/contact/", "/treatments/", "/book-online/", "/christmas-offers/", "/first-visit-guide/", "/your-visit/", "/our-clinic-kings-cross/"];
+export const LINKS = ["/contact/", "/treatments/", "/christmas-offers/", "/first-visit-guide/", "/your-visit/", "/our-clinic-kings-cross/"];
 const days = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000) + 1;
 
 if (!isObject(data)) fail("file must be an object");

@@ -10,7 +10,7 @@ h1: "Our Clinic in King's Cross"
 
 Pure Essentials London is a salon and clinic at 155 King's Cross Road, WC1X 9BN. Every treatment starts with a free consultation.
 
-- Button (primary): Message Us on WhatsApp
+- Button (primary): Book on WhatsApp
 - Button (secondary): See Treatments and Prices
 
 ## where-it-is
@@ -81,5 +81,5 @@ Message us on WhatsApp. You can also book through Treatwell.
 
 Message us on WhatsApp and we will reply during opening hours.
 
-- Button (primary): Message Us on WhatsApp
+- Button (primary): Book on WhatsApp
 - Button (secondary): Book on Treatwell

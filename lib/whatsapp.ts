@@ -15,7 +15,7 @@ import { CONTACT } from "@/lib/contact";
  *   SB  Sticky mobile bar (every page)
  *   F   Footer WhatsApp link (every page)
  *   C   /contact/ WhatsApp button
- *   B   /book-online/ "Message us on WhatsApp" link
+ *   B   /book-online/ (retired page, noindex, moves visitors to /treatments/) "Book on WhatsApp" link
  *   M   /treatments/ price-list row buttons (one per service)
  *   FP  Family landing pages (/massage-kings-cross/ etc.): row buttons and "Ask for a Quote"
  *   ST  Storytelling landing pages: price-row buttons and the primary call-to-action
@@ -62,6 +62,8 @@ export const MSG = {
   book: `${PEL} I'd like to book a treatment please.`,
   question: `${PEL} I have a question please.`,
   service: (name: string) => `${PEL} I'd like to book ${withArticle(name)} please.`,
+  /** For treatments the shop bot never books by itself (askFirst in lib/services.ts). */
+  ask: (name: string) => `${PEL} I'd like to ask about ${name} please.`,
   quote: (name: string) => `${PEL} I'd like a quote for ${name} please.`,
   offer: (period: string, name: string, priceText: string) =>
     `${PEL} I'd like to book the ${period} offer: ${name}, ${priceText} please.`,

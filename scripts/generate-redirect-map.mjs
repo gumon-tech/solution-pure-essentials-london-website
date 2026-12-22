@@ -58,7 +58,7 @@ const STATIC = {
   "/about": ["/our-clinic-kings-cross/"],
   "/pricing": ["/treatments/"],
   "/services": ["/treatments/"],
-  "/book-online": [null, "same path as the built page out/book-online/index.html (owner decision 2026-09-13: Treatwell widget page)", "same-path"],
+  "/book-online": [null, "same path as the built page out/book-online/index.html (retired 2026-12-22: noindex, moves visitors to /treatments/ and keeps an ad visit counted)", "same-path"],
   "/offers": ["/our-clinic-kings-cross/"],
   "/aesthetics": ["/treatments/"],
   "/face": ["/treatments/"],

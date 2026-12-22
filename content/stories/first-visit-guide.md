@@ -10,7 +10,7 @@ h1: "Your First Visit"
 
 Every treatment starts with a free consultation. This guide covers what to message us, what to expect, opening hours and how prices are shown.
 
-- Button (primary): Message Us on WhatsApp
+- Button (primary): Book on WhatsApp
 - Button (secondary): See Treatments and Prices
 
 ## what-to-message
@@ -78,5 +78,5 @@ Message us on WhatsApp. You can also book through Treatwell.
 
 Message us on WhatsApp and we will reply during opening hours.
 
-- Button (primary): Message Us on WhatsApp
+- Button (primary): Book on WhatsApp
 - Button (secondary): Book on Treatwell

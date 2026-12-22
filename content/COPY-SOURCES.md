@@ -27,6 +27,8 @@ Written 2026-09-13 by a PWEB executor for queue rows Q7, Q9 and Q25. Every sente
 
 2026-12-22 (TWS decision): "7 days a week" and one time for all bank holidays are no longer used in any copy, because the clinic closes on 25 December and 1 January. The rows below keep the original source record. Holiday hours are entries in data/closures.json, read from Treatwell on 2026-12-22.
 
+2026-12-22 (the clinic's order through TWS): the WhatsApp buttons say "Book on WhatsApp"; treatments the shop bot does not book by itself (injections, fillers, IV, PRP, mesotherapy) say "Ask on WhatsApp". /book-online/ is retired and "Book Online" is no longer used.
+
 Edits made to PEL sentences (cuts and number format only, no additions): "seven" written as "7" (Arabic numerals rule for public content); "HIFU lifting" cut to "HIFU" (device outcome wording); "cryolipolysis" cut from the Body line (the data name is Cryoelectrolipolysis, see report); "two minutes from King's Cross St Pancras" cut (walking minutes are forbidden, not measured); "and national rail" and the bus sentence cut from Getting here (not shown on the TfL page).
 
 ## content/home.md (PEL sentences only)

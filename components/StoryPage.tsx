@@ -140,9 +140,10 @@ function PriceTable({ rows }: { rows: StoryPriceRow[] }) {
               href={row.waHref}
               target="_blank"
               rel="noopener"
+              aria-label={row.waAriaLabel}
               className="pill inline-block whitespace-nowrap rounded-full border border-oak px-4 py-2 text-sm text-oak hover:bg-oak hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             >
-              Ask on WhatsApp
+              {row.waLabel}
             </a>
           </div>
         </li>

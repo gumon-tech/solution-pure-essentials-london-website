@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import TreatwellWidget from "@/components/TreatwellWidget";
 import Link from "next/link";
+import MovedTo from "@/components/MovedTo";
 import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
-import { SITE } from "@/lib/site";
 
+// Retired 2026-12-22 (the clinic's order): booking is on WhatsApp. The address stays, because adverts and Google may still point
+// here: it is not in the menu or the sitemap, is noindex, and moves the visitor to /treatments/ inside the app, so a visit from an
+// advert keeps its [web-AD] tag and its conversion measurement (a plain redirect page would drop the gclid).
 export const metadata: Metadata = {
-  title: "Book Online | Pure Essentials London",
-  description:
-    "Book a treatment at Pure Essentials London, King's Cross, online on Treatwell. Choose a treatment and a time, and book straight away.",
-  alternates: {
-    canonical: "/book-online/",
-  },
+  title: "Book on WhatsApp | Pure Essentials London",
+  description: "Booking at Pure Essentials London, King's Cross, is on WhatsApp.",
+  alternates: { canonical: "/treatments/" },
+  robots: { index: false, follow: true },
 };
 
 const LINK_CLASS =
@@ -19,38 +19,20 @@ const LINK_CLASS =
 export default function BookOnlinePage() {
   return (
     <main className="bg-cream">
+      <MovedTo href="/treatments/" />
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-16 lg:px-8">
-        <h1 className="rise-in font-display text-5xl text-espresso lg:text-6xl">Book Online</h1>
-        <p className="rise-in rise-delay-1 mt-4 max-w-prose text-lg text-cocoa">
-          Choose a treatment and a time, and book straight away on Treatwell.
-        </p>
-
-        <p className="mt-8 text-sm text-cocoa">
-          This booking calendar and its treatment menu are provided by Treatwell, which sets its own cookies. See our{" "}
-          <Link href="/privacy/" className={LINK_CLASS}>
-            privacy notice
+        <h1 className="font-display text-5xl text-espresso lg:text-6xl">Book on WhatsApp</h1>
+        <p className="mt-4 max-w-prose text-lg text-cocoa">
+          Choose a treatment on our{" "}
+          <Link href="/treatments/" className={LINK_CLASS}>
+            price list
           </Link>
+          , or{" "}
+          <a href={buildWhatsAppLink(MSG.book, TAG.book)} target="_blank" rel="noopener" className={LINK_CLASS}>
+            book on WhatsApp
+          </a>
           .
         </p>
-
-        <div className="mt-3">
-          <TreatwellWidget loading="eager" />
-        </div>
-
-        <div className="mt-6 flex flex-col gap-3 text-cocoa">
-          <p>
-            Widget not loading?{" "}
-            <a href={SITE.treatwell} target="_blank" rel="noopener" className={LINK_CLASS}>
-              Open Treatwell in a new tab
-            </a>
-          </p>
-          <p>
-            Prefer to ask first?{" "}
-            <a href={buildWhatsAppLink(MSG.book, TAG.book)} target="_blank" rel="noopener" className={LINK_CLASS}>
-              Message us on WhatsApp.
-            </a>
-          </p>
-        </div>
       </section>
     </main>
   );

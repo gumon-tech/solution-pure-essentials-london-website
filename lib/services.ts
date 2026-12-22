@@ -72,7 +72,23 @@ export function servicesByCategory(): Record<string, Service[]> {
   return out;
 }
 
-/** WhatsApp link with a prefilled booking message for one service; tag says which surface it is on. */
-export function waLink(name: string, tag: string): string {
-  return buildWhatsAppLink(MSG.service(name), tag);
+/**
+ * Treatments the shop bot never books by itself: it hands injections, fillers, IV drips, PRP and mesotherapy to the team for a
+ * consultation first (its "consultation_first" rule). Their buttons say "Ask on WhatsApp"; every other row says "Book on WhatsApp".
+ */
+export function askFirst(s: Pick<Service, "slug" | "name" | "category">): boolean {
+  return s.category === "skinboosters" || /mesotherapy|inject|filler|profhilo|\bprp\b|platelet|\biv\b/i.test(`${s.name} ${s.slug.replaceAll("_", " ")}`);
+}
+
+export interface WaButton {
+  waHref: string;
+  waLabel: "Book on WhatsApp" | "Ask on WhatsApp";
+  waAriaLabel: string;
+}
+
+/** The WhatsApp button of one service row: link, visible words and accessible name; tag says which surface it is on. */
+export function waButton(s: Pick<Service, "slug" | "name" | "category">, name: string, tag: string): WaButton {
+  const ask = askFirst(s);
+  const waLabel = ask ? "Ask on WhatsApp" : "Book on WhatsApp";
+  return { waHref: buildWhatsAppLink(ask ? MSG.ask(name) : MSG.service(name), tag), waLabel, waAriaLabel: `${waLabel}: ${name}` };
 }

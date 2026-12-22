@@ -11,7 +11,7 @@ short: "Skin Boosters"
 
 Every Skin Booster and Dermal Filler treatment starts with a free consultation, at King's Cross.
 
-- Button (primary): Message Us on WhatsApp
+- Button (primary): Ask on WhatsApp
 - Button (secondary): See Treatments and Prices
 
 ## what-it-is
@@ -84,5 +84,5 @@ Message us on WhatsApp.
 
 Message us on WhatsApp and we will reply during opening hours.
 
-- Button (primary): Message Us on WhatsApp
+- Button (primary): Ask on WhatsApp
 - Button (secondary): See Treatments and Prices
