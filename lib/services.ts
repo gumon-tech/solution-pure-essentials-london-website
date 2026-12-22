@@ -106,8 +106,20 @@ const BOT_BOOKS = new Set([
 /** Ladies' waxing is on the menu, except where the price differs from it. */
 const LADIES_WAXING_ASK = new Set(["ladies_waxing_upper_leg_strip_wax", "ladies_waxing_lower_leg_strip_wax"]);
 
-/** True when the row's button says "Ask on WhatsApp": the shop bot cannot book it by itself. */
+/**
+ * On the menu, but nobody can take the booking there (read live by the bot team on 2026-12-22): these rows have no staff member, and
+ * the one person who does waxing and eyebrows has no shift until March 2027. They say "Ask" until the clinic answers; delete the
+ * lines that no longer apply and the buttons say "Book" again.
+ */
+const NOBODY_TO_BOOK_CATEGORIES = new Set(["waxing-ladies", "waxing-men"]); // eyebrow threading is in waxing-ladies
+const NOBODY_TO_BOOK = new Set([
+  "hifu_small_area_knees_armpit_bust_lift", "hifu_med_area_flappy_arms_lovehandle", "large_area_outer_thighs_full_stomach",
+  "aesthetics_body_hifu_body", "therapeutic_lymphatic_drainage_massage_1",
+]);
+
+/** True when the row's button says "Ask on WhatsApp": the shop bot cannot book it by itself now. */
 export function askFirst(s: Pick<Service, "slug" | "category">): boolean {
+  if (NOBODY_TO_BOOK_CATEGORIES.has(s.category) || NOBODY_TO_BOOK.has(s.slug)) return true;
   return s.category === "waxing-ladies" ? LADIES_WAXING_ASK.has(s.slug) : !BOT_BOOKS.has(s.slug);
 }
 

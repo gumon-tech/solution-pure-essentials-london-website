@@ -11,7 +11,7 @@ short: "Waxing"
 
 Waxing for ladies and men at King's Cross. Every treatment starts with a free consultation.
 
-- Button (primary): Book on WhatsApp
+- Button (primary): Ask on WhatsApp
 - Button (secondary): See Treatments and Prices
 
 ## what-it-is
@@ -112,5 +112,5 @@ Message us on WhatsApp.
 
 Message us on WhatsApp and we will reply during opening hours.
 
-- Button (primary): Book on WhatsApp
+- Button (primary): Ask on WhatsApp
 - Button (secondary): See Treatments and Prices

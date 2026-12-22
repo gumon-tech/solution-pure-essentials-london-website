@@ -278,7 +278,7 @@ GitHub refuses `pull_request_target` on public repositories by default (startup_
 The bot's token must never get the Workflows permission.
 
 Booking buttons (the clinic's order, 2026-12-22): every booking button says "Book on WhatsApp". Rows the bot cannot book
-say "Ask on WhatsApp" (BOT_BOOKS in lib/services.ts lists the ones it can). No page links to Treatwell. One button in the header from md up, one in the sticky bar below md.
+say "Ask on WhatsApp" (BOT_BOOKS and NOBODY_TO_BOOK in lib/services.ts). No page links to Treatwell. One button in the header from md up, one in the sticky bar below md.
 /book-online/ is retired: noindex, no links to it, and it moves visitors to /treatments/ keeping the address's query, so ad visits
 still count. `scripts/check-booking-buttons.mjs` guards this in `npm run check`.
 
