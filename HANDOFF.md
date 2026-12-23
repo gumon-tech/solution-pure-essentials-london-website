@@ -288,16 +288,13 @@ and a hash of each data file so the bot can confirm a change is live. The word l
 scripts/lib/public-text.mjs was confirmed by the owner on 2026-12-22, with injectables not promoted, no safety promises and no
 before-and-after. It holds for text written through the bot, not for the service pages.
 
-Offer cards: `booking_button` in data/offers.json is false until TBOT confirms the bot knows the Christmas offers; set it to true then.
+Offer cards: `booking_button` in data/offers.json is true since 2026-12-23: the bot team tested both cards' messages on the live bot
+release. The bot books an offer only when the card's price equals the price on Treatwell, so change both together.
 
 ## Standby state of room TPWEB (2026-12-23)
 
-Pull requests 1 to 7 are merged and live; nothing is unpushed. Everything left waits on others:
-
 | Waiting on | Then do |
 |---|---|
-| The clinic, through TWS: price mismatches with Treatwell, three unclear rows, who takes waxing, eyebrows, HIFU body and lymphatic bookings and when their shifts are entered | Return rows to Book by pull request: delete them from NOBODY_TO_BOOK or NOBODY_TO_BOOK_CATEGORIES, and add price-mismatch rows to BOT_BOOKS (lib/services.ts). Web prices stay until the clinic answers. |
-| TBOT: bot release 82 live and the offer-button message tested | Set `booking_button` to true in data/offers.json by pull request. |
-| Bot release 82 live | Final proof: change the hours or the notice in the bot chat, see the live site change, then undo it in the chat. This is also the first proof of the bot token's own permissions. |
-
-Do not close pull request 47 of solution-sst-website by hand: the bot would tell the manager the offers are not on the site.
+| The owner or the manager types the test in the bot chat | Final proof: the notice (or hours) changes on the live site, then is undone in the chat. First proof of the bot token's own permissions. No pull request from the bot exists yet. |
+| TBOT: automatic Treatwell prices | Treatwell's price is the true one (ruling, 2026-12-23), so nobody edits the mismatched rows by hand. Planned: the bot writes one new file, data/treatwell-prices.json, and the build uses it over data/services.json. Not built: it needs a validator, an entry in the shop-agent concern list, and rows whose price then matches going back to Book in lib/services.ts. Offers that are only on the website stay. |
+| The clinic, through TWS: who takes waxing, eyebrows, HIFU body and lymphatic bookings, and when shifts are entered | Return the rows to Book: delete them from NOBODY_TO_BOOK or NOBODY_TO_BOOK_CATEGORIES (lib/services.ts). |
