@@ -1,22 +1,30 @@
+import type { ReactNode } from "react";
 import ArchOrnament from "@/components/ArchOrnament";
 import LoopVideo from "@/components/LoopVideo";
+import UntilLastDay from "@/components/UntilLastDay";
 import { liveOffers, OFFER_BUTTONS, OFFER_PERIOD } from "@/lib/offers";
+import { londonDay } from "@/lib/promotions";
 import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
 
 // Christmas and New Year offers (clinic WhatsApp 2026-11-04, KPEL's order of the same day).
 // Wording ruled by KWS: the offer price alone, never a "was" or struck-through price, and
-// the period in words because the clinic has not given an end date. Booking goes to the
+// the last day on the card (TWS, 2026-12-23: data/offers.json `ends`; the clinic can extend it). Each card, and the section with
+// the last of them, leaves the page by itself after that day in London (UntilLastDay). Booking goes to the
 // clinic's WhatsApp with an XMAS-* Ref so enquiries can be counted.
 // The clips are the clinic's own, cut so no before-and-after frame or old-site end card
 // remains (public/video/offer-*.mp4). Clients' consent is being asked of the clinic (KWS
 // 2026-11-04: publish now; if the clinic asks, take a clip down the same day).
-export default function Offers({ heading = "h2" }: { heading?: "h1" | "h2" }) {
-  const offers = liveOffers();
-  if (offers.length === 0) return null;
+// `ended` is what to show when no offer is left (the page of its own needs something; the home page shows nothing).
+export default function Offers({ heading = "h2", ended = null }: { heading?: "h1" | "h2"; ended?: ReactNode }) {
+  const buildDay = londonDay();
+  const offers = liveOffers(buildDay);
+  if (offers.length === 0) return ended;
+  const lastDay = offers.map((o) => o.ends).sort()[offers.length - 1];
   const Title = heading;
   const CardTitle = heading === "h1" ? "h2" : "h3";
 
   return (
+    <UntilLastDay ends={lastDay} buildDay={buildDay} fallback={ended}>
     <section id="offers" className="bg-sand">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-16 lg:px-8">
         <ArchOrnament className="mb-4" />
@@ -30,14 +38,15 @@ export default function Offers({ heading = "h2" }: { heading?: "h1" | "h2" }) {
           {`${OFFER_PERIOD} Offers`}
         </Title>
         <p className="reveal mt-4 max-w-prose text-lg text-cocoa">
-          Two treats for the festive season, at Pure Essentials London in King&apos;s Cross. Message us
+          Treats for the festive season, at Pure Essentials London in King&apos;s Cross. Message us
           on WhatsApp to book and we will find you a time.
         </p>
 
         <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8">
           {offers.map((offer) => (
+            <UntilLastDay key={offer.id} ends={offer.ends} buildDay={buildDay}>
             <article
-              key={offer.id}
+              data-offer={offer.id}
               className="reveal grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-5 rounded-lg bg-cream p-4 shadow-soft sm:gap-6 sm:p-6"
             >
               <LoopVideo
@@ -59,6 +68,7 @@ export default function Offers({ heading = "h2" }: { heading?: "h1" | "h2" }) {
                   £{offer.price}
                 </p>
                 {offer.description ? <p className="mt-4 text-cocoa">{offer.description}</p> : null}
+                <p className="mt-4 text-sm font-medium text-espresso">Valid until {offer.endsLabel}</p>
                 {OFFER_BUTTONS ? (
                   <div className="mt-auto pt-6">
                     <a
@@ -73,6 +83,7 @@ export default function Offers({ heading = "h2" }: { heading?: "h1" | "h2" }) {
                 ) : null}
               </div>
             </article>
+            </UntilLastDay>
           ))}
         </div>
 
@@ -90,5 +101,6 @@ export default function Offers({ heading = "h2" }: { heading?: "h1" | "h2" }) {
         </p>
       </div>
     </section>
+    </UntilLastDay>
   );
 }

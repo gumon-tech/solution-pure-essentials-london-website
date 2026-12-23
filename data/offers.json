@@ -1,5 +1,5 @@
 {
-  "_about": "Seasonal offers shown on the home page and /christmas-offers/. Prices here are the clinic's offer prices; the menu price stays in data/services.json. Set status to \"ended\" to take an offer off the site. ends is provisional (the clinic has not confirmed it) and is never shown: the site gives the period in words only. booking_button false hides the WhatsApp button on the offer cards until the shop bot knows the offers.",
+  "_about": "Seasonal offers shown on the home page and /christmas-offers/. Prices here are the clinic's offer prices; the menu price stays in data/services.json. Set status to \"ended\" to take an offer off the site. ends is the last day in London, shown on the card; after it the site hides the offer by itself (one offer may have its own ends). The clinic has not confirmed 31 December: change ends to extend. booking_button false hides the WhatsApp button on the offer cards until the shop bot knows the offers.",
   "period": "Christmas and New Year",
   "ends": "2026-12-31",
   "booking_button": true,

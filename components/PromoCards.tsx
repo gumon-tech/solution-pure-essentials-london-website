@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import ArchOrnament from "@/components/ArchOrnament";
-import { isShownOn, londonDay, type Promotion } from "@/lib/promotions";
+import { isShownOn, type Promotion } from "@/lib/promotions";
+import { useLondonDay } from "@/lib/use-london-day";
 import { TAG, buildWhatsAppLink } from "@/lib/whatsapp";
 
 /**
@@ -12,10 +12,7 @@ import { TAG, buildWhatsAppLink } from "@/lib/whatsapp";
  * components/Offers.tsx come from data/offers.json and are a separate, person-edited thing.)
  */
 export default function PromoCards({ promos, buildDay }: { promos: Promotion[]; buildDay: string }) {
-  const [day, setDay] = useState(buildDay);
-  useEffect(() => {
-    setDay(londonDay());
-  }, []);
+  const day = useLondonDay(buildDay);
   const shown = promos.filter((p) => isShownOn(p, day));
   if (shown.length === 0) return null;
   return (

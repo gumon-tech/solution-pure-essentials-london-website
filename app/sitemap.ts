@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { SITE } from "@/lib/site";
 import { getFamilyPages } from "@/lib/family-pages";
+import { liveOffers } from "@/lib/offers";
 import { getStorySlugs } from "@/lib/stories";
 
 // Static export (next.config.mjs: output "export"): every entry must be knowable at
@@ -23,8 +24,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/` },
     { url: `${base}/treatments/` },
     { url: `${base}/contact/` },
-    { url: `${base}/christmas-offers/` },
   ];
+  // Only while an offer runs: after the last day the page is noindex.
+  if (liveOffers().length > 0) entries.push({ url: `${base}/christmas-offers/` });
 
   for (const page of getFamilyPages()) {
     entries.push({ url: `${base}/treatments/${page.slug}/` });
