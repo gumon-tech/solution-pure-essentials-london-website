@@ -312,17 +312,13 @@ After Accept only, a visit from a Google ad ends its WhatsApp messages with `[we
 code and Google's click reference to https://pel-bot.gumon.io/m/click (lib/clickref.ts and lib/clickstore.ts, from
 solution-sst-website). Settings: `googleAds` in lib/site.ts. Banner words: lib/consent-text.json. Any change to the banner, the two
 advert sections of the privacy notice or the settings gives a new consent version, and every visitor is asked again.
-The bot keeps everything in our own system and sends nothing to Google; change the notice first if that ever changes.
+To test: serve `out/` on port 4737 and run `node scripts/check-click-browser.mjs`. The bot keeps everything in our own system and sends nothing to Google; change the notice first if that ever changes.
 Also fixed: Cookie Settings no longer clears the earlier choice, so a change to Reject switches the Google tag off at once.
 
-State when this was written: code and notice done, NOT yet tested, no pull request, not live. Left to do, in order:
-
-1. `npx tsc --noEmit`, `npm run lint`, `npm run check` (new: scripts/check-click-ref.mjs).
-2. Serve `out/` on port 4737, then `node scripts/check-click-browser.mjs` (Accept, Reject, earlier choice, bot failing or slow,
-   no click id, phone and desktop; CHECK_CLICK_SHOTS=<dir> saves pictures), `check-consent.mjs` and `check-ads-tag.mjs`.
-3. Open the pull request and send TWS the link, results and pictures. TWS looks before the merge: main is the live site.
-4. After the merge run `CHECK_CLICK_URL=https://www.pureessentialslondon.com node scripts/check-click-browser.mjs` (it catches every
-   request to the bot, Google and WhatsApp), then tell TBOT, who has the bot's counters read.
+State: tested locally on 2026-12-24 (npm run check, lint, consent and ads-tag checks, and scripts/check-click-browser.mjs with 64
+checks on phone and desktop, all passed). Pull request open, NOT merged: TWS looks first, because main is the live site.
+Left to do: after the merge run `CHECK_CLICK_URL=https://www.pureessentialslondon.com node scripts/check-click-browser.mjs` (it catches every
+request to the bot, Google and WhatsApp), then tell TBOT, who has the bot's counters read.
 
 The site may go live before bot release rel89: until then the bot only counts valid requests and keeps no click.
 Open for TWS: the Google tag is granted ad_personalization on Accept, but the notice speaks only of measuring. The other shop's

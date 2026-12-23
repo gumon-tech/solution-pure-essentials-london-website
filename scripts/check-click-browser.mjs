@@ -3,7 +3,7 @@
 // site: Accept, Reject, a choice made earlier, the bot failing or slow, no click id. Exits 1 on any mismatch.
 // Every request to the bot, Google and WhatsApp is caught here, so no test click leaves the machine. Click ids are made up.
 //
-// Usage: CHECK_CLICK_URL=http://localhost:4737 [CHECK_CLICK_SHOTS=dir] node scripts/check-click-browser.mjs
+// Usage: CHECK_CLICK_URL=http://localhost:4737 [CHECK_CLICK_SHOTS=dir] [CHECK_CLICK_DEVICE=phone|desktop] node scripts/check-click-browser.mjs
 import { createHash } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
@@ -27,6 +27,7 @@ if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch();
 
 for (const [device, viewport] of [["phone", { width: 390, height: 844 }], ["desktop", { width: 1440, height: 900 }]]) {
+  if (process.env.CHECK_CLICK_DEVICE && process.env.CHECK_CLICK_DEVICE !== device) continue;
   const ok = (name, pass, got) => {
     checks++;
     if (!pass) bad++;
