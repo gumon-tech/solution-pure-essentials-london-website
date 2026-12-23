@@ -305,3 +305,25 @@ is only a backup (GitHub may stop it after 60 quiet days). Until then their word
 | The owner or the manager types the test in the bot chat | Final proof: the notice (or hours) changes on the live site, then is undone in the chat. First proof of the bot token's own permissions. No pull request from the bot exists yet. |
 | TBOT: automatic Treatwell prices | Treatwell's price is the true one (ruling, 2026-12-23), so nobody edits the mismatched rows by hand. Planned: the bot writes one new file, data/treatwell-prices.json, and the build uses it over data/services.json. Not built: it needs a validator, an entry in the shop-agent concern list, and rows whose price then matches going back to Book in lib/services.ts. Offers that are only on the website stay. |
 | The clinic, through TWS: who takes waxing, eyebrows, HIFU body and lymphatic bookings, and when shifts are entered | Return the rows to Book: delete them from NOBODY_TO_BOOK or NOBODY_TO_BOOK_CATEGORIES (lib/services.ts). |
+
+## Ad click reference to the clinic's bot (2026-12-24, TWS ruling 140, branch tpweb/ad-click-ref)
+
+After Accept only, a visit from a Google ad ends its WhatsApp messages with `[web-AD-<8 characters>]`, and a press posts the
+code and Google's click reference to https://pel-bot.gumon.io/m/click (lib/clickref.ts and lib/clickstore.ts, from
+solution-sst-website). Settings: `googleAds` in lib/site.ts. Banner words: lib/consent-text.json. Any change to the banner, the two
+advert sections of the privacy notice or the settings gives a new consent version, and every visitor is asked again.
+The bot keeps everything in our own system and sends nothing to Google; change the notice first if that ever changes.
+Also fixed: Cookie Settings no longer clears the earlier choice, so a change to Reject switches the Google tag off at once.
+
+State when this was written: code and notice done, NOT yet tested, no pull request, not live. Left to do, in order:
+
+1. `npx tsc --noEmit`, `npm run lint`, `npm run check` (new: scripts/check-click-ref.mjs).
+2. Serve `out/` on port 4737, then `node scripts/check-click-browser.mjs` (Accept, Reject, earlier choice, bot failing or slow,
+   no click id, phone and desktop; CHECK_CLICK_SHOTS=<dir> saves pictures), `check-consent.mjs` and `check-ads-tag.mjs`.
+3. Open the pull request and send TWS the link, results and pictures. TWS looks before the merge: main is the live site.
+4. After the merge run `CHECK_CLICK_URL=https://www.pureessentialslondon.com node scripts/check-click-browser.mjs` (it catches every
+   request to the bot, Google and WhatsApp), then tell TBOT, who has the bot's counters read.
+
+The site may go live before bot release rel89: until then the bot only counts valid requests and keeps no click.
+Open for TWS: the Google tag is granted ad_personalization on Accept, but the notice speaks only of measuring. The other shop's
+notice says server logs are kept 12 months; backup copies live up to about 13.
