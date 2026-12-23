@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import HeadSpaVideos from "@/components/HeadSpaVideos";
+import UntilLastDay from "@/components/UntilLastDay";
 import { liveOffers, OFFER_PERIOD } from "@/lib/offers";
+import { londonDay } from "@/lib/promotions";
 import ArchImage from "@/components/ArchImage";
 import ReadMoreLink from "@/components/ReadMoreLink";
 import CategoryChips from "@/components/CategoryChips";
@@ -35,7 +37,8 @@ const GROUP_LINE: Record<string, string> = {
 
 export default function TreatmentsPage() {
   const groups = buildTreatmentsView();
-  const offers = liveOffers();
+  const buildDay = londonDay();
+  const offers = liveOffers(buildDay);
   const chips = groups.flatMap((group) =>
     group.categories.map((category) => ({ id: categoryAnchor(category.id), title: category.title })),
   );
@@ -127,7 +130,8 @@ export default function TreatmentsPage() {
                 {offers
                   .filter((offer) => offer.category === category.id)
                   .map((offer) => (
-                    <p key={offer.id} className="reveal mt-6 max-w-3xl rounded-lg bg-sand px-4 py-3 text-cocoa">
+                    <UntilLastDay key={offer.id} ends={offer.ends} buildDay={buildDay}>
+                    <p data-offer={offer.id} className="reveal mt-6 max-w-3xl rounded-lg bg-sand px-4 py-3 text-cocoa">
                       {`${OFFER_PERIOD}: ${offer.name}, ${offer.priceLabel ? `${offer.priceLabel} ` : ""}£${offer.price}. `}
                       <Link
                         href="/christmas-offers/"
@@ -136,6 +140,7 @@ export default function TreatmentsPage() {
                         See the offer
                       </Link>
                     </p>
+                    </UntilLastDay>
                   ))}
               </div>
             ))}

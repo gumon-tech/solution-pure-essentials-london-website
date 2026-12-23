@@ -290,6 +290,10 @@ before-and-after. It holds for text written through the bot, not for the service
 
 Offer cards: `booking_button` in data/offers.json is true since 2026-12-23: the bot team tested both cards' messages on the live bot
 release. The bot books an offer only when the card's price equals the price on Treatwell, so change both together.
+Every offer has a last day (`ends`, London; 31 December 2026 for both cards, change it to extend). After it the site hides the offer
+by itself: in the visitor's browser at midnight London (lib/use-london-day.ts, components/UntilLastDay.tsx; also promotions and the
+notice), and out of the HTML at the next build. /christmas-offers/ then says the offers have ended, is noindex and leaves the sitemap.
+`scripts/validate-offers.mjs` refuses an offer without a last day.
 
 ## Standby state of room TPWEB (2026-12-23)
 

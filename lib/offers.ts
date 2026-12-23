@@ -4,6 +4,7 @@
 import data from "@/data/offers.json";
 import { liveServices } from "@/lib/services";
 import { getRowDescriptions } from "@/lib/row-descriptions";
+import { londonDay } from "@/lib/promotions";
 import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
 
 export interface Offer {
@@ -21,6 +22,10 @@ export interface Offer {
   poster: string;
   videoLabel: string;
   whatsapp: string;
+  /** Last day, YYYY-MM-DD in London: the offer's own `ends`, else the file's. The site hides the offer after it by itself. */
+  ends: string;
+  /** "31 December 2026" */
+  endsLabel: string;
 }
 
 export const OFFER_PERIOD: string = data.period;
@@ -28,11 +33,13 @@ export const OFFER_PERIOD: string = data.period;
 /** False while the shop bot does not know the offers yet: the cards show, without their own WhatsApp button. */
 export const OFFER_BUTTONS: boolean = data.booking_button;
 
-export function liveOffers(): Offer[] {
+/** Offers to render now: status live and not past their last day on the build day. The browser applies the same rule again. */
+export function liveOffers(day: string = londonDay()): Offer[] {
   const rows = liveServices();
   const descriptions = getRowDescriptions().rows;
   return data.offers
-    .filter((o) => o.status === "live")
+    .map((o) => ({ ...o, ends: "ends" in o && typeof o.ends === "string" ? o.ends : data.ends }))
+    .filter((o) => o.status === "live" && day <= o.ends)
     .map((o) => {
       const row = o.service_slug ? rows.find((s) => s.slug === o.service_slug) : undefined;
       if (o.service_slug && !row) {
@@ -55,6 +62,8 @@ export function liveOffers(): Offer[] {
         poster: o.poster,
         videoLabel: o.video_label,
         whatsapp: buildWhatsAppLink(MSG.offer(OFFER_PERIOD, name, priceText), TAG.offer),
+        ends: o.ends,
+        endsLabel: new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(new Date(o.ends)),
       };
     });
 }
