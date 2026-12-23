@@ -1,5 +1,5 @@
 {
   "_doc": "Words of the cookie banner (components/ConsentBanner.tsx). Any change here gives a new consent version (scripts/lib/consent-version.mjs), so every visitor is asked again.",
   "title": "Cookies",
-  "text": "We would like to use Google Ads cookies to see which of our adverts lead people to contact us or book. If you came from one of our adverts, we would also keep its click reference in your browser for up to 30 days and share it with our booking system. We only do this if you accept, and you can book either way. You can change your choice at any time with Cookie Settings at the bottom of every page."
+  "text": "We would like to use Google Ads cookies to see which of our adverts lead people to contact us or book, and so that Google can show you adverts that suit you. If you came from one of our adverts, we would also keep its click reference in your browser for up to 30 days and share it with our booking system. We only do this if you accept, and you can book either way. You can change your choice at any time with Cookie Settings at the bottom of every page."
 }

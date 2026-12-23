@@ -321,5 +321,5 @@ Left to do: after the merge run `CHECK_CLICK_URL=https://www.pureessentialslondo
 request to the bot, Google and WhatsApp), then tell TBOT, who has the bot's counters read.
 
 The site may go live before bot release rel89: until then the bot only counts valid requests and keeps no click.
-Open for TWS: the Google tag is granted ad_personalization on Accept, but the notice speaks only of measuring. The other shop's
+The Google tag is granted ad_personalization on Accept; the banner and the notice say so (TWS ruling, 2026-12-24). The other shop's
 notice says server logs are kept 12 months; backup copies live up to about 13.

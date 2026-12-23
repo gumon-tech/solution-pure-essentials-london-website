@@ -83,6 +83,15 @@ for (const [device, viewport] of [["phone", { width: 390, height: 844 }], ["desk
     await v.open(`/?gclid=${ID}`);
     await v.shot("1-banner");
     ok("ad visit before a choice: [web-AD], nothing stored or sent", only(await v.tags(), "[web-AD]") && !(await v.stored()) && !v.posts.length && !v.google.length, [await v.tags(), await v.stored(), v.posts]);
+    const reachable = await v.page.evaluate(() => {
+      const top = (el) => {
+        const r = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      };
+      const buttons = [...document.querySelectorAll('[role="dialog"] button')].filter((b) => /^(Accept|Reject)$/.test(b.textContent));
+      return buttons.length === 2 && buttons.every(top) && [...document.querySelectorAll('a[href^="https://wa.me/"]')].some((a) => a.offsetParent !== undefined && a.getClientRects().length && top(a));
+    });
+    ok("banner open: Accept, Reject and a WhatsApp button are all in reach", reachable, reachable);
     ok("before a choice: WhatsApp opens", (await v.press()).text?.endsWith(" [web-AD]") && !v.posts.length, v.posts);
     await v.answer("Accept");
     await v.shot("2-accepted");

@@ -18,8 +18,9 @@ const store = /CLICK_STORE_KEY = "([^"]+)"/.exec(readFileSync("lib/clickstore.ts
 for (const words of [`for up to ${keepDays} days`, `After ${keepDays} days`, `under the name ${store}`, retention, logRetention, "does not send the click reference, your messages or your bookings to Google"]) {
   need(notice.includes(words), `content/legal/privacy.md, "${SECTIONS[1]}": lacks "${words}"`);
 }
+need(noticeSection(".", SECTIONS[0]).includes("so that Google can show you adverts that suit you"), `content/legal/privacy.md, "${SECTIONS[0]}": does not say that Google can personalise adverts (lib/consent.ts grants ad_personalization)`);
 const banner = JSON.parse(readFileSync("lib/consent-text.json", "utf8"));
-for (const words of [`for up to ${keepDays} days`, "click reference", "booking system", "only do this if you accept"]) {
+for (const words of [`for up to ${keepDays} days`, "click reference", "booking system", "only do this if you accept", "so that Google can show you adverts that suit you"]) {
   need(banner.text.includes(words), `lib/consent-text.json: the banner lacks "${words}"`);
 }
 

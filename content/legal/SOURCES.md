@@ -92,6 +92,8 @@ M1  dig +short MX pureessentialslondon.com (2026-09-13)
 | Kept up to 30 days in local storage under ads-click; deleted on Reject | lib/clickstore.ts, lib/consent.ts, lib/site.ts googleAds.clickKeepDays |
 | IP used briefly, not stored with the reference; 8 days, 90 days; code, button and date stay | shop office repo, poc/shop-agent/app/measurement.py (UNCLAIMED_DAYS, GCLID_DAYS, _limited, sweep), read 2026-12-24 |
 | Server security logs kept 12 months, backups up to 14 months | Room TPIN, 2026-12-24: log store 365 days; daily copies deleted after 380 days by a weekly job. Those logs cannot be deleted per person, so the notice does not promise it |
+| Accept also lets Google show adverts that suit the visitor | lib/consent.ts pushConsentGrantedUpdate grants ad_personalization; wording ruled by TWS, 2026-12-24 |
+| The kept click reference is not used for personalised adverts | lib/clickref.ts CONSENT sends ad_personalization "denied"; the bot stores it and has no export for this clinic |
 | Not sent to Google by our booking system | shops/pel/policy.json: no kads block, ads_notify off. If that changes, change this notice first: everyone is then asked again |
 
 ## terms.md

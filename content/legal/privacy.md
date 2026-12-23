@@ -105,6 +105,7 @@ The law asks us to say why we use your information and on what legal basis.
 | Answer your enquiry and arrange a booking | So we can reply and give you the appointment you ask for | Steps you ask us to take before a contract, and our legitimate interest in answering people who contact us |
 | Use health details you choose to send us | Only to arrange the right treatment for you | Your explicit consent, which you give by sending the details to us |
 | Measure which of our Google adverts lead to a contact or booking | To spend our advertising budget on adverts that work | Your consent, which you give by pressing Accept |
+| Let Google use what its advertising tag collects on this website to show you adverts that suit you | To show our adverts to people who may be interested in them | Your consent, which you give by pressing Accept |
 | Keep the reference of your advert click in your browser and in our booking system | To see which adverts lead to a message or a booking | Your consent, which you give by pressing Accept |
 
 You can withdraw your consent at any time by telling us or, for the advert measurement, with Cookie
@@ -117,8 +118,8 @@ told us.
 - Treatwell, which handles bookings made through it.
 - Gumon Technology, which runs our booking system and its automated assistant for us.
 - Meta, when you use WhatsApp or Instagram.
-- Google, which delivers our email, provides the map on our contact page, and runs our advertising
-  measurement if you press Accept.
+- Google, which delivers our email, provides the map on our contact page, and, if you press Accept, runs our
+  advertising measurement and can show you adverts that suit you.
 
 GitHub, Treatwell, Meta and Google may process information outside the UK, including in the
 United States. Their own privacy notices explain how they protect it.
@@ -152,8 +153,8 @@ regulator for data protection. Its website is ico.org.uk.
 ## Advertising Cookies (Google Ads)
 
 We advertise on Google. If you press Accept, the website loads the Google Ads tag so we can see
-which adverts lead people to contact us or book. It records that you clicked our WhatsApp,
-email or phone link. It does not record what you write or say after that click.
+which adverts lead people to contact us or book, and so that Google can show you adverts that suit you. It
+records that you clicked our WhatsApp, email or phone link. It does not record what you write or say after that click.
 
 When we checked on 22 December 2026, pressing Accept set these cookies:
 
@@ -196,7 +197,8 @@ briefly to prevent abuse and does not store it with the click reference; separat
 which include IP address and browser type, are kept for 12 months, with backup copies kept for up to 14 months.
 
 When your message reaches us, the code links that advert click to your WhatsApp conversation with us and to any
-booking you make. We use it only to see which of our adverts lead to messages and bookings. Our booking system does
+booking you make. We use it only to see which of our adverts lead to messages and bookings. The click reference our booking system keeps is not
+used to show you personalised adverts. Our booking system does
 not send the click reference, your messages or your bookings to Google. It may hold the click reference outside
 the UK.
 
