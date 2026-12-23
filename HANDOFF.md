@@ -294,6 +294,9 @@ Every offer has a last day (`ends`, London; 31 December 2026 for both cards, cha
 by itself: in the visitor's browser at midnight London (lib/use-london-day.ts, components/UntilLastDay.tsx; also promotions and the
 notice), and out of the HTML at the next build. /christmas-offers/ then says the offers have ended, is noindex and leaves the sitemap.
 `scripts/validate-offers.mjs` refuses an offer without a last day.
+Promotions and the notice also start by themselves: the browser shows them from midnight London of `starts`, so the nightly rebuild
+is only a backup (GitHub may stop it after 60 quiet days). Until then their words are only in the page's script data;
+`scripts/check-not-started.mjs` fails if they reach the text, the metadata or the JSON-LD.
 
 ## Standby state of room TPWEB (2026-12-23)
 

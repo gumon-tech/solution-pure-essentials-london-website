@@ -5,8 +5,8 @@ import { noticeShownOn, type Notice } from "@/lib/notice";
 import { useLondonDay } from "@/lib/use-london-day";
 
 /**
- * One line under the header on every page, from data/notice.json. `notice` is the one live on the build day; once the page
- * loads the browser drops it if its last day has passed since the build. Nothing renders when empty.
+ * One line under the header on every page, from data/notice.json. `notice` may still wait for its first
+ * day: the HTML has it only if it shows on the build day, then the browser shows and hides it by its dates (same rule as PromoCards).
  */
 export default function NoticeBand({ notice, buildDay }: { notice: Notice | null; buildDay: string }) {
   const day = useLondonDay(buildDay);
