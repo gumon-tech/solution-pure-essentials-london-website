@@ -2,11 +2,12 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { hasStoredClick } from "@/lib/clickstore";
 import { landingUrl } from "@/lib/landing";
 import { TAG, TAG_AT_END } from "@/lib/whatsapp";
 
 /**
- * Tag [web-AD]: when the visit started on a page whose address carries `gclid`
+ * Tag [web-AD]: when the visit started on a page whose address carries `gclid`, `gbraid`, `wbraid`
  * or `utm_source=google&utm_medium=cpc` (a Google Ads click), every WhatsApp
  * button for the rest of the visit ends with [web-AD] instead of its own tag.
  *
@@ -15,9 +16,9 @@ import { TAG, TAG_AT_END } from "@/lib/whatsapp";
  * changes (next/link) and is decided once, from the address the visit opened on.
  * Without JavaScript the buttons keep their own tags. Register: lib/whatsapp.ts.
  *
- * Copied from solution-sst-website. The ad click reference ([web-AD-XXXXXXXX], lib/clickref.ts,
- * behind NEXT_PUBLIC_CLICK_REF_ENDPOINT) is NOT included: the endpoint is empty for now, so the
- * tag is always the plain [web-AD]. TODO (TBOT): add lib/clickref.ts when the endpoint exists.
+ * Ad click reference (lib/site.ts googleAds): each button's own tag is kept in data-wa-tag, and lib/clickref.ts adds the
+ * code after Accept. It is loaded on an ad visit, and on any other visit while this browser keeps an earlier ad click
+ * (lib/clickstore.ts, stored only after Accept). If it fails to load, the buttons work as they are.
  */
 let fromAd: boolean | null = null;
 
@@ -26,6 +27,8 @@ function visitFromAd(): boolean {
     const p = new URL(landingUrl()).searchParams;
     fromAd =
       p.has("gclid") ||
+      p.has("gbraid") ||
+      p.has("wbraid") ||
       (p.get("utm_source")?.toLowerCase() === "google" && p.get("utm_medium")?.toLowerCase() === "cpc");
   }
   return fromAd;
@@ -41,6 +44,9 @@ function retag(a: HTMLAnchorElement) {
   if (u.hostname !== "wa.me") return;
   const text = u.searchParams.get("text");
   if (!text || !TAG_AT_END.test(text)) return;
+  // The button's own tag, sent by lib/clickref.ts as "surface".
+  const own = TAG_AT_END.exec(text)?.[1];
+  if (own && own !== TAG.ad) a.dataset.waTag = own;
   const next = text.replace(TAG_AT_END, ` [web-${TAG.ad}]`);
   if (next === text) return;
   // Same encoding as buildWhatsAppLink (encodeURIComponent, not form encoding).
@@ -74,7 +80,22 @@ export function AdSource() {
 
   // Every page the visit reaches: rewrite the buttons on it.
   useEffect(() => {
-    if (visitFromAd()) retagAll();
+    const adVisit = visitFromAd();
+    if (adVisit) retagAll();
+    if (!adVisit && !hasStoredClick()) return;
+    // After the [web-AD] rewrite above, so the code is added to it. On other visits clickref does all the rewriting.
+    import("@/lib/clickref")
+      .then((m) =>
+        m.startClickRef({
+          endpoint: process.env.NEXT_PUBLIC_CLICK_REF_ENDPOINT ?? "",
+          site: process.env.NEXT_PUBLIC_CLICK_REF_SITE ?? "",
+          cv: process.env.NEXT_PUBLIC_CONSENT_VERSION ?? "",
+          adTag: TAG.ad,
+          keepDays: Number(process.env.NEXT_PUBLIC_CLICK_KEEP_DAYS),
+          adVisit,
+        }),
+      )
+      .catch(() => {});
   }, [pathname]);
 
   return null;

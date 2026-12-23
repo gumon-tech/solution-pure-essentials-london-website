@@ -23,6 +23,26 @@ export const SITE = {
   // Rows from data/hours.json, then the bank holiday line. It states no time: each bank holiday's own hours
   // are an entry in data/closures.json, which the footer, /contact/ and the JSON-LD show.
   hours: [...hoursRows(HOURS), { days: "Bank Holidays", time: "Hours may vary" }],
+  /**
+   * Ad click reference (lib/clickref.ts, pattern: solution-sst-website). Only after Accept on the cookie banner, a visit
+   * that arrived from a Google ad with gclid, gbraid or wbraid (or a later one within clickKeepDays) ends its WhatsApp
+   * messages with [web-AD-<8 characters>], and a WhatsApp press posts that code and the reference to the clinic's own bot,
+   * which keeps them in our system only. The tag id and conversion labels are in lib/ads.ts.
+   * The privacy notice states these values; scripts/check-click-ref.mjs fails if the two differ, and a change to any of
+   * them asks every visitor again (scripts/lib/consent-version.mjs).
+   */
+  googleAds: {
+    /** The clinic's own bot route: write-only, always answers 204. Never another shop's address. */
+    clickEndpoint: "https://pel-bot.gumon.io/m/click",
+    /** Equal to the bot's SHOP_ID: sent as "site" and mixed into the code. */
+    siteId: "pel",
+    /** Days after the arrival from an ad that the browser keeps the click reference (lib/clickstore.ts). */
+    clickKeepDays: 30,
+    /** When the bot deletes the reference (poc/shop-agent/app/measurement.py: UNCLAIMED_DAYS, GCLID_DAYS). Change only with the bot. */
+    clickRetention: "within 8 days if you do not message us, otherwise within 90 days after you tap a WhatsApp button",
+    /** The hosting's request logs, which the bot does not control. */
+    clickLogRetention: "separately, its server security logs, which include IP address and browser type, are kept for 12 months, with backup copies kept for up to 14 months",
+  },
   company: {
     legalName: "PURE ESSENTIALS (LONDON) LTD",
     number: "09500632",

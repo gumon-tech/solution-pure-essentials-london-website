@@ -26,7 +26,9 @@ This website does not ask you for any information. It has no forms and no accoun
 The pages of this website use one advertising tag, from Google Ads, and only if you press Accept
 on the cookie banner. Until you choose, and if you press Reject, the tag does not load and no
 cookie is set. Your browser stores one small note of your choice so the banner does not ask
-again; that note is not a cookie and is not sent anywhere. The fonts are stored on the website
+again; that note is not a cookie. If you came from one of our Google adverts and press Accept, your
+browser also keeps the reference of that advert click for a time, as described under "Linking a Message to
+One of Our Adverts" below. The fonts are stored on the website
 itself, so your browser does not fetch them from anyone else.
 
 One thing on this website comes from another company, and it is described below: the map from
@@ -61,9 +63,10 @@ If you use a WhatsApp button on this website, WhatsApp opens on your device with
 typed. The message may name the treatment you were looking at. Each message ends with a short code in square
 brackets, such as web-T, that tells us which part of the website you came from. If you reached this website from one of
 our Google ads, the code is web-AD instead, wherever you click. The website works that out from the web
-address you arrived on and keeps it only while the page is open in your browser: it does not store it on
-your device or send it to us or anyone else. Nothing is sent until you press send, and this website does not
-know whether you did. You can change or delete the words and the code before you send; your enquiry is not
+address you arrived on and keeps it only while the page is open in your browser: it does not store the
+web-AD code on your device. If you have pressed Accept, the code is a little longer and the website also sends us
+the advert click reference, as described under "Linking a Message to One of Our Adverts" below. If you have not,
+nothing about your visit reaches us until you press send, and this website does not know whether you did. You can change or delete the words and the code before you send; your enquiry is not
 affected.
 
 Some replies on WhatsApp may be sent by an automated booking assistant. It is provided by Gumon
@@ -102,24 +105,29 @@ The law asks us to say why we use your information and on what legal basis.
 | Answer your enquiry and arrange a booking | So we can reply and give you the appointment you ask for | Steps you ask us to take before a contract, and our legitimate interest in answering people who contact us |
 | Use health details you choose to send us | Only to arrange the right treatment for you | Your explicit consent, which you give by sending the details to us |
 | Measure which of our Google adverts lead to a contact or booking | To spend our advertising budget on adverts that work | Your consent, which you give by pressing Accept |
+| Let Google use what its advertising tag collects on this website to show you adverts that suit you | To show our adverts to people who may be interested in them | Your consent, which you give by pressing Accept |
+| Keep the reference of your advert click in your browser and in our booking system | To see which adverts lead to a message or a booking | Your consent, which you give by pressing Accept |
 
-You can withdraw your consent at any time by telling us. This does not affect what we did before you
+You can withdraw your consent at any time by telling us or, for the advert measurement, with Cookie
+Settings at the bottom of every page. This does not affect what we did before you
 told us.
 
 ## Who Else Receives Your Information
 
 - GitHub, which hosts this website.
 - Treatwell, which handles bookings made through it.
+- Gumon Technology, which runs our booking system and its automated assistant for us.
 - Meta, when you use WhatsApp or Instagram.
-- Google, which delivers our email, provides the map on our contact page, and runs our advertising
-  measurement if you press Accept.
+- Google, which delivers our email, provides the map on our contact page, and, if you press Accept, runs our
+  advertising measurement and can show you adverts that suit you.
 
 GitHub, Treatwell, Meta and Google may process information outside the UK, including in the
 United States. Their own privacy notices explain how they protect it.
 
 ## How Long We Keep Your Information
 
-We keep WhatsApp chats, emails and booking records for as long as we need them to arrange and provide your appointment and to meet our legal duties, and then delete them.
+We keep WhatsApp chats, emails and booking records for as long as we need them to arrange and provide your appointment and to meet our legal duties, and then delete them. How long we keep an advert click reference is explained under
+"Linking a Message to One of Our Adverts" below.
 
 ## Your Rights
 
@@ -145,8 +153,8 @@ regulator for data protection. Its website is ico.org.uk.
 ## Advertising Cookies (Google Ads)
 
 We advertise on Google. If you press Accept, the website loads the Google Ads tag so we can see
-which adverts lead people to contact us or book. It records that you clicked our WhatsApp,
-email or phone link. It does not record what you write or say after that click.
+which adverts lead people to contact us or book, and so that Google can show you adverts that suit you. It
+records that you clicked our WhatsApp, email or phone link. It does not record what you write or say after that click.
 
 When we checked on 22 December 2026, pressing Accept set these cookies:
 
@@ -163,6 +171,45 @@ how it uses this information in its own privacy notice.
 Reject is as easy to choose as Accept. You can change your choice at any time with Cookie
 Settings at the bottom of every page. If you change to Reject, the tag stops using these cookies
 from that moment; you can delete cookies already set in your browser's settings.
+
+If you accept, this website also keeps and uses the reference of your advert click, as the next section
+explains.
+
+## Linking a Message to One of Our Adverts
+
+This section applies only if you came to this website from one of our Google adverts and pressed Accept.
+
+The code at the end of your WhatsApp message is then a little longer, such as web-AD-K7M2Q9XP. The website works
+it out from Google's reference for your advert click, which is in the web address you arrived on.
+
+The website keeps that click reference in your browser for up to 30 days after you arrived from the advert. It
+is in the browser's local storage, not in a cookie, under the name ads-click. It holds only Google's reference,
+which type of reference it is, and when you arrived. We keep it so that a tap on a WhatsApp button on a later page
+or a later visit can still be linked to that advert. A newer click on one of our adverts replaces it. After 30 days
+the website no longer uses it, and deletes it the next time you open the site.
+
+When you tap a WhatsApp button, the website sends the code and the click reference to our booking system,
+which Gumon Technology runs for us. With them it sends the type of reference, which button you tapped, when you
+arrived from the advert, that you were on our website, which version of the cookie banner you accepted, and that you
+gave your consent. It does not send your name, your phone number or your message. As with any request over the
+internet, our booking system also receives your IP address and details of your browser. It uses your IP address only
+briefly to prevent abuse and does not store it with the click reference; separately, its server security logs,
+which include IP address and browser type, are kept for 12 months, with backup copies kept for up to 14 months.
+
+When your message reaches us, the code links that advert click to your WhatsApp conversation with us and to any
+booking you make. We use it only to see which of our adverts lead to messages and bookings. The click reference our booking system keeps is not
+used to show you personalised adverts. Our booking system does
+not send the click reference, your messages or your bookings to Google. It may hold the click reference outside
+the UK.
+
+Our booking system deletes the click reference within 8 days if you do not message us, otherwise within 90 days
+after you tap a WhatsApp button. The short code, which button you tapped, the date and the record of your
+consent stay with your WhatsApp conversation, and are deleted with it if you ask us to delete your information.
+
+You can change your mind at any time with Cookie Settings: if you choose Reject, the website deletes the
+click reference from your browser and stops sending it at once. To have a click reference we already hold deleted, ask
+us in the WhatsApp chat or by email. You can also delete the code from the message before you send it. Your
+enquiry and your booking are not affected by any of these choices.
 
 ## Changes to This Notice
 
