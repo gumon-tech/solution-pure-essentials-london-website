@@ -6,8 +6,8 @@ import { useLondonDay } from "@/lib/use-london-day";
 import { TAG, buildWhatsAppLink } from "@/lib/whatsapp";
 
 /**
- * Current offers from data/promotions.json, anchor #promotions, on the home page. `promos` are the ones live on the build
- * day; once the page loads the browser drops any whose last day has passed since the build. With nothing to show the
+ * Current offers from data/promotions.json, anchor #promotions, on the home page. `promos` are the ones not over yet
+ * on the build day; only those showing that day are in the HTML, then the browser shows and hides each by its own dates (London). With nothing to show the
  * section is not rendered at all. (Pattern: solution-sst-website components/PromoCards.tsx. The seasonal cards in
  * components/Offers.tsx come from data/offers.json and are a separate, person-edited thing.)
  */
