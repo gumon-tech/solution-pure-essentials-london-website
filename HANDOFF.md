@@ -301,7 +301,7 @@ is only a backup (GitHub may stop it after 60 quiet days). Until then their word
 Who decides (the owner, 2026-12-24): the website room decides and merges its own pull requests once the checks pass, then reports.
 Only what is outside the website goes to TWS. No question is left waiting for the owner.
 
-## Standby state of room TPWEB (2026-12-23)
+## Standby state of room TPWEB (checked 2026-12-24)
 
 | Waiting on | Then do |
 |---|---|
@@ -309,7 +309,7 @@ Only what is outside the website goes to TWS. No question is left waiting for th
 | TBOT: automatic Treatwell prices | Treatwell's price is the true one (ruling, 2026-12-23), so nobody edits the mismatched rows by hand. Planned: the bot writes one new file, data/treatwell-prices.json, and the build uses it over data/services.json. Not built: it needs a validator, an entry in the shop-agent concern list, and rows whose price then matches going back to Book in lib/services.ts. Offers that are only on the website stay. |
 | The clinic, through TWS: who takes waxing, eyebrows, HIFU body and lymphatic bookings, and when shifts are entered | Return the rows to Book: delete them from NOBODY_TO_BOOK or NOBODY_TO_BOOK_CATEGORIES (lib/services.ts). |
 
-## Ad click reference to the clinic's bot (2026-12-24, TWS ruling 140, branch tpweb/ad-click-ref)
+## Ad click reference to the clinic's bot (2026-12-24, TWS ruling 140)
 
 After Accept only, a visit from a Google ad ends its WhatsApp messages with `[web-AD-<8 characters>]`, and a press posts the
 code and Google's click reference to https://pel-bot.gumon.io/m/click (lib/clickref.ts and lib/clickstore.ts, from
@@ -318,11 +318,16 @@ advert sections of the privacy notice or the settings gives a new consent versio
 To test: serve `out/` on port 4737 and run `node scripts/check-click-browser.mjs`. The bot keeps everything in our own system and sends nothing to Google; change the notice first if that ever changes.
 Also fixed: Cookie Settings no longer clears the earlier choice, so a change to Reject switches the Google tag off at once.
 
-State: tested locally on 2026-12-24 (npm run check, lint, consent and ads-tag checks, and scripts/check-click-browser.mjs with 64
-checks on phone and desktop, all passed). TWS read the code and the notice and approved it.
-After the merge run `CHECK_CLICK_URL=https://www.pureessentialslondon.com node scripts/check-click-browser.mjs` (it catches every
-request to the bot, Google and WhatsApp), then tell TBOT, who has the bot's counters read.
+State: LIVE since 2026-12-24 01:55 Thai time (pull request 12, merge a853055f). scripts/check-click-browser.mjs passed 66 of 66 on the
+live site (run it again with CHECK_CLICK_URL=https://www.pureessentialslondon.com; it catches every request to the bot, Google and
+WhatsApp). Bot release rel89 is live at the clinic: one made-up click from the live site was stored correctly, then deleted (confirmed
+by TBOT, 08:44 Thai time).
+May be said: the clinic's ad clicks are stored. May NOT be said yet: advert measurement works end to end. No real customer click has been
+seen, nor a click matched to a WhatsApp message or a booking. TBOT follows that; nothing is left to do in this repository.
+To undo: `git revert -m 1 a853055f` in a pull request, which also takes the banner and the notice back. Visitors who accepted keep the
+browser entry ads-click, which the older code never deletes, so prefer a fix forward.
 
-The site may go live before bot release rel89: until then the bot only counts valid requests and keeps no click.
-The Google tag is granted ad_personalization on Accept; the banner and the notice say so (TWS ruling, 2026-12-24). The other shop's
-notice says server logs are kept 12 months; backup copies live up to about 13.
+The Google tag is granted ad_personalization on Accept; the banner and the notice say so (TWS ruling, 2026-12-24).
+Passed to TWS, not this repository: the Sri Siam notice says server logs are kept 12 months, but backup copies live up to about 13.
+
+No unmerged work, no open pull request and nothing running in this room. Everything still waiting is in the standby table above.
