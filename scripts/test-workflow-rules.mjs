@@ -52,11 +52,22 @@ git("commit", "-q", "-m", "main");
 
 const pretty = (o) => JSON.stringify(o, null, 2) + "\n";
 const services = json("data/services.json");
-const servicesEdit = () => {
+const priced = services.services.findIndex((s) => s.status === "live" && s.price_gbp);
+const hidden = services.services.findIndex((s) => s.status !== "live" && s.price_gbp);
+const unpriced = services.services.findIndex((s) => s.status === "live" && s.price_gbp === null);
+const servicesEdit = (change) => () => {
   const x = structuredClone(services);
-  x.services[0].price_gbp = (x.services[0].price_gbp ?? 0) + 2;
+  change(x.services, x);
   return pretty(x);
 };
+const price = (i, f) => servicesEdit((s) => { s[i].price_gbp = f(s[i].price_gbp ?? 0); });
+const bookable = json("data/bookable.json");
+const bookableEdit = (change) => () => {
+  const x = structuredClone(bookable);
+  change(x);
+  return pretty(x);
+};
+const offer = (detail) => () => pretty({ ...json("data/promotions.json"), promotions: [{ code: "P-NEW1", title: "Offer", eyebrow: "", detail, points: [], offer: "", message: "Hi" }] });
 const touch = (rel) => () => readFileSync(path.join(dir, rel), "utf8") + "\n";
 // A closure that exists on main, then a branch that edits its label (rule 4: wording already on the site is not edited).
 const closureFile = (label) => () => pretty({ updated_at: "2026-12-21T12:00:00Z", closures: [{ code: "C-AAAA", label, from: "2026-12-24", to: "2026-12-26", hours: null, status: "live" }] });
@@ -82,7 +93,22 @@ const cases = [
   ["shop-agent/hours-h5", { "content/home.md": touch("content/home.md") }, "rule2"],
   ["shop-agent/hours-h6", { "data/hours.json": touch("data/hours.json"), "lib/site.ts": () => "export {};\n" }, "rule2"],
   ["shop-agent/hours-h7", { "data/hours.json": touch("data/hours.json"), ".github/workflows/auto-merge-shop-agent.yml": () => "name: x\n" }, "rule2"],
-  ["shop-agent/services-p1", { "data/services.json": servicesEdit }, "rule1"],
+  ["shop-agent/services-p1", { "data/services.json": price(priced, (p) => p + 2) }, "merge"],
+  ["shop-agent/services-p2", { "data/services.json": price(priced, (p) => p * 1.6) }, "rule4"],
+  ["shop-agent/services-p3", { "data/services.json": price(priced, () => 0) }, "rule4"],
+  ["shop-agent/services-p4", { "data/services.json": price(hidden, (p) => p + 2) }, "rule4"],
+  ["shop-agent/services-p5", { "data/services.json": price(unpriced, () => 90) }, "rule4"],
+  ["shop-agent/services-p6", { "data/services.json": servicesEdit((s) => { s[priced].name = "New Name"; }) }, "rule4"],
+  ["shop-agent/services-p7", { "data/services.json": servicesEdit((s) => { s.splice(priced, 1); }) }, "rule4"],
+  ["shop-agent/services-p8", { "data/services.json": servicesEdit((s) => { s.push({ ...s[priced], slug: "new_row" }); }) }, "rule4"],
+  ["shop-agent/services-p9", { "data/services.json": servicesEdit((s) => { s[hidden].status = "live"; }) }, "rule4"],
+  ["shop-agent/services-p10", { "data/services.json": servicesEdit((s, file) => { file.currency = "EUR"; }) }, "rule4"],
+  ["shop-agent/services-p11", { "data/services.json": price(priced, (p) => p + 2), "data/offers.json": touch("data/offers.json") }, "rule2"],
+  ["shop-agent/bookable-b1", { "data/bookable.json": bookableEdit((b) => { b.slugs.pop(); }) }, "merge"],
+  ["shop-agent/bookable-b2", { "data/bookable.json": bookableEdit((b) => { b.slugs.push(b.ask_first[0]); }) }, "rule4"],
+  ["shop-agent/bookable-b3", { "data/bookable.json": bookableEdit((b) => { b.ask_first.pop(); }) }, "rule4"],
+  ["shop-agent/promotions-m1", { "data/promotions.json": offer("HIFU Face only £29 this month") }, "rule4"],
+  ["shop-agent/promotions-m2", { "data/promotions.json": offer(`Pay £${services.services[priced].price_gbp} or take £10 off`) }, "merge"],
   ["shop-agent/copy-c1", { "data/copy.json": () => "{}\n" }, "rule1"],
   ["shop-agent/photos-x1", { "data/photos.json": touch("data/photos.json"), "public/img/sp-front-room-800.webp": () => "RIFF" }, "merge"],
   ["shop-agent/photos-x2", { "data/photos.json": touch("data/photos.json"), "data/hours.json": touch("data/hours.json") }, "rule2"],

@@ -13,7 +13,7 @@
 //     -- never headings, table rows, image lines, button lines or front matter) is
 //     found verbatim in the visible text
 //   - every price-table row's slug has a wa.me link whose decoded text contains
-//     "Ref: <SLUG UPPERCASED>", and the row's price (as written, or its £ form) appears
+//     "Ref: <SLUG UPPERCASED>", and the row's price (from data/services.json) appears
 //     in the visible text
 //   - every info-table row's cells (a table whose header's last column is not "Source
 //     slug" -- e.g. set 3's "Day | Hours") appear verbatim in the visible text
@@ -85,6 +85,27 @@ function fillHours(md) {
   const closed = rows.filter(([, t]) => t === "Closed").map(([d]) => `closed ${d}`);
   const text = [...open, ...closed, "bank holiday hours may vary"].join(", ");
   return md.replaceAll("{{hours_rows}}", rows.map((r) => `| ${r.join(" | ")} |`).join("\n")).replaceAll("{{hours}}", text);
+}
+
+// --- prices ({{price}}, {{price:slug}} and {{from:a,b}} in the markdown), independent of lib/price-text.ts
+
+const LIVE_ROWS = JSON.parse(readText("data/services.json")).services.filter((s) => s.status === "live");
+
+function pound(amount) {
+  return `£${amount.toLocaleString("en-GB", { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2 })}`;
+}
+
+function fillPrices(md) {
+  const row = (slug) => LIVE_ROWS.find((r) => r.slug === slug);
+  const lines = md.split("\n").map((line) => {
+    if (!line.includes("| {{price}} |")) return line;
+    const r = row(splitTableRow(line)[3]);
+    return line.replace("{{price}}", r.price_gbp === null ? "Ask for a quote" : (r.price_from ? "From " : "") + pound(r.price_gbp));
+  });
+  return lines.join("\n").replace(/\{\{(price|from):([^}]+)\}\}/g, (_, _kind, names) => {
+    const prices = LIVE_ROWS.filter((r) => names.split(",").some((n) => n === r.slug || n === r.category)).map((r) => r.price_gbp).filter((p) => p !== null);
+    return pound(Math.min(...prices));
+  });
 }
 
 // --- markdown parsing (independent of lib/stories.ts) -----------------------------
@@ -228,23 +249,6 @@ function parseStoryMarkdown(body) {
   };
 }
 
-// --- price format (mirrors lib/stories.ts's formatPrice, independently) -----------
-
-function withThousandsSeparators(digits) {
-  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-}
-
-/** The site's £ style for a price cell's literal markdown text, or null when the cell
- * isn't a GBP amount (e.g. "Ask for a quote", which is left to match itself). */
-function poundForm(raw) {
-  if (raw === "Ask for a quote") return null;
-  const fromMatch = /^from GBP (\d+)$/.exec(raw);
-  if (fromMatch) return `From £${withThousandsSeparators(fromMatch[1])}`;
-  const plainMatch = /^GBP (\d+)$/.exec(raw);
-  if (plainMatch) return `£${withThousandsSeparators(plainMatch[1])}`;
-  return null;
-}
-
 // --- HTML normalisation -------------------------------------------------------------
 
 const ENTITY_MAP = {
@@ -328,7 +332,7 @@ function main() {
 
   for (const file of files) {
     const slug = file.replace(/\.md$/, "");
-    const raw = fillHours(readText(path.join(storiesDir, file)));
+    const raw = fillPrices(fillHours(readText(path.join(storiesDir, file))));
     const body = stripFrontMatter(raw);
     const {
       imageLineCount,
@@ -385,9 +389,7 @@ function main() {
     const priceRowResults = priceRows.map((row) => {
       const refText = " [web-ST]"; // tag registry: lib/whatsapp.ts
       const hasRefLink = waLinkTexts.some((t) => t.endsWith(refText));
-      const pound = poundForm(row.price);
-      const priceFound =
-        text.includes(normalizeWhitespace(row.price)) || (pound !== null && text.includes(normalizeWhitespace(pound)));
+      const priceFound = text.includes(normalizeWhitespace(row.price));
       return { ...row, hasRefLink, priceFound };
     });
     const badRows = priceRowResults.filter((r) => !r.hasRefLink || !r.priceFound);

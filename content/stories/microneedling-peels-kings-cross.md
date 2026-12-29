@@ -1,6 +1,6 @@
 ---
 title: "Microneedling and Peels in King's Cross | Pure Essentials London"
-description: "Microneedling, Radio Frequency and Peels at King's Cross, London, from £75. Every treatment starts with a free consultation."
+description: "Microneedling, Radio Frequency and Peels at King's Cross, London, from {{from:skin}}. Every treatment starts with a free consultation."
 h1: "Microneedling and Peels in King's Cross"
 short: "Microneedling and Peels"
 ---
@@ -46,18 +46,18 @@ If you have a skin or health condition, or you are unsure which treatment is rig
 
 | Treatment | Duration | Price | Source slug |
 |---|---|---|---|
-| Microneedling Face | 1 hr | GBP 100 | microneedling_face |
-| Microneedling Face + Neck | 1 hr 15 min | GBP 150 | microneedling_face_neck |
-| Radio Frequency INDIBA | 30 min | GBP 75 | radio_frequency_indiba |
-| Radio Frequency INDIBA full back/ leg | 1 hr | GBP 100 | radio_frequency_indiba_full_back_leg |
-| Collagen Production (full Face) | 1 hr | GBP 130 | collagen_production_full_face |
-| Cosmelan Depigmenting Chemical Peel Treatment (Including Home Kit) | 1 hr | GBP 1300 | cosmelan_depigmenting_including_home_kit |
-| Glycolic Acid Peel | 1 hr | GBP 75 | gycolic_acid_peel |
-| Rejuvenation (Full Face) | 45 min | GBP 130 | rejuvenation_full_face |
-| Pigmentation Reduction Chemical Peel + Serum Treatment + LED Therapy | 1 hr 30 min | GBP 135 | skinox_pigmentation |
-| Redness Reduction Chemical Peel + Serum Treatment + LED Therapy | 1 hr 30 min | GBP 135 | skinox_redness |
-| Wrinkle Reduction Chemical Peel + Serum Treatment + LED Therapy | 1 hr 30 min | GBP 135 | skinox_wrinkles |
-| Fractional Radiofrequency Microneedling | ask | Ask for a quote | aesthetics_1_golden_micro_needling |
+| Microneedling Face | 1 hr | {{price}} | microneedling_face |
+| Microneedling Face + Neck | 1 hr 15 min | {{price}} | microneedling_face_neck |
+| Radio Frequency INDIBA | 30 min | {{price}} | radio_frequency_indiba |
+| Radio Frequency INDIBA full back/ leg | 1 hr | {{price}} | radio_frequency_indiba_full_back_leg |
+| Collagen Production (full Face) | 1 hr | {{price}} | collagen_production_full_face |
+| Cosmelan Depigmenting Chemical Peel Treatment (Including Home Kit) | 1 hr | {{price}} | cosmelan_depigmenting_including_home_kit |
+| Glycolic Acid Peel | 1 hr | {{price}} | gycolic_acid_peel |
+| Rejuvenation (Full Face) | 45 min | {{price}} | rejuvenation_full_face |
+| Pigmentation Reduction Chemical Peel + Serum Treatment + LED Therapy | 1 hr 30 min | {{price}} | skinox_pigmentation |
+| Redness Reduction Chemical Peel + Serum Treatment + LED Therapy | 1 hr 30 min | {{price}} | skinox_redness |
+| Wrinkle Reduction Chemical Peel + Serum Treatment + LED Therapy | 1 hr 30 min | {{price}} | skinox_wrinkles |
+| Fractional Radiofrequency Microneedling | ask | {{price}} | aesthetics_1_golden_micro_needling |
 
 [image: fam-radiofrequency]
 
@@ -76,7 +76,7 @@ Your therapist gives aftercare advice at the appointment.
 {{hours}}.
 
 **How Much Is Microneedling?**
-Microneedling Face is £100 and Microneedling Face + Neck is £150. Every option is listed on this page.
+Microneedling Face is {{price:microneedling_face}} and Microneedling Face + Neck is {{price:microneedling_face_neck}}. Every option is listed on this page.
 
 **How Long Does a Session Take?**
 From 30 minutes for Radio Frequency INDIBA to 1 hour 30 minutes for a Chemical Peel with Serum Treatment and LED Therapy.

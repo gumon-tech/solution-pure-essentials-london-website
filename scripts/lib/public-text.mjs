@@ -108,6 +108,12 @@ export function checkPublicText(t, facts, { money = "discount", allowTherapist =
   return out;
 }
 
+/**
+ * True for the "is neither a discount nor a price in services.json" problem of checkPublicText. An offer that quoted the menu price when
+ * it was written may outlive that price: the prices follow Treatwell by themselves, so that must warn, not stop the whole site.
+ */
+export const isMenuPriceProblem = (m) => /^£[\d.]+ is neither a discount/.test(m);
+
 /** Shared helpers for the small validators: collect errors, load JSON, print and exit. */
 export function makeReporter(name) {
   const errors = [];

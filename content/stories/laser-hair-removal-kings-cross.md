@@ -1,6 +1,6 @@
 ---
 title: "Laser Hair Removal in King's Cross | Pure Essentials London"
-description: "Laser and IPL Hair Removal at King's Cross, London, priced by area size. IPL from £25, Laser from £35. Consultations are free."
+description: "Laser and IPL Hair Removal at King's Cross, London, priced by area size. IPL from {{from:ipl_small_area,ipl_medium_area,ipl_large_area,ipl_extra_large_area}}, Laser from {{from:laser_hair_removal_medium_area,laser_hair_removal_large_area,laser_hair_removal_extra_large_area}}. Consultations are free."
 h1: "Laser Hair Removal in King's Cross"
 short: "Laser Hair Removal"
 ---
@@ -57,18 +57,18 @@ Laser Hair Removal
 
 | Treatment | Duration | Price | Source slug |
 |---|---|---|---|
-| Laser Hair Removal Medium Area | 30 min | GBP 35 | laser_hair_removal_medium_area |
-| Laser Hair Removal Large Area | 45 min | GBP 60 | laser_hair_removal_large_area |
-| Laser Hair Removal Extra Large Area | 1 hr 30 min | GBP 80 | laser_hair_removal_extra_large_area |
+| Laser Hair Removal Medium Area | 30 min | {{price}} | laser_hair_removal_medium_area |
+| Laser Hair Removal Large Area | 45 min | {{price}} | laser_hair_removal_large_area |
+| Laser Hair Removal Extra Large Area | 1 hr 30 min | {{price}} | laser_hair_removal_extra_large_area |
 
 IPL Hair Removal
 
 | Treatment | Duration | Price | Source slug |
 |---|---|---|---|
-| IPL Small Area | 15 min | GBP 25 | ipl_small_area |
-| IPL Medium Area | 30 min | GBP 45 | ipl_medium_area |
-| IPL Large Area | 45 min | GBP 70 | ipl_large_area |
-| IPL Extra Large Area | 1 hr 30 min | GBP 99 | ipl_extra_large_area |
+| IPL Small Area | 15 min | {{price}} | ipl_small_area |
+| IPL Medium Area | 30 min | {{price}} | ipl_medium_area |
+| IPL Large Area | 45 min | {{price}} | ipl_large_area |
+| IPL Extra Large Area | 1 hr 30 min | {{price}} | ipl_extra_large_area |
 
 Aesthetic treatments are for adults aged 18 and over. The price shown is the price you pay.
 
@@ -87,7 +87,7 @@ You leave with clear aftercare advice and can message us with any question.
 {{hours}}.
 
 **How Much Does Hair Removal Cost?**
-IPL starts at £25 for a small area and Laser at £35 for a medium area. Every option is listed on this page.
+IPL is {{price:ipl_small_area}} for a small area and Laser is {{price:laser_hair_removal_medium_area}} for a medium area. Every option is listed on this page.
 
 **Should I Choose Laser or IPL?**
 Ask at the free consultation. We look at your skin or your goal and recommend what suits you.

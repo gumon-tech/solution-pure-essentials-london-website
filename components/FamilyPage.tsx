@@ -4,6 +4,7 @@ import { ReadMoreLabel } from "@/components/ReadMoreLink";
 import { FAMILY_IMAGE_SLOT } from "@/lib/family-images";
 import { IMAGES, type ImageSlot } from "@/lib/images";
 import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
+import { pounds } from "@/lib/price-text";
 import { SITE } from "@/lib/site";
 import type { CategoryId, GroupId } from "@/lib/groups";
 import { getRelatedFamilyPages, type FamilyPage as FamilyPageData } from "@/lib/family-pages";
@@ -229,7 +230,7 @@ export default function FamilyPage({ page }: { page: FamilyPageData }) {
                 <div className="flex items-center gap-4">
                   {row.priceGbp !== null ? (
                     <span className="tabular text-espresso whitespace-nowrap">
-                      {`${row.priceFrom ? "From " : ""}£${row.priceGbp}`}
+                      {`${row.priceFrom ? "From " : ""}${pounds(row.priceGbp)}`}
                     </span>
                   ) : null}
                   <a

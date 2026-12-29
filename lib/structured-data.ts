@@ -7,6 +7,7 @@
 import { SITE } from "@/lib/site";
 import { closuresForStructuredData } from "@/lib/closures-data";
 import { IMAGES } from "@/lib/images";
+import { pounds } from "@/lib/price-text";
 import { liveServices } from "@/lib/services";
 import type { FamilyPage } from "@/lib/family-pages";
 
@@ -125,8 +126,7 @@ function priceRange(): string {
   }
   const min = Math.min(...prices);
   const max = Math.max(...prices);
-  const format = (n: number) => `£${n.toLocaleString("en-GB")}`;
-  return `${format(min)} to ${format(max)}`;
+  return `${pounds(min)} to ${pounds(max)}`;
 }
 
 /** A Service node for a family whose page was retired into its story (queue row Q36, PEL

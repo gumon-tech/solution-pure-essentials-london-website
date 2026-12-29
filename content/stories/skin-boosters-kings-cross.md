@@ -42,13 +42,13 @@ If you have a health condition, or you are unsure whether a treatment is right f
 
 | Treatment | Duration | Price | Source slug |
 |---|---|---|---|
-| Profhilo Treatment (1 Session) | 45 min | GBP 250 | profhilo |
-| Profhilo Treatment Course (2 Sessions) | 45 min | GBP 400 | profhilo_2_sessions |
-| Cheeks, jaw line, nasolabial (1ml) | 1 hr | GBP 350 | cheeks_jaw_line_nasolabial_1ml |
-| Dermal Filler (1mL) | 1 hr | GBP 350 | lip_0_55ml |
-| Facial Fillers | 1 hr 30 min | from GBP 350 | facial_fillers |
-| Profhilo Body Treatment | ask | from GBP 580 | aesthetics_body_profhilo_body |
-| PRP (Platelet-Rich Plasma) Injections | ask | Ask for a quote | prp_platelet_rich_plasma_injections |
+| Profhilo Treatment (1 Session) | 45 min | {{price}} | profhilo |
+| Profhilo Treatment Course (2 Sessions) | 45 min | {{price}} | profhilo_2_sessions |
+| Cheeks, jaw line, nasolabial (1ml) | 1 hr | {{price}} | cheeks_jaw_line_nasolabial_1ml |
+| Dermal Filler (1mL) | 1 hr | {{price}} | lip_0_55ml |
+| Facial Fillers | 1 hr 30 min | {{price}} | facial_fillers |
+| Profhilo Body Treatment | ask | {{price}} | aesthetics_body_profhilo_body |
+| PRP (Platelet-Rich Plasma) Injections | ask | {{price}} | prp_platelet_rich_plasma_injections |
 
 [image: fam-skin-booster-hydration]
 

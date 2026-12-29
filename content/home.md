@@ -21,7 +21,7 @@ Facials, HIFU, Laser, Body Contouring, Massage and Waxing at King's Cross. Every
 
 HIFU, Skin Boosters, Microneedling, Peels and Facials
 
-From GBP 70
+From {{from:hifu,skin,skinboosters,facials,carboxy}}
 
 ### Body
 
@@ -29,7 +29,7 @@ From GBP 70
 
 3D Lipo, HIFU Body and Emsculpt
 
-From GBP 99
+From {{from:body}}
 
 ### Laser and Hair Removal
 
@@ -37,7 +37,7 @@ From GBP 99
 
 Pigmentation, Rejuvenation and Tattoo Removal; Laser and IPL Hair Removal
 
-From GBP 25
+From {{from:laser,hair}}
 
 ### Wellness
 
@@ -45,7 +45,7 @@ From GBP 25
 
 Massage, Japanese Head Spa and Waxing
 
-From GBP 10
+From {{from:massage,head-spa,waxing-ladies,waxing-men}}
 
 ## how-it-works
 

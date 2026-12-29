@@ -39,7 +39,7 @@ const cases = [
   ["phone number", file([{ ...good, detail: "Ring 020 7946 0958 now" }]), false],
   ["old private number", file([{ ...good, detail: "Call 07716 888585" }]), false],
   ["tag typed into the text", file([{ ...good, message: "Hi [web-X]" }]), false],
-  ["invented service price", file([{ ...good, detail: "HIFU Face only £29 this month" }]), false],
+  ["a menu price that is no longer in the menu only warns (a new offer with it is refused in test-workflow-rules.mjs)", file([{ ...good, detail: "HIFU Face only £29 this month" }]), true],
   ["missing image file", file([{ ...good, image: "/img/nope.jpg" }]), false],
   ["old /images/ path is not valid", file([{ ...good, image: "/images/real-reception-800.jpg" }]), false],
   ["review wording", file([{ ...good, detail: "Our five star reviews say it all" }]), false],

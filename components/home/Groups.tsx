@@ -4,6 +4,7 @@ import ReadMoreLink from "@/components/ReadMoreLink";
 import { fromPrices } from "@/lib/fromPrices";
 import type { ImageSlot } from "@/lib/images";
 import type { GroupId } from "@/lib/groups";
+import { pounds } from "@/lib/price-text";
 import { getStoryPage, storyShortTitle } from "@/lib/stories";
 import { storiesOfGroup, storyHref } from "@/lib/story-map";
 
@@ -74,7 +75,7 @@ export default function Groups() {
               <p className="mt-2 text-cocoa">{card.line}</p>
               {from !== null ? (
                 <p className="mt-2 font-body text-sm uppercase tracking-[0.12em] text-walnut">
-                  From £{from}
+                  From {pounds(from)}
                 </p>
               ) : null}
               <ul className="mt-4 flex flex-col items-start gap-2">

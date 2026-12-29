@@ -1,3 +1,4 @@
+import { pounds } from "@/lib/price-text";
 import type { TreatmentRow } from "@/lib/treatments-view";
 
 /** The priced-or-quote rows for 1 category, each ending in a WhatsApp link. Row names
@@ -19,7 +20,7 @@ export default function PriceList({ rows }: { rows: TreatmentRow[] }) {
           <div className="flex items-center gap-4">
             {row.priceGbp !== null ? (
               <span className="tabular text-espresso whitespace-nowrap">
-                {`${row.priceFrom ? "From " : ""}£${row.priceGbp}`}
+                {`${row.priceFrom ? "From " : ""}${pounds(row.priceGbp)}`}
               </span>
             ) : (
               <span className="text-walnut whitespace-nowrap">Ask for a quote</span>

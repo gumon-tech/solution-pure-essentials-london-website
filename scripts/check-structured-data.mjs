@@ -136,7 +136,7 @@ function loadPriceRange() {
     if (s.price_gbp < min.price_gbp) min = s;
     if (s.price_gbp > max.price_gbp) max = s;
   }
-  const format = (n) => `£${n.toLocaleString("en-GB")}`;
+  const format = (n) => `£${n.toLocaleString("en-GB", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 })}`;
   return {
     priceRange: `${format(min.price_gbp)} to ${format(max.price_gbp)}`,
     min,

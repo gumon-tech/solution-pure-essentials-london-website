@@ -15,6 +15,7 @@ import { IMAGES, type ImageSlot } from "@/lib/images";
 import { waButton, liveServices, type Service } from "@/lib/services";
 import { SITE } from "@/lib/site";
 import { fillHours } from "@/lib/hours-text";
+import { fillPrices } from "@/lib/price-text";
 import { MSG, TAG, buildWhatsAppLink } from "@/lib/whatsapp";
 import { categoryAnchor, priceCategoryForStory, topicInSentence } from "@/lib/story-map";
 import { titleCase } from "@/lib/titleCase";
@@ -98,24 +99,10 @@ function treatmentsHrefFor(slug: string): string {
   return category ? `${TREATMENTS_HREF}#${categoryAnchor(category)}` : TREATMENTS_HREF;
 }
 
-function withThousandsSeparators(digits: string): string {
-  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-}
-
-/** Converts a price cell's literal markdown text to the site's £ style: "GBP 450" ->
- * "£450", "from GBP 350" -> "From £350" (thousands separators added, e.g. "GBP 1300"
- * -> "£1,300"). "Ask for a quote" passes through unchanged. Throws on anything else. */
-function formatPrice(raw: string, slug: string): string {
-  if (raw === "Ask for a quote") return raw;
-  const fromMatch = /^from GBP (\d+)$/.exec(raw);
-  if (fromMatch) {
-    return `From £${withThousandsSeparators(fromMatch[1])}`;
-  }
-  const plainMatch = /^GBP (\d+)$/.exec(raw);
-  if (plainMatch) {
-    return `£${withThousandsSeparators(plainMatch[1])}`;
-  }
-  throw new Error(`${slug}: price cell not recognised: ${JSON.stringify(raw)}`);
+/** A price cell after fillPrices: "£450", "From £350" or "Ask for a quote". Anything else is a mistake in the markdown. */
+function priceCell(raw: string, slug: string): string {
+  if (raw === "Ask for a quote" || /^(?:From )?£[\d,]+(?:\.\d\d)?$/.test(raw)) return raw;
+  throw new Error(`${slug}: price cell not recognised: ${JSON.stringify(raw)} (write {{price}})`);
 }
 
 // --- front matter ----------------------------------------------------------------
@@ -262,7 +249,7 @@ function parseTable(tableLines: string[], slug: string, servicesBySlug: Map<stri
       // Queue row Q42 section C: service names render in Title Case.
       name: titleCase(name),
       duration,
-      price: formatPrice(price, slug),
+      price: priceCell(price, slug),
       slug: rowSlug,
       ...waButton(service, waName, TAG.story),
     };
@@ -433,7 +420,7 @@ function parseBlocks(
 // --- whole-file parse ---------------------------------------------------------------
 
 function parseStoryFile(filePath: string, slug: string, servicesBySlug: Map<string, Service>): StoryPage {
-  const raw = fillHours(fs.readFileSync(filePath, "utf8"), SITE.hours);
+  const raw = fillPrices(fillHours(fs.readFileSync(filePath, "utf8"), SITE.hours), [...servicesBySlug.values()]);
   const { frontMatter, rest } = parseFrontMatter(raw, slug);
   const sectionLines = splitSections(rest, slug);
 
@@ -472,7 +459,7 @@ const ROOM_IMAGE_SLOTS = new Set<ImageSlot>(["room-warm", "room-trolley", "room-
  * bold-Q/A parsing are identical to the strict grammar -- only section-order
  * validation differs. */
 function parseStoryFileFlexible(filePath: string, slug: string, servicesBySlug: Map<string, Service>): StoryPage {
-  const raw = fillHours(fs.readFileSync(filePath, "utf8"), SITE.hours);
+  const raw = fillPrices(fillHours(fs.readFileSync(filePath, "utf8"), SITE.hours), [...servicesBySlug.values()]);
   const { frontMatter, rest } = parseFrontMatter(raw, slug);
   const rawSections = splitSectionsFlexible(rest, slug);
 

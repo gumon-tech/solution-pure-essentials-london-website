@@ -1,6 +1,6 @@
 ---
 title: "Body Contouring in King's Cross | Pure Essentials London"
-description: "Body Contouring at King's Cross, London: 3D Lipo, Cryoelectrolipolysis, Emsculpt and HIFU for the body. From £99. Consultations are free."
+description: "Body Contouring at King's Cross, London: 3D Lipo, Cryoelectrolipolysis, Emsculpt and HIFU for the body. From {{from:body}}. Consultations are free."
 h1: "Body Contouring in King's Cross"
 short: "Body Contouring"
 ---
@@ -42,14 +42,14 @@ If you have a health condition, or you are unsure which treatment is right for y
 
 | Treatment | Duration | Price | Source slug |
 |---|---|---|---|
-| 3D Lipo | 1 hr | GBP 125 | 3d_lipo |
-| Cryoelectrolipolysis One Area | 45 min | GBP 99 | cryoelectrolipolysis_one_area |
-| Cryoelectrolipolysis Two Areas | 1 hr 30 min | GBP 150 | cryoelectrolipolysis_two_areas |
-| Cryoelectrolipolysis Three Areas | 2 hr | GBP 250 | cryoelectrolipolysis_three_areas |
-| Emsculpt | 30 min | GBP 99 | emsculpt |
-| HIFU Small Area (Knees, Underarm or Bust) | 45 min | GBP 200 | hifu_small_area_knees_armpit_bust_lift |
-| HIFU Medium Area (Upper Arms or Waist) | 45 min | GBP 320 | hifu_med_area_flappy_arms_lovehandle |
-| HIFU Large Area (Outer Thighs or Full Stomach) | 45 min | GBP 420 | large_area_outer_thighs_full_stomach |
+| 3D Lipo | 1 hr | {{price}} | 3d_lipo |
+| Cryoelectrolipolysis One Area | 45 min | {{price}} | cryoelectrolipolysis_one_area |
+| Cryoelectrolipolysis Two Areas | 1 hr 30 min | {{price}} | cryoelectrolipolysis_two_areas |
+| Cryoelectrolipolysis Three Areas | 2 hr | {{price}} | cryoelectrolipolysis_three_areas |
+| Emsculpt | 30 min | {{price}} | emsculpt |
+| HIFU Small Area (Knees, Underarm or Bust) | 45 min | {{price}} | hifu_small_area_knees_armpit_bust_lift |
+| HIFU Medium Area (Upper Arms or Waist) | 45 min | {{price}} | hifu_med_area_flappy_arms_lovehandle |
+| HIFU Large Area (Outer Thighs or Full Stomach) | 45 min | {{price}} | large_area_outer_thighs_full_stomach |
 
 [image: fam-muscle-toning]
 
@@ -70,7 +70,7 @@ You leave with clear aftercare advice and can message us with any question.
 {{hours}}.
 
 **How Much Does Body Contouring Cost?**
-Prices start at £99 for Emsculpt or for 1 area of Cryoelectrolipolysis. Every option is listed on this page.
+Emsculpt is {{price:emsculpt}} and 1 area of Cryoelectrolipolysis is {{price:cryoelectrolipolysis_one_area}}. Every option is listed on this page.
 
 **How Long Does a Session Take?**
 From 30 minutes for Emsculpt to 2 hours for 3 areas of Cryoelectrolipolysis.

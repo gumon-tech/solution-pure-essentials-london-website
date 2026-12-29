@@ -25,19 +25,19 @@ Open {{hours}}.
 
 [image: face-card]
 
-For the face: HIFU, Skin Boosters, Microneedling, Peels and Facials, from £70.
+For the face: HIFU, Skin Boosters, Microneedling, Peels and Facials, from {{from:hifu,skin,skinboosters,facials,carboxy}}.
 
 [image: body-card]
 
-For the body: 3D Lipo, HIFU Body and Emsculpt, from £99.
+For the body: 3D Lipo, HIFU Body and Emsculpt, from {{from:body}}.
 
 [image: laser-card]
 
-Laser and Hair Removal: Pigmentation, Rejuvenation and Tattoo Removal; Laser and IPL Hair Removal, from £25.
+Laser and Hair Removal: Pigmentation, Rejuvenation and Tattoo Removal; Laser and IPL Hair Removal, from {{from:laser,hair}}.
 
 [image: room-towels]
 
-Wellness: Massage and Waxing, from £10.
+Wellness: Massage and Waxing, from {{from:massage,head-spa,waxing-ladies,waxing-men}}.
 
 ## how-it-works
 

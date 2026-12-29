@@ -1,6 +1,6 @@
 // Post-build: booking goes to WhatsApp (the clinic's order, 2026-12-22). Run: node scripts/check-booking-buttons.mjs [out-dir]
 //   - injections, fillers, IV, PRP, mesotherapy, laser hair removal, Pico and tattoo removal say "Ask on WhatsApp" (the bot cannot
-//     book them; the full list is BOT_BOOKS in lib/services.ts), and every slug in BOT_BOOKS is a live row
+//     book them; data/bookable.json: ask_first), and every live row with such a name is in that list
 //   - no page links to Treatwell, and only the privacy notice names it in the site's own words
 //   - the retired /book-online/ is still served, is noindex, is not in the sitemap, and nothing on the site links to it
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -24,9 +24,9 @@ for (const file of readdirSync(out, { recursive: true }).map(String).filter((f) 
     else book++;
   }
 }
-const live = new Set(JSON.parse(readFileSync("data/services.json", "utf8")).services.filter((s) => s.status === "live").map((s) => s.slug));
-const listed = [.../new Set\(\[([\s\S]*?)\]\)/.exec(readFileSync("lib/services.ts", "utf8"))[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-for (const slug of listed) if (!live.has(slug)) problems.push(`lib/services.ts BOT_BOOKS: "${slug}" is not a live row in data/services.json`);
+const menu = JSON.parse(readFileSync("data/services.json", "utf8")).services.filter((s) => s.status === "live");
+const askFirst = new Set(JSON.parse(readFileSync("data/bookable.json", "utf8")).ask_first);
+for (const s of menu) if (ASK.test(`${s.name} | ${s.display_name ?? ""}`) && !askFirst.has(s.slug)) problems.push(`data/bookable.json ask_first: "${s.slug}" needs a consultation first, add it`);
 const words = readdirSync("content/stories").map((f) => `content/stories/${f}`).concat("content/legal/terms.md", "content/home.md", "content/contact.md");
 for (const f of words) if (/treatwell/i.test(readFileSync(f, "utf8"))) problems.push(`${f}: names Treatwell`);
 const old = path.join(out, "book-online", "index.html");

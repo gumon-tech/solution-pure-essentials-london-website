@@ -270,7 +270,7 @@ function main() {
       const found =
         row.price_gbp === null
           ? text.includes(normalizeWhitespace(name))
-          : text.includes(`£${row.price_gbp}`);
+          : text.includes(`£${row.price_gbp.toLocaleString("en-GB", { minimumFractionDigits: Number.isInteger(row.price_gbp) ? 0 : 2 })}`);
       return { slug: row.slug, name, found };
     });
     const pricedFoundCount = priceRowResults.filter((r) => r.found).length;

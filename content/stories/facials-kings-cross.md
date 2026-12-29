@@ -1,6 +1,6 @@
 ---
 title: "Facials in King's Cross | Pure Essentials London"
-description: "Facials at King's Cross, London, including a Hydrofacial and a Calming and Hydrating Facial, from £70. Every treatment starts with a free consultation."
+description: "Facials at King's Cross, London, including a Hydrofacial and a Calming and Hydrating Facial, from {{from:facials}}. Every treatment starts with a free consultation."
 h1: "Facials in King's Cross"
 short: "Facials"
 ---
@@ -42,12 +42,12 @@ If you have a skin or health condition, or you are unsure about a Facial, ask be
 
 | Treatment | Duration | Price | Source slug |
 |---|---|---|---|
-| DiamondTome Microdermabrasion (30 mins) | 30 min | GBP 70 | facials_1_diamondtome_microdermabrasion |
-| DiamondTome Microdermabrasion (1 hour) | 1 hr | GBP 85 | diamondtome_microdermabrasion_1_hr |
-| Calming and Hydrating Facial | 1 hr 45 min | GBP 90 | hydrating |
-| Anti-Aging Facial | ask | GBP 90 | facials_1_age_defence_sensitive_skin_treatment |
-| Brightening and Glowing Facial | ask | GBP 90 | brightening_and_glowing_facial |
-| Hydrofacial | 1 hr | GBP 100 | hydrofacial |
+| DiamondTome Microdermabrasion (30 mins) | 30 min | {{price}} | facials_1_diamondtome_microdermabrasion |
+| DiamondTome Microdermabrasion (1 hour) | 1 hr | {{price}} | diamondtome_microdermabrasion_1_hr |
+| Calming and Hydrating Facial | 1 hr 45 min | {{price}} | hydrating |
+| Anti-Aging Facial | ask | {{price}} | facials_1_age_defence_sensitive_skin_treatment |
+| Brightening and Glowing Facial | ask | {{price}} | brightening_and_glowing_facial |
+| Hydrofacial | 1 hr | {{price}} | hydrofacial |
 
 [image: fam-sensitive-skin-facial]
 
@@ -68,7 +68,7 @@ You leave with clear aftercare advice and can message us with any question.
 {{hours}}.
 
 **How Much Is a Facial?**
-DiamondTome Microdermabrasion starts at £70, the Calming and Hydrating Facial, the Anti-Aging Facial and the Brightening and Glowing Facial are £90, and the Hydrofacial is £100. Every option is listed on this page.
+DiamondTome Microdermabrasion starts at {{from:facials_1_diamondtome_microdermabrasion,diamondtome_microdermabrasion_1_hr}}, the Calming and Hydrating Facial is {{price:hydrating}}, the Anti-Aging Facial is {{price:facials_1_age_defence_sensitive_skin_treatment}}, the Brightening and Glowing Facial is {{price:brightening_and_glowing_facial}}, and the Hydrofacial is {{price:hydrofacial}}. Every option is listed on this page.
 
 **How Long Does a Facial Take?**
 The Hydrofacial takes 1 hour and the Calming and Hydrating Facial takes 1 hour 45 minutes.

@@ -1,6 +1,6 @@
 ---
 title: "Waxing in King's Cross | Pure Essentials London"
-description: "Waxing for ladies and men at King's Cross, London, from £10. Every treatment starts with a free consultation."
+description: "Waxing for ladies and men at King's Cross, London, from {{from:waxing-ladies,waxing-men}}. Every treatment starts with a free consultation."
 h1: "Waxing in King's Cross"
 short: "Waxing"
 ---
@@ -42,28 +42,28 @@ Waxing, Ladies
 
 | Treatment | Duration | Price | Source slug |
 |---|---|---|---|
-| Ladies' Waxing Face (Hot Wax) Forehead | 15 min | GBP 17 | ladies_waxing_face_hot_wax_forehead |
-| Ladies' Waxing Face (Hot Wax) Full Chin | 15 min | GBP 10 | ladies_waxing_face_hot_wax_full_chin |
-| Ladies' Waxing Face (Hot Wax) Full Face | 40 min | GBP 50 | ladies_waxing_face_hot_wax_full_face |
-| Ladies' Waxing Face (Hot Wax) Sideburns | 10 min | GBP 15 | ladies_waxing_face_hot_wax_sideburns |
-| Ladies' Waxing Face (Hot Wax) Upper Lip | 15 min | GBP 10 | ladies_waxing_face_hot_wax_upper_lip |
-| Ladies' Waxing - Eyebrows | ask | GBP 15 | ladies_waxing_eyebrows |
-| Eyebrow Threading | ask | GBP 15 | eyebrow_threading |
-| Ladies' Waxing - Underarm (Hot Wax) | 15 min | GBP 18 | ladies_waxing_underarm_hot_wax |
-| Ladies' Waxing - Half Arm with strip wax | 15 min | GBP 18 | ladies_waxing_half_arm_with_strip_wax |
-| Ladies' Waxing - Full Arm with strip wax | 30 min | GBP 25 | ladies_waxing_full_arm_with_strip_wax |
-| Ladies' Waxing - Lower Leg (Strip Wax) | 30 min | GBP 23 | ladies_waxing_lower_leg_strip_wax |
-| Ladies' Waxing - Upper Leg (Strip Wax) | 35 min | GBP 26 | ladies_waxing_upper_leg_strip_wax |
-| Ladies' Waxing - Full Leg (Strip Wax) | 45 min | GBP 35 | ladies_waxing_full_leg_strip_wax |
-| Ladies' Waxing - Body (Hot Wax) Abdomen | 15 min | GBP 40 | ladies_waxing_body_hot_wax_abdomen |
-| Ladies' Waxing - Body (Hot Wax) Bottom | 15 min | GBP 23 | ladies_waxing_body_hot_wax_bottom |
-| Ladies' Waxing - Body (Hot Wax) Crack | 15 min | GBP 18 | ladies_waxing_body_hot_wax_crack |
-| Ladies' Waxing Body (Strip Wax) Abdomen | 15 min | GBP 23 | ladies_waxing_body_strip_wax_abdomen |
-| Ladies' Waxing - Body (Strip Wax) Bottom | 15 min | GBP 20 | ladies_waxing_body_strip_wax_bottom |
-| Ladies' Waxing - Bikini (Hot Wax) | 15 min | GBP 25 | ladies_waxing_bikini |
-| Ladies' Waxing - Brazilian (Hot Wax) | 45 min | GBP 42 | ladies_waxing_brazilian |
-| Ladies' Waxing - G-String (Hot Wax) | 30 min | GBP 32 | ladies_waxing_g_string |
-| Ladies' Waxing - Hollywood (Hot Wax) | 45 min | GBP 42 | ladies_waxing_hollywood |
+| Ladies' Waxing Face (Hot Wax) Forehead | 15 min | {{price}} | ladies_waxing_face_hot_wax_forehead |
+| Ladies' Waxing Face (Hot Wax) Full Chin | 15 min | {{price}} | ladies_waxing_face_hot_wax_full_chin |
+| Ladies' Waxing Face (Hot Wax) Full Face | 40 min | {{price}} | ladies_waxing_face_hot_wax_full_face |
+| Ladies' Waxing Face (Hot Wax) Sideburns | 10 min | {{price}} | ladies_waxing_face_hot_wax_sideburns |
+| Ladies' Waxing Face (Hot Wax) Upper Lip | 15 min | {{price}} | ladies_waxing_face_hot_wax_upper_lip |
+| Ladies' Waxing - Eyebrows | ask | {{price}} | ladies_waxing_eyebrows |
+| Eyebrow Threading | ask | {{price}} | eyebrow_threading |
+| Ladies' Waxing - Underarm (Hot Wax) | 15 min | {{price}} | ladies_waxing_underarm_hot_wax |
+| Ladies' Waxing - Half Arm with strip wax | 15 min | {{price}} | ladies_waxing_half_arm_with_strip_wax |
+| Ladies' Waxing - Full Arm with strip wax | 30 min | {{price}} | ladies_waxing_full_arm_with_strip_wax |
+| Ladies' Waxing - Lower Leg (Strip Wax) | 30 min | {{price}} | ladies_waxing_lower_leg_strip_wax |
+| Ladies' Waxing - Upper Leg (Strip Wax) | 35 min | {{price}} | ladies_waxing_upper_leg_strip_wax |
+| Ladies' Waxing - Full Leg (Strip Wax) | 45 min | {{price}} | ladies_waxing_full_leg_strip_wax |
+| Ladies' Waxing - Body (Hot Wax) Abdomen | 15 min | {{price}} | ladies_waxing_body_hot_wax_abdomen |
+| Ladies' Waxing - Body (Hot Wax) Bottom | 15 min | {{price}} | ladies_waxing_body_hot_wax_bottom |
+| Ladies' Waxing - Body (Hot Wax) Crack | 15 min | {{price}} | ladies_waxing_body_hot_wax_crack |
+| Ladies' Waxing Body (Strip Wax) Abdomen | 15 min | {{price}} | ladies_waxing_body_strip_wax_abdomen |
+| Ladies' Waxing - Body (Strip Wax) Bottom | 15 min | {{price}} | ladies_waxing_body_strip_wax_bottom |
+| Ladies' Waxing - Bikini (Hot Wax) | 15 min | {{price}} | ladies_waxing_bikini |
+| Ladies' Waxing - Brazilian (Hot Wax) | 45 min | {{price}} | ladies_waxing_brazilian |
+| Ladies' Waxing - G-String (Hot Wax) | 30 min | {{price}} | ladies_waxing_g_string |
+| Ladies' Waxing - Hollywood (Hot Wax) | 45 min | {{price}} | ladies_waxing_hollywood |
 
 [image: cat-waxing-men]
 
@@ -71,16 +71,16 @@ Waxing, Men
 
 | Treatment | Duration | Price | Source slug |
 |---|---|---|---|
-| Men's Waxing Eyebrow | 25 min | GBP 15 | men_s_waxing_eyebrow |
-| Men's Waxing Half Arm | 20 min | GBP 18 | men_s_waxing_half_arm |
-| Men's Waxing Full Arm | 45 min | GBP 28 | men_s_waxing_full_arm |
-| Men's Waxing Half Leg | 30 min | GBP 20 | men_s_waxing_half_leg |
-| Men's Waxing Full Leg | 1 hr | GBP 35 | men_s_waxing_full_leg |
-| Men's Waxing Half Chest | 30 min | GBP 22 | men_s_waxing_half_chest |
-| Men's Waxing Half Back | ask | GBP 28 | men_s_waxing_half_back |
-| Men's Waxing Full Back | ask | GBP 35 | men_s_waxing_full_back |
-| Men's Waxing Shoulder | 20 min | GBP 22 | men_s_waxing_shoulder |
-| Men's Waxing Stomach | 45 min | GBP 25 | men_s_waxing_stomach |
+| Men's Waxing Eyebrow | 25 min | {{price}} | men_s_waxing_eyebrow |
+| Men's Waxing Half Arm | 20 min | {{price}} | men_s_waxing_half_arm |
+| Men's Waxing Full Arm | 45 min | {{price}} | men_s_waxing_full_arm |
+| Men's Waxing Half Leg | 30 min | {{price}} | men_s_waxing_half_leg |
+| Men's Waxing Full Leg | 1 hr | {{price}} | men_s_waxing_full_leg |
+| Men's Waxing Half Chest | 30 min | {{price}} | men_s_waxing_half_chest |
+| Men's Waxing Half Back | ask | {{price}} | men_s_waxing_half_back |
+| Men's Waxing Full Back | ask | {{price}} | men_s_waxing_full_back |
+| Men's Waxing Shoulder | 20 min | {{price}} | men_s_waxing_shoulder |
+| Men's Waxing Stomach | 45 min | {{price}} | men_s_waxing_stomach |
 
 The price shown is the price you pay.
 
@@ -97,7 +97,7 @@ Your therapist gives aftercare advice at the appointment. You can message us wit
 {{hours}}.
 
 **How Much Does Waxing Cost?**
-Ladies' Waxing starts at £10 for the full chin or the upper lip, and Men's Waxing at £15 for the eyebrow. Every option is listed on this page.
+Ladies' Waxing starts at {{from:waxing-ladies}} and Men's Waxing at {{from:waxing-men}}. Every option is listed on this page.
 
 **How Long Does Waxing Take?**
 From 10 minutes for ladies' sideburns to 1 hour for a men's full leg.
