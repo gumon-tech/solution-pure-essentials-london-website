@@ -97,6 +97,7 @@ const BOT_BOOKS = new Set([
   "aesthetics_body_indiba_deep_beauty", "thermal_peel_rejuvenations", "aesthetics_1_ipl_intense_pulsed_light",
   // massage and head spa
   "foot_leg_massage", "tension_neck_sculp_massage_intense",
+  "face_massage", "swedish_massage", "swedish_massage_1_hr",
   "therapeutic_lymphatic_drainage_massage_1", "head_spa_ritual", "head_spa_exotic",
   // men's waxing
   "men_s_waxing_eyebrow", "men_s_waxing_half_chest",

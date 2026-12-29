@@ -243,14 +243,14 @@ Change to the shared aftercare line: set 1's "You leave with clear aftercare adv
 | Sentence start | Source |
 |---|---|
 | title, h1 "Massage in King's Cross" | C:massage; F1 |
-| description "Massage at 155..., including Deep Tissue, Swedish and Thai Massage, from GBP 40..." | S:deep_tissue_massage, S:swedish_massage, S:thai_massage, S:face_massage (GBP 40); F1; F5 |
+| description "Massage at 155..., including Deep Tissue, Swedish and Thai Massage, from GBP 45..." | S:deep_tissue_massage, S:swedish_massage, S:thai_massage, S:face_massage (GBP 45); F1; F5 |
 | "The Massage menu includes Deep Tissue Massage, Swedish Massage, Thai Massage and Therapeutic Lymphatic Drainage Massage." | S:deep_tissue_massage, S:swedish_massage, S:thai_massage, S:therapeutic_lymphatic_drainage_massage |
 | "A Face Massage, a Foot & Leg Massage and a Tension neck & sculp massage (intense) are also on the menu." | S:face_massage, S:foot_leg_massage, S:tension_neck_sculp_massage_intense (name verbatim, ruling 6) |
 | "Sessions take from 20 minutes to 1 hour." | S:tension_neck_sculp_massage_intense (20 min); S:deep_tissue_massage, S:thai_massage (1 hr) |
 | "Therapeutic Lymphatic Drainage Massage is booked as 30 minutes or 1 hour." | S:therapeutic_lymphatic_drainage_massage (30 min), S:therapeutic_lymphatic_drainage_massage_1 (1 hr) |
 | "Not sure which Massage to choose?" | question, leads into PEL:Home How it works 2 (set 1 facials pattern) |
 | Price table (8 rows) | S: slug in each row; the 2 same-name rows told apart by duration (D51 practice) |
-| FAQ "Prices run from GBP 40 for a Face Massage to GBP 80 for a 1 hour Therapeutic Lymphatic Drainage Massage." | S:face_massage, S:therapeutic_lymphatic_drainage_massage_1 |
+| FAQ "Prices run from GBP 45 for a 30 minute Face Massage to GBP 80 for a 1 hour Therapeutic Lymphatic Drainage Massage." | S:face_massage, S:therapeutic_lymphatic_drainage_massage_1 |
 | FAQ "Every option is listed on this page." | the page's price table |
 | FAQ "From 20 minutes for the Tension neck & sculp massage (intense) to 1 hour for a Deep Tissue, Thai or Therapeutic Lymphatic Drainage Massage." | S:tension_neck_sculp_massage_intense, S:deep_tissue_massage, S:thai_massage, S:therapeutic_lymphatic_drainage_massage_1 |
 
