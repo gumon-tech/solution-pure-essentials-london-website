@@ -1,6 +1,6 @@
 ---
 title: "Massage in King's Cross | Pure Essentials London"
-description: "Massage at King's Cross, London, including Deep Tissue, Swedish and Thai Massage, from £40. Every treatment starts with a free consultation."
+description: "Massage at King's Cross, London, including Deep Tissue, Swedish and Thai Massage, from £45. Every treatment starts with a free consultation."
 h1: "Massage in King's Cross"
 short: "Massage"
 ---
@@ -41,10 +41,10 @@ If you have a health condition, or you are unsure which Massage is right for you
 | Treatment | Duration | Price | Source slug |
 |---|---|---|---|
 | Deep Tissue Massage | 1 hr | GBP 70 | deep_tissue_massage |
-| Face Massage | 30 min | GBP 40 | face_massage |
+| Face Massage | 30 min | GBP 45 | face_massage |
 | Foot & Leg Massage | 30 min | GBP 45 | foot_leg_massage |
-| Swedish Massage | 30 min | GBP 45 | swedish_massage |
-| Swedish Massage | 1 hr | GBP 65 | swedish_massage_1_hr |
+| Swedish Massage | 30 min | GBP 50 | swedish_massage |
+| Swedish Massage | 1 hr | GBP 75 | swedish_massage_1_hr |
 | Tension Neck and Scalp Massage (Intense) | 20 min | GBP 45 | tension_neck_sculp_massage_intense |
 | Thai Massage | 1 hr | GBP 70 | thai_massage |
 | Therapeutic Lymphatic Drainage Massage | 30 min | GBP 45 | therapeutic_lymphatic_drainage_massage |
@@ -67,7 +67,7 @@ Your therapist gives aftercare advice at the appointment. You can message us wit
 {{hours}}.
 
 **How Much Is a Massage?**
-Prices run from £40 for a Face Massage to £80 for a 1 hour Therapeutic Lymphatic Drainage Massage. Every option is listed on this page.
+Prices run from £45 for a 30 minute Face Massage to £80 for a 1 hour Therapeutic Lymphatic Drainage Massage. Every option is listed on this page.
 
 **How Long Does a Massage Take?**
 From 20 minutes for the Tension Neck and Scalp Massage (Intense) to 1 hour for a Deep Tissue, Thai or Therapeutic Lymphatic Drainage Massage.
